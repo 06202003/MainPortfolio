@@ -906,3 +906,34 @@
   transform: translateX(-50%) translateY(0);
 }
 
+@media (max-width: 767.98px) {
+  .medium-author-card {
+    padding: 18px 16px;
+    margin: 2rem 0 1.5rem;
+  }
+
+  .author-card-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .author-pill-btn,
+  .author-clap-btn {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .recommended-title {
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 1.2rem;
+  }
+
+  .medium-toast {
+    max-width: calc(100vw - 24px);
+    text-align: center;
+    padding: 10px 16px;
+    font-size: 0.82rem;
+  }
+}
+

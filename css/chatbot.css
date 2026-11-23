@@ -236,3 +236,23 @@ body.light-mode .chatbot-input {
 .chatbot-send-btn:hover {
   background: #15803d;
 }
+
+@media (max-width: 575.98px) {
+  #yehez-chatbot-launcher {
+    bottom: 16px;
+    right: 16px;
+    width: 52px;
+    height: 52px;
+    font-size: 20px;
+  }
+
+  #yehez-chatbot-window {
+    right: 12px;
+    left: 12px;
+    bottom: 78px;
+    width: auto;
+    max-width: none;
+    height: 70vh;
+    max-height: calc(100dvh - 96px);
+  }
+}

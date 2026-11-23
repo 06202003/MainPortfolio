@@ -435,5 +435,18 @@ document.addEventListener('DOMContentLoaded', function () {
       trackEvent('Publication Details Click', { modal: targetModal });
     });
   });
+
+  // Auto-collapse mobile navbar when a link is clicked
+  const navCollapse = document.getElementById('navbarSupportedContent');
+  if (navCollapse && typeof bootstrap !== 'undefined') {
+    navCollapse.querySelectorAll('.nav-link').forEach(function (link) {
+      link.addEventListener('click', function () {
+        if (window.innerWidth < 992 && navCollapse.classList.contains('show')) {
+          const bsCollapse = bootstrap.Collapse.getInstance(navCollapse) || new bootstrap.Collapse(navCollapse, { toggle: false });
+          bsCollapse.hide();
+        }
+      });
+    });
+  }
 });
 

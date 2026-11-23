@@ -448,4 +448,53 @@
 .pr-meta-value {
   color: #ffffff;
   font-weight: 500;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 767.98px) {
+  .peer-review-section {
+    padding: 48px 0 52px 0;
+  }
+
+  .pr-metrics-bar {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin: 24px 0 32px 0;
+  }
+
+  .pr-metric-cell {
+    padding: 12px 14px;
+  }
+
+  .pr-metric-val {
+    font-size: 1.5rem;
+  }
+
+  .pr-dossier-topbar {
+    flex-wrap: wrap;
+    gap: 4px;
+    font-size: 0.7rem;
+    padding: 8px 12px;
+  }
+
+  .pr-dossier-body {
+    padding: 16px;
+  }
+
+  .pr-standards-dossier {
+    padding: 16px;
+    margin-top: 24px;
+  }
+
+  .pr-meta-table tr td {
+    display: block;
+    width: 100%;
+    padding: 4px 8px;
+  }
+
+  .pr-meta-label {
+    width: 100%;
+    padding-top: 8px !important;
+  }
 }

@@ -37,14 +37,21 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 /* Global Typography Rules */
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
   font-family: var(--font-body);
   font-weight: 400;
   min-height: 100vh;
+}
+
+main {
+  overflow-x: clip;
 }
 
 /* Headings: Space Grotesk 700 */
@@ -2589,4 +2596,186 @@ a.btn,
   background: rgba(16, 185, 129, 0.2) !important;
   border-color: rgba(52, 211, 153, 0.6) !important;
   color: #34d399 !important;
+}
+
+/* ==========================================================================
+   MOBILE RESPONSIVENESS OVERRIDES (<= 767.98px & <= 575.98px)
+   ========================================================================== */
+@media (max-width: 767.98px) {
+  /* Prevent negative-margin slider bleed */
+  .brands_slider_container {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  /* Navbar mobile polish */
+  .navbar .container-fluid {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .secret-door-btn {
+    padding: 6px 12px !important;
+    font-size: 0.8rem !important;
+  }
+
+  .navbar-collapse {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    margin-top: 10px;
+  }
+
+  .navbar-nav .nav-link {
+    padding: 10px 8px;
+  }
+
+  /* Hero mobile spacing & image centering */
+  #home .row {
+    min-height: auto !important;
+    padding-top: 1rem;
+    padding-bottom: 1.5rem;
+  }
+
+  #home h1 {
+    font-size: clamp(1.85rem, 7.5vw, 2.5rem) !important;
+  }
+
+  .foto-hero {
+    max-width: 240px !important;
+    max-height: 240px !important;
+    margin: 0 auto 1.25rem auto !important;
+    display: block;
+  }
+
+  .hero-badge-pill {
+    font-size: 0.78rem;
+    padding: 5px 12px;
+  }
+
+  /* About section mobile readability */
+  #about {
+    padding-bottom: 48px !important;
+  }
+
+  #about p {
+    text-align: left !important;
+  }
+
+  /* Qualification tabs & Experience border reset */
+  #div3 .border-start {
+    padding-left: 0.75rem !important;
+    border-left: none !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.15) !important;
+    padding-top: 1.5rem !important;
+    margin-top: 1rem;
+  }
+
+  .sema {
+    max-width: 160px;
+    margin: 0.75rem auto;
+    display: block;
+  }
+
+  /* Publications S-SPARC spotlight mobile */
+  .publications-section {
+    padding: 44px 0 32px 0;
+  }
+
+  .sparc-spotlight-zone {
+    padding: 12px 0 !important;
+  }
+
+  .sparc-spotlight-zone p {
+    text-align: left !important;
+  }
+
+  .sparc-stat-num {
+    font-size: 1.65rem;
+  }
+
+  .sparc-media-tab {
+    font-size: 0.74rem;
+    padding: 7px 6px;
+  }
+
+  /* Contact map height on mobile so it doesn't trap scroll */
+  .contact-maps {
+    height: 250px !important;
+    min-height: 230px !important;
+    margin-bottom: 1rem;
+  }
+
+  /* Quotes banner auto height */
+  .hey {
+    height: auto;
+    min-height: 140px;
+    padding: 20px 0;
+  }
+
+  /* Footer links wrap cleanly */
+  footer .small a {
+    display: inline-block;
+    margin: 4px 8px !important;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .btn-hero-primary {
+    width: 100%;
+    justify-content: center;
+  }
+
+  #about .btn-dark {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    text-align: center;
+  }
+
+  .qual-tab-btn {
+    padding: 8px 14px !important;
+    font-size: 0.84rem !important;
+  }
+
+  /* Maranatha crest badge wrap */
+  #div1 .d-inline-flex.align-items-center.gap-3 {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 12px 14px !important;
+  }
+
+  #div1 .d-inline-flex.align-items-center.gap-3 .text-start {
+    text-align: center !important;
+  }
+
+  .sparc-spotlight-zone .d-flex.gap-3 > a,
+  .sparc-spotlight-zone .d-flex.gap-3 > button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .pub-card-mini {
+    min-height: 220px;
+    padding: 14px;
+  }
+
+  .btn-pub-details,
+  .btn-pub-paper {
+    font-size: 0.72rem;
+    padding: 6px;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  #contact-button {
+    width: 100%;
+  }
+
+  /* Modal full-width comfort on small phones */
+  #modalPosterPdf .modal-dialog {
+    max-width: calc(100vw - 16px) !important;
+    margin: 8px auto;
+  }
 }

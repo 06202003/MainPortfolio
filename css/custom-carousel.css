@@ -242,31 +242,43 @@
 
 /* Responsive adjustments */
 @media (max-width: 768px) {
+  .portfolio-carousel .item,
+  .publications-carousel .item {
+    padding: 8px;
+  }
+
   .portfolio-carousel .card,
   .publications-carousel .card {
     height: auto !important;
-    min-height: 500px;
+    min-height: auto;
   }
 
   .portfolio-carousel .card-body,
   .publications-carousel .card-body {
     height: auto;
+    padding: 1rem !important;
+  }
+
+  .portfolio-carousel .card-body .mt-auto,
+  .publications-carousel .card-body .mt-auto {
+    flex-wrap: wrap;
+    gap: 6px;
   }
 
   .publications-carousel,
   .portfolio-carousel {
-    padding: 0 36px;
+    padding: 0 32px;
   }
 
   .owl-carousel .owl-nav button.owl-prev,
   .owl-carousel .owl-nav button.owl-next {
-    width: 34px;
-    height: 34px;
+    width: 32px;
+    height: 32px;
   }
 
   .owl-carousel .owl-nav button.owl-prev i,
   .owl-carousel .owl-nav button.owl-next i {
-    font-size: 13px;
+    font-size: 12px;
   }
 
   .owl-carousel .owl-nav button.owl-prev {
