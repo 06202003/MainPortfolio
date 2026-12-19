@@ -1121,7 +1121,12 @@ footer.ns-footer {
   }
 
   html.ns-deck-mode #home.is-active-slide,
-  html.ns-deck-mode .ns-section.is-active-slide {
+  html.ns-deck-mode #sparc.is-active-slide,
+  html.ns-deck-mode #publications.is-active-slide,
+  html.ns-deck-mode #peer-review.is-active-slide,
+  html.ns-deck-mode #portfolio.is-active-slide,
+  html.ns-deck-mode #qualification.is-active-slide,
+  html.ns-deck-mode #reach.is-active-slide {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
