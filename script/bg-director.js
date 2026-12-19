@@ -301,7 +301,6 @@ function initBgDirector() {
     const navLinks = Array.from(document.querySelectorAll('.ns-navbar .nav-link[href^="#"]'));
     const sectionIds = ['home', 'sparc', 'publications', 'peer-review', 'portfolio', 'qualification', 'reach'];
     const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
-    const stepTextEl = document.getElementById('sparc-phase-text');
 
     if (prefersReduced) return;
 
@@ -314,9 +313,7 @@ function initBgDirector() {
       portfolio: { trackId: 'projScroller', cardSel: '.ns-proj-showcase-card', indId: 'projPageIndicator', prevId: 'projPrevBtn', nextId: 'projNextBtn', idx: 0 },
     };
 
-    const SPARC_CLIPS = ['sparc-costly', 'sparc-cache', 'sparc-efficient'];
     let curSecIdx = 0;
-    let sparcStage = 0;
 
     function getVisibleCards(cfg) {
       const track = document.getElementById(cfg.trackId);
@@ -342,13 +339,6 @@ function initBgDirector() {
     }
 
     function syncBackgroundForSlide(secId) {
-      if (secId === 'sparc') {
-        const clipId = SPARC_CLIPS[sparcStage] || 'sparc-cache';
-        const entry = BG_MANIFEST.find((e) => e.id === clipId) || { overlay: 'even', brightness: 0.75 };
-        setActiveClips([clipId], entry);
-        if (stepTextEl) stepTextEl.textContent = SPARC_STEPS[sparcStage] || SPARC_STEPS[0];
-        return;
-      }
       const entry = BG_MANIFEST.find((e) => e.section === `#${secId}`);
       if (entry) setActiveClips([entry.id], entry);
       else setActiveClips([], { overlay: 'heavy', brightness: 0.45 });
@@ -374,21 +364,12 @@ function initBgDirector() {
       const idx = sections.findIndex((s) => s.id === id);
       if (idx === -1) return;
       curSecIdx = idx;
-      if (resetSub && id === 'sparc') sparcStage = 0;
       if (resetSub && trackConfigs[id]) trackConfigs[id].idx = 0;
       renderDeck();
     }
 
     function stepDeck(dir) {
       const activeId = sections[curSecIdx]?.id;
-      if (activeId === 'sparc') {
-        const nextStage = sparcStage + dir;
-        if (nextStage >= 0 && nextStage <= 2) {
-          sparcStage = nextStage;
-          syncBackgroundForSlide('sparc');
-          return;
-        }
-      }
       const cfg = trackConfigs[activeId];
       if (cfg && window.innerWidth >= 1024) {
         const total = getVisibleCards(cfg).length;
@@ -403,7 +384,6 @@ function initBgDirector() {
       if (nextSec >= 0 && nextSec < sections.length) {
         curSecIdx = nextSec;
         const nextId = sections[curSecIdx].id;
-        if (nextId === 'sparc') sparcStage = dir > 0 ? 0 : 2;
         if (trackConfigs[nextId]) {
           const total = getVisibleCards(trackConfigs[nextId]).length;
           trackConfigs[nextId].idx = dir > 0 ? 0 : Math.max(0, total - 1);

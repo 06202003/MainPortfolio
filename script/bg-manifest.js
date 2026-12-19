@@ -1,7 +1,6 @@
 /**
  * Single Source of Truth for AI-Generated Background Video Clips.
- * `formats` lists generated files in media/bg/ ('mp4', 'webm', 'mobile', 'poster')
- * so the browser never fires 404 requests for unbuilt variants.
+ * 1 dedicated video per section (7 sections, 0 unused clips).
  */
 export const BG_MANIFEST = [
   {
@@ -15,30 +14,10 @@ export const BG_MANIFEST = [
     position: 'right bottom',
   },
   {
-    id: 'sparc-costly',
-    section: '#sparc',
-    file: 'sparc-costly',
-    formats: ['mp4'],
-    stage: 1,
-    overlay: 'even',
-    brightness: 0.75,
-    amber: true,
-  },
-  {
     id: 'sparc-cache',
     section: '#sparc',
     file: 'sparc-cache',
     formats: ['mp4'],
-    stage: 2,
-    overlay: 'even',
-    brightness: 0.75,
-  },
-  {
-    id: 'sparc-efficient',
-    section: '#sparc',
-    file: 'sparc-efficient',
-    formats: ['mp4'],
-    stage: 3,
     overlay: 'even',
     brightness: 0.75,
   },
@@ -46,6 +25,14 @@ export const BG_MANIFEST = [
     id: 'publications',
     section: '#publications',
     file: 'publications',
+    formats: ['mp4'],
+    overlay: 'heavy',
+    brightness: 0.45,
+  },
+  {
+    id: 'peer-review',
+    section: '#peer-review',
+    file: 'peer-review',
     formats: ['mp4'],
     overlay: 'heavy',
     brightness: 0.45,
@@ -73,14 +60,5 @@ export const BG_MANIFEST = [
     formats: ['mp4'],
     overlay: 'medium',
     brightness: 0.55,
-  },
-  {
-    id: 'dim',
-    section: '#peer-review',
-    file: 'dim',
-    formats: [],
-    overlay: 'heavy',
-    brightness: 0.4,
-    fallbackFor: ['publications', 'profile', 'projects', 'contact'],
   },
 ];
