@@ -1110,7 +1110,9 @@ footer.ns-footer {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0;
+  --layer-op: 0;
+  --loop-op: 1;
+  opacity: calc(var(--layer-op) * var(--loop-op));
   will-change: opacity;
   filter: brightness(var(--bg-brightness));
   pointer-events: none;

@@ -175,14 +175,14 @@ function initBgDirector() {
         layer.lastUsed = performance.now();
         safePlay(layer.video);
         if (typeof window.gsap !== 'undefined' && !prefersReduced) {
-          window.gsap.to(layer.video, { opacity: 1, duration: 1.1, ease: 'sine.inOut', overwrite: 'auto' });
+          window.gsap.to(layer.video, { '--layer-op': 1, duration: 1.1, ease: 'sine.inOut', overwrite: 'auto' });
         } else {
-          layer.video.style.opacity = '1';
+          layer.video.style.setProperty('--layer-op', '1');
         }
       } else {
         if (typeof window.gsap !== 'undefined' && !prefersReduced) {
           window.gsap.to(layer.video, {
-            opacity: 0,
+            '--layer-op': 0,
             duration: 1.1,
             ease: 'sine.inOut',
             overwrite: 'auto',
@@ -191,7 +191,7 @@ function initBgDirector() {
             },
           });
         } else {
-          layer.video.style.opacity = '0';
+          layer.video.style.setProperty('--layer-op', '0');
           layer.video.pause();
         }
       }
@@ -267,11 +267,11 @@ function initBgDirector() {
         const onReady = () => {
           ready = true;
           safePlay(heroLayer.video);
-          heroLayer.video.style.opacity = '1';
+          heroLayer.video.style.setProperty('--layer-op', '1');
         };
         heroLayer.video.addEventListener('canplay', onReady, { once: true });
         setTimeout(() => {
-          if (!ready) heroLayer.video.style.opacity = '0';
+          if (!ready) heroLayer.video.style.setProperty('--layer-op', '0');
         }, 3000);
       };
       if ('requestIdleCallback' in window) {
@@ -468,6 +468,30 @@ function initBgDirector() {
       const activeId = sections[curSecIdx]?.id;
       if (trackConfigs[activeId]) renderTrack(activeId);
     }, { passive: true });
+
+    // Seamless loop seam-feathering: gently dips --loop-op at clip boundaries (0s & end)
+    // so AI-generated clips never show a jarring jump-cut at the loop point
+    function featherLoopSeams() {
+      if (!document.hidden && allowVideo) {
+        activeIds.forEach((id) => {
+          const l = layers.get(id);
+          if (!l || l.video.paused || !Number.isFinite(l.video.duration) || l.video.duration < 2) return;
+          const t = l.video.currentTime;
+          const d = l.video.duration;
+          const fadeOutWin = 0.65;
+          const fadeInWin = 0.55;
+          let op = 1;
+          if (t > d - fadeOutWin) {
+            op = 0.22 + 0.78 * clamp01((d - t) / fadeOutWin);
+          } else if (t < fadeInWin) {
+            op = 0.22 + 0.78 * clamp01(t / fadeInWin);
+          }
+          l.video.style.setProperty('--loop-op', op.toFixed(3));
+        });
+      }
+      requestAnimationFrame(featherLoopSeams);
+    }
+    requestAnimationFrame(featherLoopSeams);
 
     renderDeck();
   }
