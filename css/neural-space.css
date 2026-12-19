@@ -1248,8 +1248,9 @@ html.ns-deck-mode #reach.is-active-slide {
     display: none;
   }
 
-  html.ns-deck-mode #reach iframe {
-    height: 310px !important;
+  html.ns-deck-mode .ns-map-box {
+    width: 100%;
+    height: 310px;
   }
 
   html.ns-deck-mode .ns-footer {
@@ -1596,8 +1597,9 @@ html.ns-earthquake body {
     height: 54px;
   }
 
-  #reach iframe {
-    height: 150px !important;
+  #reach .ns-map-box {
+    width: 100%;
+    height: 165px !important;
   }
 
   #reach .mb-4 {

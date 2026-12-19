@@ -302,7 +302,11 @@ function initBgDirector() {
     const sectionIds = ['home', 'sparc', 'publications', 'peer-review', 'portfolio', 'qualification', 'reach'];
     const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
 
-    if (prefersReduced) return;
+    if (prefersReduced) {
+      const mapEl = document.getElementById('reachMapIframe');
+      if (mapEl && mapEl.dataset.src && !mapEl.getAttribute('src')) mapEl.src = mapEl.dataset.src;
+      return;
+    }
 
     document.documentElement.classList.add('ns-deck-mode');
     window.scrollTo(0, 0);
@@ -360,9 +364,10 @@ function initBgDirector() {
       if (trackConfigs[activeId]) requestAnimationFrame(() => renderTrack(activeId));
       if (activeId === 'reach') {
         const mapEl = document.getElementById('reachMapIframe');
-        if (mapEl && !mapEl.dataset.sized) {
-          mapEl.dataset.sized = '1';
-          mapEl.src = mapEl.src;
+        if (mapEl && mapEl.dataset.src && !mapEl.getAttribute('src')) {
+          setTimeout(() => {
+            if (!mapEl.getAttribute('src')) mapEl.src = mapEl.dataset.src;
+          }, 120);
         }
       }
     }
