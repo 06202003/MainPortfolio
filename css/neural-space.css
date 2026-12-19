@@ -1384,9 +1384,12 @@ html.ns-earthquake body {
   }
 
   .ns-portrait-img {
-    max-width: 124px;
-    aspect-ratio: 1 / 1;
-    border-radius: 14px;
+    width: 100%;
+    max-width: 245px;
+    height: 170px;
+    object-fit: cover;
+    object-position: center 20%;
+    border-radius: 16px;
   }
 
   .ns-hero-role {
