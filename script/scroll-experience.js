@@ -422,6 +422,31 @@ document.addEventListener('DOMContentLoaded', () => {
       prevBtnId: 'projPrevBtn',
       nextBtnId: 'projNextBtn',
     });
+
+    // Smooth section-boundary settle when stopping between full-viewport sections
+    let settleTimer = null;
+    const snapSections = ['home', 'sparc', 'publications', 'peer-review', 'portfolio', 'reach']
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+
+    window.addEventListener('scroll', () => {
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(() => {
+        const y = window.scrollY;
+        const activePinned = ScrollTrigger.getAll().some((st) => st.pin && st.isActive);
+        if (activePinned) return;
+
+        for (const sec of snapSections) {
+          const targetY = sec.id === 'home' ? 0 : Math.max(0, sec.offsetTop - 68);
+          const diff = targetY - y;
+          if (Math.abs(diff) > 16 && Math.abs(diff) < window.innerHeight * 0.38) {
+            if (lenis) lenis.scrollTo(targetY, { duration: 0.45 });
+            else window.scrollTo({ top: targetY, behavior: 'smooth' });
+            break;
+          }
+        }
+      }, 220);
+    }, { passive: true });
   });
 
   // Profile Timeline: vertical line draws as you scroll (scrub)

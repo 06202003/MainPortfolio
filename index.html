@@ -510,8 +510,16 @@
                 </div>
 
                 <div id="sparc-tab-3d" class="sparc-pane my-2 position-relative">
-                  <canvas id="sparc-3d-canvas" style="width: 100%; height: 260px; display: block; cursor: grab;" aria-label="S-SPARC 3D Knowledge Base vs LLM Inference routing visualization"></canvas>
-                  <span class="position-absolute bottom-0 end-0 m-2 px-2 py-1 rounded-pill font-mono text-muted" style="font-size: 0.68rem; background: rgba(4, 7, 10, 0.65); border: 1px solid rgba(45, 212, 160, 0.2); pointer-events: none;">Drag to rotate &bull; Scroll to zoom</span>
+                  <canvas id="sparc-3d-canvas" style="width: 100%; height: 270px; display: block; cursor: grab;" aria-label="S-SPARC 3D Knowledge Base vs LLM Inference routing visualization"></canvas>
+                  <div id="sparc-live-telemetry" class="position-absolute top-0 start-0 m-2 px-2 py-1 rounded-2 font-mono" style="font-size: 0.68rem; background: rgba(4, 7, 10, 0.72); border: 1px solid rgba(45, 212, 160, 0.25); pointer-events: none; max-width: 72%;">
+                    <span class="text-success">FAISS Gate</span> &bull; <span id="sparc-sim-status" class="text-light">cos_sim 0.92 &rarr; KB Reuse (0 LLM tokens)</span>
+                  </div>
+                  <div class="position-absolute bottom-0 start-0 end-0 m-2 d-flex justify-content-between align-items-center" style="pointer-events: none;">
+                    <button type="button" id="sparc-sim-btn" class="btn btn-sm font-mono text-success px-2 py-1 rounded-pill" style="font-size: 0.68rem; background: rgba(4, 7, 10, 0.78); border: 1px solid rgba(45, 212, 160, 0.35); pointer-events: auto;">
+                      <i class="fa-solid fa-bolt me-1"></i>Simulate Query
+                    </button>
+                    <span class="px-2 py-1 rounded-pill font-mono text-muted" style="font-size: 0.66rem; background: rgba(4, 7, 10, 0.65); border: 1px solid rgba(45, 212, 160, 0.2);">Drag to rotate &bull; Scroll to zoom</span>
+                  </div>
                 </div>
 
                 <div id="sparc-tab-chart" class="sparc-pane d-none my-3 text-center">
@@ -566,182 +574,232 @@
 
         <div class="ns-h-scroller" id="pubScroller">
           <article class="ns-card-large ns-pub-showcase-card" id="pub-card-acs" data-cat="journal">
-            <div>
-              <div class="d-flex align-items-center gap-3 mb-3">
-                <div class="ns-logo-box"><img src="img/acs.png" alt="Applied Computer Science logo" width="66" height="44" loading="lazy" /></div>
+            <div class="ns-pub-split">
+              <div>
+                <div class="ns-pub-logo-lg mb-3"><img src="img/acs.png" alt="Applied Computer Science logo" width="200" height="120" loading="lazy" /></div>
+                <div class="font-mono small text-success mb-1">Applied Computer Science &bull; 2026</div>
+                <div class="small text-muted">Scopus Q2 (SJR 0.3) &bull; Co-Author</div>
+                <div class="small text-muted">Politechnika Lubelska</div>
+              </div>
+              <div class="d-flex flex-column justify-content-between h-100">
                 <div>
-                  <div class="font-mono small text-success">Applied Computer Science &bull; 2026 &bull; Scopus Q2 (SJR 0.3)</div>
-                  <div class="small text-muted">Co-Author &bull; Politechnika Lubelska</div>
+                  <h3 class="h4 text-white fw-bold mb-3">Machine learning approach to detect GAI-disguised academic programming plagiarism</h3>
+                  <p class="text-secondary mb-4" style="text-align: justify; line-height: 1.65;">
+                    <strong class="text-light">Abstract:</strong> Investigates supervised machine learning classifiers trained on structural, lexical, and stylistic code features to detect programming submissions disguised using Generative AI (GAI) in academic assessments. Evaluates model robustness against paraphrased and refactored student-AI hybrid code, demonstrating reliable detection of disguised plagiarism patterns across introductory programming datasets.
+                  </p>
+                </div>
+                <div class="d-flex gap-4 pt-3 border-top border-secondary border-opacity-25">
+                  <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalAppliedComputerScience2026">Full Details</button>
+                  <a href="https://doi.org/10.35784/acs_8915" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Read Paper &rarr;</a>
                 </div>
               </div>
-              <h3 class="h4 text-white fw-bold mb-3">Machine learning approach to detect GAI-disguised academic programming plagiarism</h3>
-              <p class="text-secondary mb-4" style="text-align: justify;">Investigates supervised machine learning classifiers trained on structural and stylistic code features to detect programming submissions disguised using Generative AI in academic assessments.</p>
-            </div>
-            <div class="d-flex gap-4 pt-3 border-top border-secondary border-opacity-25">
-              <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalAppliedComputerScience2026">Read Abstract</button>
-              <a href="https://doi.org/10.35784/acs_8915" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Read Paper &rarr;</a>
             </div>
           </article>
 
           <article class="ns-card-large ns-pub-showcase-card" id="pub-card-software-impact" data-cat="journal">
-            <div>
-              <div class="d-flex align-items-center gap-3 mb-3">
-                <div class="ns-logo-box"><img src="img/softwareimpact.png" alt="Software Impacts logo" width="66" height="44" loading="lazy" /></div>
+            <div class="ns-pub-split">
+              <div>
+                <div class="ns-pub-logo-lg mb-3"><img src="img/softwareimpact.png" alt="Software Impacts logo" width="200" height="120" loading="lazy" /></div>
+                <div class="font-mono small text-warning mb-1">Software Impacts &bull; 2026</div>
+                <div class="small text-muted">Elsevier Q3 (SJR 0.37) &bull; Co-Author</div>
+                <div class="small text-muted">Elsevier B.V.</div>
+              </div>
+              <div class="d-flex flex-column justify-content-between h-100">
                 <div>
-                  <div class="font-mono small text-warning">Software Impacts &bull; 2026 &bull; Elsevier Q3 (SJR 0.37)</div>
-                  <div class="small text-muted">Co-Author &bull; Elsevier B.V.</div>
+                  <h3 class="h4 text-white fw-bold mb-3">E-STRANGE: A programming support platform in Academia for Code Ethics, Quality, and Efficiency</h3>
+                  <p class="text-secondary mb-4" style="text-align: justify; line-height: 1.65;">
+                    <strong class="text-light">Abstract:</strong> Presents E-STRANGE, an open-source academic programming support platform combining automated similarity detection, code quality feedback, and educational interventions. Designed for scalable classroom deployment, it helps instructors uphold academic integrity while guiding students toward ethical coding habits, maintainable structure, and computational efficiency.
+                  </p>
+                </div>
+                <div class="d-flex gap-4 pt-3 border-top border-secondary border-opacity-25">
+                  <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalSoftwareImpact2026">Full Details</button>
+                  <a href="https://doi.org/10.1016/j.simpa.2026.100814" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Read Paper &rarr;</a>
                 </div>
               </div>
-              <h3 class="h4 text-white fw-bold mb-3">E-STRANGE: A programming support platform in Academia for Code Ethics, Quality, and Efficiency</h3>
-              <p class="text-secondary mb-4" style="text-align: justify;">Open-source academic programming support platform combining similarity detection, code quality feedback, and educational interventions for ethical coding habits.</p>
-            </div>
-            <div class="d-flex gap-4 pt-3 border-top border-secondary border-opacity-25">
-              <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalSoftwareImpact2026">Read Abstract</button>
-              <a href="https://doi.org/10.1016/j.simpa.2026.100814" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Read Paper &rarr;</a>
             </div>
           </article>
 
           <article class="ns-card-large ns-pub-showcase-card" id="pub-card-springer" data-cat="journal">
-            <div>
-              <div class="d-flex align-items-center gap-3 mb-3">
-                <div class="ns-logo-box"><img src="img/springer.png" alt="Springer Nature logo" width="66" height="44" loading="lazy" /></div>
+            <div class="ns-pub-split">
+              <div>
+                <div class="ns-pub-logo-lg mb-3"><img src="img/springer.png" alt="Springer Nature logo" width="200" height="120" loading="lazy" /></div>
+                <div class="font-mono small text-success mb-1">Discover Computing &bull; 2025</div>
+                <div class="small text-muted">Co-Author &bull; Springer Nature</div>
+                <div class="small text-muted">Netherlands</div>
+              </div>
+              <div class="d-flex flex-column justify-content-between h-100">
                 <div>
-                  <div class="font-mono small text-success">Discover Computing &bull; 2025</div>
-                  <div class="small text-muted">Co-Author &bull; Springer Nature Netherlands</div>
+                  <h3 class="h4 text-white fw-bold mb-3">Detecting GenAI assistance in programming assessments with over-uniqueness and sample matching</h3>
+                  <p class="text-secondary mb-4" style="text-align: justify; line-height: 1.65;">
+                    <strong class="text-light">Abstract:</strong> Proposes over-uniqueness metrics and reference sample matching to distinguish student-written solutions from LLM-generated code in introductory programming assessments. By measuring anomalous syntactic divergence against expected student baselines, the approach flags GenAI-assisted submissions without relying solely on fragile watermark or perplexity heuristics.
+                  </p>
+                </div>
+                <div class="d-flex gap-4 pt-3 border-top border-secondary border-opacity-25">
+                  <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalSpringer2025">Full Details</button>
+                  <a href="https://doi.org/10.1007/s10791-025-09884-9" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Read Paper &rarr;</a>
                 </div>
               </div>
-              <h3 class="h4 text-white fw-bold mb-3">Detecting GenAI assistance in programming assessments with over-uniqueness and sample matching</h3>
-              <p class="text-secondary mb-4" style="text-align: justify;">Proposes over-uniqueness metrics and reference sample matching to distinguish student-written solutions from LLM-generated code in introductory programming courses.</p>
-            </div>
-            <div class="d-flex gap-4 pt-3 border-top border-secondary border-opacity-25">
-              <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalSpringer2025">Read Abstract</button>
-              <a href="https://doi.org/10.1007/s10791-025-09884-9" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Read Paper &rarr;</a>
             </div>
           </article>
 
           <article class="ns-card-large ns-pub-showcase-card" id="pub-card-ioces" data-cat="conference">
-            <div>
-              <div class="d-flex align-items-center gap-3 mb-3">
-                <div class="ns-logo-box"><img src="img/ioces.webp" alt="IOCES MDPI logo" width="66" height="44" loading="lazy" /></div>
+            <div class="ns-pub-split">
+              <div>
+                <div class="ns-pub-logo-lg mb-3"><img src="img/ioces.webp" alt="IOCES MDPI logo" width="200" height="120" loading="lazy" /></div>
+                <div class="font-mono small text-warning mb-1">IOCES &bull; 2026</div>
+                <div class="small text-muted">First Author &bull; MDPI Switzerland</div>
+                <div class="small text-muted">S-SPARC Flagship</div>
+              </div>
+              <div class="d-flex flex-column justify-content-between h-100">
                 <div>
-                  <div class="font-mono small text-warning">IOCES 2026 &bull; MDPI Switzerland</div>
-                  <div class="small text-muted">First Author &bull; S-SPARC</div>
+                  <h3 class="h4 text-white fw-bold mb-3">Promoting Sustainable Use of LLM Through Mindful Prompting and Gamification (S-SPARC)</h3>
+                  <p class="text-secondary mb-4" style="text-align: justify; line-height: 1.65;">
+                    <strong class="text-light">Abstract:</strong> Introduces S-SPARC, an eco-conscious AI learning assistant mitigating LLM energy waste and lazy prompting via FAISS semantic caching, tiered diagnostic gating, and gamification. Across 60 participants and 2,122,873 total tokens, S-SPARC achieved an 83.94% token reduction (1,781,845 tokens served via Knowledge Base reuse) while preserving learning outcomes.
+                  </p>
+                </div>
+                <div class="d-flex gap-4 pt-3 border-top border-secondary border-opacity-25">
+                  <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalIOCES2026">Full Details</button>
+                  <a href="https://sciforum.net/event/IOCES2026?subscribe&section=#session4095" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">View Abstract &rarr;</a>
                 </div>
               </div>
-              <h3 class="h4 text-white fw-bold mb-3">Promoting Sustainable Use of LLM Through Mindful Prompting and Gamification (S-SPARC)</h3>
-              <p class="text-secondary mb-4" style="text-align: justify;">Presents S-SPARC, achieving an 83.94% token reduction across 2,122,873 tokens in controlled trials with 60 students via FAISS semantic caching and diagnostic gating.</p>
-            </div>
-            <div class="d-flex gap-4 pt-3 border-top border-secondary border-opacity-25">
-              <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalIOCES2026">Read Abstract</button>
-              <a href="https://sciforum.net/event/IOCES2026?subscribe&section=#session4095" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">View Abstract &rarr;</a>
             </div>
           </article>
 
           <article class="ns-card-large ns-pub-showcase-card" id="pub-card-icicl" data-cat="conference">
-            <div>
-              <div class="d-flex align-items-center gap-3 mb-3">
-                <div class="ns-logo-box"><img src="img/icicl.png" alt="ICICL Springer logo" width="66" height="44" loading="lazy" /></div>
+            <div class="ns-pub-split">
+              <div>
+                <div class="ns-pub-logo-lg mb-3"><img src="img/icicl.png" alt="ICICL Springer logo" width="200" height="120" loading="lazy" /></div>
+                <div class="font-mono small text-info mb-1">ICICL &bull; 2026</div>
+                <div class="small text-muted">First Author &bull; Springer Nature</div>
+                <div class="small text-muted">Lecture Notes</div>
+              </div>
+              <div class="d-flex flex-column justify-content-between h-100">
                 <div>
-                  <div class="font-mono small text-info">ICICL 2026 &bull; Springer Nature</div>
-                  <div class="small text-muted">First Author &bull; Lecture Notes</div>
+                  <h3 class="h4 text-white fw-bold mb-3">How Unique and Accurate Is GenAI Generated Code in Introductory Programming?</h3>
+                  <p class="text-secondary mb-4" style="text-align: justify; line-height: 1.65;">
+                    <strong class="text-light">Abstract:</strong> Conducts an empirical evaluation of Generative AI code outputs across introductory programming assignments. Results reveal that GenAI-generated programs achieved 80% structural uniqueness and 81% functional accuracy, demonstrating why conventional similarity detectors struggle and highlighting the urgent need for automated GenAI-aware plagiarism detection.
+                  </p>
+                </div>
+                <div class="d-flex gap-4 pt-3 border-top border-secondary border-opacity-25">
+                  <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalICICL2024">Full Details</button>
+                  <a href="https://doi.org/10.1007/978-3-032-20381-6_50" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Read Paper &rarr;</a>
                 </div>
               </div>
-              <h3 class="h4 text-white fw-bold mb-3">How Unique and Accurate Is GenAI Generated Code in Introductory Programming?</h3>
-              <p class="text-secondary mb-4" style="text-align: justify;">Empirical evaluation showing GenAI-generated introductory programs reached 80% uniqueness and 81% accuracy, highlighting urgent needs for automated GenAI detectors.</p>
-            </div>
-            <div class="d-flex gap-4 pt-3 border-top border-secondary border-opacity-25">
-              <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalICICL2024">Read Abstract</button>
-              <a href="https://doi.org/10.1007/978-3-032-20381-6_50" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Read Paper &rarr;</a>
             </div>
           </article>
 
           <article class="ns-card-large ns-pub-showcase-card" id="pub-card-icalt" data-cat="conference">
-            <div>
-              <div class="d-flex align-items-center gap-3 mb-3">
-                <div class="ns-logo-box"><img src="img/icalt.png" alt="IEEE ICALT logo" width="66" height="44" loading="lazy" /></div>
+            <div class="ns-pub-split">
+              <div>
+                <div class="ns-pub-logo-lg mb-3"><img src="img/icalt.png" alt="IEEE ICALT logo" width="200" height="120" loading="lazy" /></div>
+                <div class="font-mono small text-info mb-1">IEEE ICALT &bull; 2025</div>
+                <div class="small text-muted">Co-Author &bull; IEEE Conference</div>
+                <div class="small text-muted">Taiwan</div>
+              </div>
+              <div class="d-flex flex-column justify-content-between h-100">
                 <div>
-                  <div class="font-mono small text-info">IEEE ICALT &bull; 2025</div>
-                  <div class="small text-muted">Co-Author &bull; IEEE Conference (Taiwan)</div>
+                  <h3 class="h4 text-white fw-bold mb-3">Web-Based Similarity Detector for Programming Plagiarism</h3>
+                  <p class="text-secondary mb-4" style="text-align: justify; line-height: 1.65;">
+                    <strong class="text-light">Abstract:</strong> Presents a browser-accessible, web-based source code similarity detection architecture tailored for programming courses. Eliminates local setup friction for educators while providing clear visual token-alignment reports to identify suspicious code reuse across multi-language student submissions.
+                  </p>
+                </div>
+                <div class="d-flex gap-4 pt-3 border-top border-secondary border-opacity-25">
+                  <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalICALT2025">Full Details</button>
+                  <a href="https://doi.org/10.1109/ICALT64023.2025.00113" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Read Paper &rarr;</a>
                 </div>
               </div>
-              <h3 class="h4 text-white fw-bold mb-3">Web-Based Similarity Detector for Programming Plagiarism</h3>
-              <p class="text-secondary mb-4" style="text-align: justify;">Web-based code similarity detection architecture enabling accessible programming integrity checks for instructors and students.</p>
-            </div>
-            <div class="d-flex gap-4 pt-3 border-top border-secondary border-opacity-25">
-              <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalICALT2025">Read Abstract</button>
-              <a href="https://doi.org/10.1109/ICALT64023.2025.00113" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Read Paper &rarr;</a>
             </div>
           </article>
 
           <article class="ns-card-large ns-pub-showcase-card" id="pub-card-jaic" data-cat="journal">
-            <div>
-              <div class="d-flex align-items-center gap-3 mb-3">
-                <div class="ns-logo-box"><img src="img/jaic.jpg" alt="JAIC logo" width="66" height="44" loading="lazy" /></div>
+            <div class="ns-pub-split">
+              <div>
+                <div class="ns-pub-logo-lg mb-3"><img src="img/jaic.jpg" alt="JAIC logo" width="200" height="120" loading="lazy" /></div>
+                <div class="font-mono small text-success mb-1">JAIC Journal &bull; 2024</div>
+                <div class="small text-muted">First Author &bull; SINTA</div>
+                <div class="small text-muted">Politeknik Negeri Batam</div>
+              </div>
+              <div class="d-flex flex-column justify-content-between h-100">
                 <div>
-                  <div class="font-mono small text-success">JAIC Journal &bull; 2024</div>
-                  <div class="small text-muted">First Author &bull; Politeknik Negeri Batam</div>
+                  <h3 class="h4 text-white fw-bold mb-3">ChatGPT Impact Analysis on API Testing: A Controlled Experiment</h3>
+                  <p class="text-secondary mb-4" style="text-align: justify; line-height: 1.65;">
+                    <strong class="text-light">Abstract:</strong> Reports a controlled experiment measuring how ChatGPT assistance affects software engineering students performing REST API testing tasks. Compares test-case coverage, task completion speed, and conceptual comprehension between AI-assisted and control groups, revealing trade-offs between velocity and deep debugging mastery.
+                  </p>
+                </div>
+                <div class="d-flex gap-4 pt-3 border-top border-secondary border-opacity-25">
+                  <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalJAIC2024">Full Details</button>
+                  <a href="https://doi.org/10.30871/jaic.v8i2.8182" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Read Paper &rarr;</a>
                 </div>
               </div>
-              <h3 class="h4 text-white fw-bold mb-3">ChatGPT Impact Analysis on API Testing: A Controlled Experiment</h3>
-              <p class="text-secondary mb-4" style="text-align: justify;">Controlled experiment evaluating how ChatGPT affects student API testing scores, completion speed, and conceptual understanding.</p>
-            </div>
-            <div class="d-flex gap-4 pt-3 border-top border-secondary border-opacity-25">
-              <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalJAIC2024">Read Abstract</button>
-              <a href="https://doi.org/10.30871/jaic.v8i2.8182" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Read Paper &rarr;</a>
             </div>
           </article>
 
           <article class="ns-card-large ns-pub-showcase-card" id="pub-card-konstelasi" data-cat="conference">
-            <div>
-              <div class="d-flex align-items-center gap-3 mb-3">
-                <div class="ns-logo-box"><img src="img/konstelasi.png" alt="KONSTELASI logo" width="66" height="44" loading="lazy" /></div>
+            <div class="ns-pub-split">
+              <div>
+                <div class="ns-pub-logo-lg mb-3"><img src="img/konstelasi.png" alt="KONSTELASI logo" width="200" height="120" loading="lazy" /></div>
+                <div class="font-mono small text-info mb-1">KONSTELASI &bull; 2024</div>
+                <div class="small text-muted">First Author &bull; Atma Jaya</div>
+                <div class="small text-muted">Yogyakarta</div>
+              </div>
+              <div class="d-flex flex-column justify-content-between h-100">
                 <div>
-                  <div class="font-mono small text-info">KONSTELASI &bull; 2024</div>
-                  <div class="small text-muted">First Author &bull; Atma Jaya Yogyakarta</div>
+                  <h3 class="h4 text-white fw-bold mb-3">Transformasi Ekosistem Digital melalui Implementasi Super App Kantor</h3>
+                  <p class="text-secondary mb-4" style="text-align: justify; line-height: 1.65;">
+                    <strong class="text-light">Abstract:</strong> Documents an enterprise digital transformation case study unifying fragmented internal workflows into a single Super App architecture. Details system integration, automated operational reporting, and measurable efficiency improvements across daily enterprise administration.
+                  </p>
+                </div>
+                <div class="d-flex gap-4 pt-3 border-top border-secondary border-opacity-25">
+                  <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalKONSTELASI2024">Full Details</button>
+                  <a href="https://doi.org/10.24002/konstelasi.v4i1.9179" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Read Paper &rarr;</a>
                 </div>
               </div>
-              <h3 class="h4 text-white fw-bold mb-3">Transformasi Ekosistem Digital melalui Implementasi Super App Kantor</h3>
-              <p class="text-secondary mb-4" style="text-align: justify;">Case study on enterprise digital transformation through unified Super App architecture streamlining internal workflows and operational data.</p>
-            </div>
-            <div class="d-flex gap-4 pt-3 border-top border-secondary border-opacity-25">
-              <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalKONSTELASI2024">Read Abstract</button>
-              <a href="https://doi.org/10.24002/konstelasi.v4i1.9179" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Read Paper &rarr;</a>
             </div>
           </article>
 
           <article class="ns-card-large ns-pub-showcase-card" id="pub-card-icsthe" data-cat="conference">
-            <div>
-              <div class="d-flex align-items-center gap-3 mb-3">
-                <div class="ns-logo-box"><img src="img/icsthe.jpg" alt="ICSTHE logo" width="66" height="44" loading="lazy" /></div>
+            <div class="ns-pub-split">
+              <div>
+                <div class="ns-pub-logo-lg mb-3"><img src="img/icsthe.jpg" alt="ICSTHE logo" width="200" height="120" loading="lazy" /></div>
+                <div class="font-mono small text-info mb-1">ICSTHE &bull; 2024</div>
+                <div class="small text-muted">First Author &bull; Krida Wacana</div>
+                <div class="small text-muted">Smart Mobility</div>
+              </div>
+              <div class="d-flex flex-column justify-content-between h-100">
                 <div>
-                  <div class="font-mono small text-info">ICSTHE &bull; 2024</div>
-                  <div class="small text-muted">First Author &bull; Krida Wacana</div>
+                  <h3 class="h4 text-white fw-bold mb-3">ParkSphere: Smart Mobility Solution for Sustainable Urban Parking</h3>
+                  <p class="text-secondary mb-4" style="text-align: justify; line-height: 1.65;">
+                    <strong class="text-light">Abstract:</strong> Introduces ParkSphere, a WhatsApp-integrated smart parking assistant providing real-time slot availability and guidance. Designed to cut urban cruising time, reduce fuel waste, and lower city-center carbon emissions without requiring dedicated app installation.
+                  </p>
+                </div>
+                <div class="d-flex gap-4 pt-3 border-top border-secondary border-opacity-25">
+                  <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalICST2024">Full Details</button>
+                  <a href="https://youtu.be/QeGgcQXul54" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Watch Video &rarr;</a>
                 </div>
               </div>
-              <h3 class="h4 text-white fw-bold mb-3">ParkSphere: Smart Mobility Solution for Sustainable Urban Parking</h3>
-              <p class="text-secondary mb-4" style="text-align: justify;">WhatsApp-integrated smart parking assistant providing real-time availability to reduce urban traffic search time and emissions.</p>
-            </div>
-            <div class="d-flex gap-4 pt-3 border-top border-secondary border-opacity-25">
-              <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalICST2024">Read Abstract</button>
-              <a href="https://youtu.be/QeGgcQXul54" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Watch Video &rarr;</a>
             </div>
           </article>
 
           <article class="ns-card-large ns-pub-showcase-card" id="pub-card-tale" data-cat="conference">
-            <div>
-              <div class="d-flex align-items-center gap-3 mb-3">
-                <div class="ns-logo-box"><img src="img/tale.png" alt="IEEE TALE logo" width="66" height="44" loading="lazy" /></div>
+            <div class="ns-pub-split">
+              <div>
+                <div class="ns-pub-logo-lg mb-3"><img src="img/tale.png" alt="IEEE TALE logo" width="200" height="120" loading="lazy" /></div>
+                <div class="font-mono small text-info mb-1">IEEE TALE &bull; 2023</div>
+                <div class="small text-muted">Co-Author &bull; IEEE Conference</div>
+                <div class="small text-muted">New Zealand</div>
+              </div>
+              <div class="d-flex flex-column justify-content-between h-100">
                 <div>
-                  <div class="font-mono small text-info">IEEE TALE &bull; 2023</div>
-                  <div class="small text-muted">Co-Author &bull; IEEE Conference (New Zealand)</div>
+                  <h3 class="h4 text-white fw-bold mb-3">Plagiarism and AI Assistance Misuse in Web Programming: Unfair Benefits and Characteristics</h3>
+                  <p class="text-secondary mb-4" style="text-align: justify; line-height: 1.65;">
+                    <strong class="text-light">Abstract:</strong> Investigates unfair grading advantages and behavioral characteristics of unattributed AI assistance and plagiarism in web programming coursework. Identifies distinct submission signatures across HTML/CSS/JS tasks to inform fairer assessment design and academic integrity policies.
+                  </p>
+                </div>
+                <div class="d-flex gap-4 pt-3 border-top border-secondary border-opacity-25">
+                  <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalTALE2023">Full Details</button>
+                  <a href="https://doi.org/10.1109/TALE56641.2023.10398397" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Read Paper &rarr;</a>
                 </div>
               </div>
-              <h3 class="h4 text-white fw-bold mb-3">Plagiarism and AI Assistance Misuse in Web Programming: Unfair Benefits and Characteristics</h3>
-              <p class="text-secondary mb-4" style="text-align: justify;">Analyzes unfair grading advantages and behavioral patterns of AI assistance misuse in web programming assessments.</p>
-            </div>
-            <div class="d-flex gap-4 pt-3 border-top border-secondary border-opacity-25">
-              <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalTALE2023">Read Abstract</button>
-              <a href="https://doi.org/10.1109/TALE56641.2023.10398397" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Read Paper &rarr;</a>
             </div>
           </article>
         </div>
