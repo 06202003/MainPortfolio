@@ -44,13 +44,31 @@ function initScene(THREE, canvas, quality) {
   camera.position.set(0, 0, 16);
 
   const neuralField = createNeuralField(THREE, quality);
-  const sparcViz = createSparcViz(THREE);
   scene.add(neuralField.group);
-  scene.add(sparcViz.group);
+
+  // Dedicated crisp S-SPARC 3D Renderer inside #sparc-viz-anchor
+  const sparcCanvas = document.getElementById('sparc-3d-canvas');
+  let sparcRenderer = null;
+  let sparcScene = null;
+  let sparcCamera = null;
+  let sparcViz = null;
+
+  if (sparcCanvas) {
+    sparcRenderer = new THREE.WebGLRenderer({ canvas: sparcCanvas, antialias: true, alpha: true });
+    sparcRenderer.setPixelRatio(quality.dpr);
+    const sw = sparcCanvas.clientWidth || 480;
+    const sh = sparcCanvas.clientHeight || 210;
+    sparcRenderer.setSize(sw, sh, false);
+    sparcScene = new THREE.Scene();
+    sparcCamera = new THREE.PerspectiveCamera(42, sw / sh, 0.1, 50);
+    sparcCamera.position.set(0, 0.15, 5.2);
+    sparcViz = createSparcViz(THREE);
+    sparcScene.add(sparcViz.group);
+  }
 
   // Hide static SVG fallback once 3D S-SPARC visualization is live
   const svgFallback = document.getElementById('sparc-svg-fallback');
-  if (svgFallback) {
+  if (svgFallback && sparcViz) {
     svgFallback.style.display = 'none';
   }
 
@@ -87,13 +105,21 @@ function initScene(THREE, canvas, quality) {
     camera.updateProjectionMatrix();
     renderer.setPixelRatio(nextDpr);
     renderer.setSize(window.innerWidth, window.innerHeight);
+    if (sparcRenderer && sparcCanvas && sparcCamera) {
+      const sw = sparcCanvas.clientWidth || 480;
+      const sh = sparcCanvas.clientHeight || 210;
+      sparcCamera.aspect = sw / sh;
+      sparcCamera.updateProjectionMatrix();
+      sparcRenderer.setSize(sw, sh, false);
+    }
   }
   window.addEventListener('resize', onResize, { passive: true });
 
   // Teardown disposal
   window.addEventListener('pagehide', () => {
     neuralField.dispose();
-    sparcViz.dispose();
+    if (sparcViz) sparcViz.dispose();
+    if (sparcRenderer) sparcRenderer.dispose();
     renderer.dispose();
   });
 
@@ -122,7 +148,6 @@ function initScene(THREE, canvas, quality) {
       ? '#2dd4a0'
       : (window.scrollY > window.innerHeight * 2.2 ? '#38bdf8' : '#2dd4a0');
     neuralField.update(elapsed, scrollState.heroOpacity, stageTint);
-    sparcViz.update(elapsed, scrollState.sparcProgress);
 
     camera.lookAt(
       scrollState.lookTargetX + mouse.x * 0.45,
@@ -130,6 +155,11 @@ function initScene(THREE, canvas, quality) {
       scrollState.lookTargetZ
     );
     renderer.render(scene, camera);
+
+    if (sparcRenderer && sparcScene && sparcCamera && sparcViz) {
+      sparcViz.update(elapsed, scrollState.sparcProgress);
+      sparcRenderer.render(sparcScene, sparcCamera);
+    }
 
     if (debugHud) {
       const maxScroll = Math.max(1, document.body.scrollHeight - window.innerHeight);

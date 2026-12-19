@@ -109,9 +109,9 @@ export function createScrollDirector(camera) {
         },
       });
       sparcTl
-        .to(camera.position, { x: 22.8, y: 0.1, z: 5.5, duration: 0.25, ease: 'power1.inOut' }, 0)
-        .to(state, { lookTargetX: 23.2, lookTargetY: 0.1, lookTargetZ: -2, heroOpacity: 0.2, duration: 0.25, ease: 'power1.inOut' }, 0)
-        .to(state, { sparcProgress: 1, duration: 0.75, ease: 'none' }, 0.2);
+        .to(camera.position, { x: -2.0, y: 0.4, z: 11.0, duration: 0.3, ease: 'power1.inOut' }, 0)
+        .to(state, { heroOpacity: 0.65, duration: 0.3, ease: 'power1.inOut' }, 0)
+        .to(state, { sparcProgress: 1, duration: 0.9, ease: 'none' }, 0.05);
     }
 
     // 3. Publications -> Projects -> Contact: Continuous 3D Camera Sweep

@@ -17,7 +17,7 @@ const SESSIONS = [
 
 export function createSparcViz(THREE) {
   const group = new THREE.Group();
-  group.position.set(24, 0, -2);
+  group.position.set(0, 0, 0);
 
   const queryOrigin = new THREE.Vector3(-2.6, 0.0, 0.6);
   const kbCenter = new THREE.Vector3(0.4, 0.85, 0.0);

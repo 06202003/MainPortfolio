@@ -523,7 +523,8 @@
                   <button type="button" class="ns-filter-btn" data-sparc-tab="poster">Poster</button>
                 </div>
 
-                <div id="sparc-tab-live" class="sparc-pane active" style="min-height: 170px;">
+                <div id="sparc-tab-live" class="sparc-pane active position-relative" style="min-height: 210px;">
+                  <canvas id="sparc-3d-canvas" aria-hidden="true" style="width: 100%; height: 210px; display: block; border-radius: 8px;"></canvas>
                   <!-- Static SVG Fallback (hidden when 3D active; visible on reduced-motion/no-WebGL) -->
                   <div id="sparc-svg-fallback" class="my-2 text-center">
                     <svg viewBox="0 0 420 150" class="w-100" style="max-height: 165px;" role="img" aria-label="S-SPARC retrieval vs LLM inference flow">
