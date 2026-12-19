@@ -352,9 +352,8 @@
   <!-- Navigation (6 items + Contact Me CTA) -->
   <nav class="navbar navbar-expand-lg navbar-dark sticky-top ns-navbar" aria-label="Main Navigation">
     <div class="container">
-      <a class="ns-brand" href="#home" aria-label="Yehezkiel David Setiawan - Home">
+      <a class="ns-brand" href="#home" aria-label="Home">
         <canvas id="trex-brand-canvas" width="56" height="30" aria-hidden="true"></canvas>
-        <span>Yehezkiel David</span>
       </a>
       <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
         aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation menu">
@@ -385,7 +384,8 @@
         <div class="row align-items-center justify-content-center g-4">
           <div class="col-lg-7">
             <div class="ns-hero-role" id="heroTypewriter">AI Engineer &amp; LLM Researcher</div>
-            <h1 class="ns-hero-title" id="heroTitle">Yehezkiel David Setiawan</h1>
+            <h1 class="ns-hero-title mb-2" id="heroTitle">Yehezkiel David Setiawan</h1>
+            <p class="font-mono small text-success fst-italic mb-4" style="letter-spacing: 0.08em;">&ldquo;Ad Maiora Natus Sum&rdquo;</p>
             <p class="ns-hero-summary">
               AI Engineer and researcher specializing in sustainable Large Language Model architectures, semantic code intelligence, and enterprise-scale systems. Graduated with a Master of Computer Science (Summa Cum Laude, GPA 4.00) from Maranatha Christian University and lead researcher of S-SPARC.
             </p>
@@ -446,8 +446,7 @@
             <div class="col-lg-6">
               <span class="ns-eyebrow">Flagship Research &bull; AIREA 2026 Merit Award (Hong Kong)</span>
               <h2 class="ns-section-title mb-1">S-SPARC</h2>
-              <p class="text-success fw-semibold mb-2">Smart Personal Assistant for Responsible Consumption</p>
-              <p class="small font-mono text-info mb-3" id="sparc-phase-text">Phase P1–P2: Initial student prompts route heavily to LLM inference.</p>
+              <p class="text-success fw-semibold mb-4">Smart Personal Assistant for Responsible Consumption</p>
 
               <div class="ns-sparc-metrics">
                 <div>
@@ -495,18 +494,26 @@
               </div>
             </div>
 
-            <!-- Right: Chart & Video Showcase + Live Aggregate Scroll Counter -->
+            <!-- Right: 3D Flow, Chart & Video Showcase + Verified Aggregate Counters -->
             <div class="col-lg-6">
               <div class="ns-sparc-viz-box" id="sparc-viz-anchor">
                 <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
                   <div class="d-flex gap-2" id="sparcTabBar">
-                    <button type="button" class="ns-filter-btn active" data-sparc-tab="chart">Token Chart</button>
+                    <button type="button" class="ns-filter-btn active" data-sparc-tab="3d">3D Flow</button>
+                    <button type="button" class="ns-filter-btn" data-sparc-tab="chart">Token Chart</button>
                     <button type="button" class="ns-filter-btn" data-sparc-tab="video">AIREA Video</button>
                   </div>
-                  <span class="font-mono small text-muted" id="sparc-session-label">Session P1 &rarr; P7</span>
+                  <div class="d-flex align-items-center gap-2 font-mono" style="font-size: 0.72rem;">
+                    <span class="text-success">&bull; Knowledge Base</span>
+                    <span style="color: #fbbf24;">&bull; LLM</span>
+                  </div>
                 </div>
 
-                <div id="sparc-tab-chart" class="sparc-pane my-3 text-center">
+                <div id="sparc-tab-3d" class="sparc-pane my-2 position-relative">
+                  <canvas id="sparc-3d-canvas" style="width: 100%; height: 250px; display: block;" aria-label="S-SPARC 3D Knowledge Base vs LLM Inference routing visualization"></canvas>
+                </div>
+
+                <div id="sparc-tab-chart" class="sparc-pane d-none my-3 text-center">
                   <img src="img/token-usage-chart.jpg" alt="S-SPARC Token Usage per Practical Session Chart" class="img-fluid rounded-3" style="max-height: 230px; object-fit: contain;" loading="lazy" width="600" height="338" />
                 </div>
 
@@ -548,7 +555,8 @@
               <button class="ns-filter-btn" data-filter="journal">Journals (4)</button>
               <button class="ns-filter-btn" data-filter="conference">Conferences (6)</button>
             </div>
-            <div class="ns-scroller-nav">
+            <div class="ns-scroller-nav align-items-center">
+              <span class="font-mono small text-muted me-2" id="pubPageIndicator">01 / 10</span>
               <button type="button" class="ns-scroller-btn" id="pubPrevBtn" aria-label="Previous publication"><i class="fa-solid fa-chevron-left"></i></button>
               <button type="button" class="ns-scroller-btn" id="pubNextBtn" aria-label="Next publication"><i class="fa-solid fa-chevron-right"></i></button>
             </div>
@@ -740,6 +748,7 @@
     </section>
 
     <!-- 5. PEER REVIEW (Scrollable Showcase Cards) -->
+    <!-- 5. PEER REVIEW (1-Card-Per-Page Horizontal Scroll Showcase) -->
     <section id="peer-review" class="ns-section" aria-label="Peer review verification">
       <div class="container">
         <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
@@ -748,7 +757,8 @@
             <h2 class="ns-section-title mb-1">Peer Review &amp; Editorial Service</h2>
             <p class="ns-section-desc mb-0">Verified technical peer reviews for Nature Portfolio, Springer Nature, and Taylor &amp; Francis.</p>
           </div>
-          <div class="ns-scroller-nav">
+          <div class="ns-scroller-nav align-items-center">
+            <span class="font-mono small text-muted me-2" id="prPageIndicator">01 / 03</span>
             <button type="button" class="ns-scroller-btn" id="prPrevBtn" aria-label="Previous certificate"><i class="fa-solid fa-chevron-left"></i></button>
             <button type="button" class="ns-scroller-btn" id="prNextBtn" aria-label="Next certificate"><i class="fa-solid fa-chevron-right"></i></button>
           </div>
@@ -756,137 +766,169 @@
 
         <div class="ns-h-scroller" id="prScroller">
           <article class="ns-card-large ns-pr-showcase-card">
-            <div class="ns-proj-thumb rounded-3 mb-3">
-              <img src="img/Reviewer%20Certificate%2027%20July%202026%20(1)_page-0001.jpg" alt="Scientific Data Certificate" class="cover" loading="lazy" width="460" height="288" />
+            <div class="ns-showcase-split">
+              <div class="ns-proj-thumb rounded-3">
+                <img src="img/Reviewer%20Certificate%2027%20July%202026%20(1)_page-0001.jpg" alt="Scientific Data Certificate" class="cover" loading="lazy" width="600" height="375" />
+              </div>
+              <div>
+                <div class="font-mono small text-success mb-2">Nature Portfolio &bull; Scopus Q1 &bull; IF 9.8</div>
+                <h3 class="h3 text-white fw-bold mb-3">Scientific Data</h3>
+                <p class="text-secondary mb-4" style="text-align: justify;">Evaluated research dataset descriptions, experimental reproducibility, and FAIR data compliance.</p>
+                <button type="button" class="ns-link-action ns-link-accent" data-bs-toggle="modal" data-bs-target="#modalPeerReviewGallery">View Full Certificate &rarr;</button>
+              </div>
             </div>
-            <div class="font-mono small text-success mb-1">Nature Portfolio &bull; Scopus Q1 &bull; IF 9.8</div>
-            <h3 class="h5 text-white fw-bold mb-2">Scientific Data</h3>
-            <p class="small text-muted mb-3">Evaluated research dataset descriptions, experimental reproducibility, and FAIR data compliance.</p>
-            <button type="button" class="ns-link-action ns-link-accent" data-bs-toggle="modal" data-bs-target="#modalPeerReviewGallery">View Full Certificate &rarr;</button>
           </article>
 
           <article class="ns-card-large ns-pr-showcase-card">
-            <div class="ns-proj-thumb rounded-3 mb-3">
-              <img src="img/RIPR_Springer.jpeg" alt="Research Integrity Certificate" class="cover" loading="lazy" width="460" height="288" />
+            <div class="ns-showcase-split">
+              <div class="ns-proj-thumb rounded-3">
+                <img src="img/RIPR_Springer.jpeg" alt="Research Integrity Certificate" class="cover" loading="lazy" width="600" height="375" />
+              </div>
+              <div>
+                <div class="font-mono small text-info mb-2">BMC / Springer Nature &bull; COPE Compliant</div>
+                <h3 class="h3 text-white fw-bold mb-3">Research Integrity &amp; Peer Review</h3>
+                <p class="text-secondary mb-4" style="text-align: justify;">Technical peer review evaluating publication ethics, peer review standards, and AI transparency.</p>
+                <button type="button" class="ns-link-action ns-link-accent" data-bs-toggle="modal" data-bs-target="#modalPeerReviewGallery">View Full Certificate &rarr;</button>
+              </div>
             </div>
-            <div class="font-mono small text-info mb-1">BMC / Springer Nature &bull; COPE Compliant</div>
-            <h3 class="h5 text-white fw-bold mb-2">Research Integrity &amp; Peer Review</h3>
-            <p class="small text-muted mb-3">Technical peer review evaluating publication ethics, peer review standards, and AI transparency.</p>
-            <button type="button" class="ns-link-action ns-link-accent" data-bs-toggle="modal" data-bs-target="#modalPeerReviewGallery">View Full Certificate &rarr;</button>
           </article>
 
           <article class="ns-card-large ns-pr-showcase-card">
-            <div class="ns-proj-thumb rounded-3 mb-3">
-              <img src="img/taylor%20fracis%20Applied%20Artificial%20Intelligence.jpeg" alt="Applied Artificial Intelligence Record" class="cover" loading="lazy" width="460" height="288" />
+            <div class="ns-showcase-split">
+              <div class="ns-proj-thumb rounded-3">
+                <img src="img/taylor%20fracis%20Applied%20Artificial%20Intelligence.jpeg" alt="Applied Artificial Intelligence Record" class="cover" loading="lazy" width="600" height="375" />
+              </div>
+              <div>
+                <div class="font-mono small text-warning mb-2">Taylor &amp; Francis &bull; Scopus Q2</div>
+                <h3 class="h3 text-white fw-bold mb-3">Applied Artificial Intelligence</h3>
+                <p class="text-secondary mb-4" style="text-align: justify;">Reviewed blockchain integration, Federated Learning, and adaptive verification algorithms.</p>
+                <button type="button" class="ns-link-action ns-link-accent" data-bs-toggle="modal" data-bs-target="#modalPeerReviewGallery">View Full Record &rarr;</button>
+              </div>
             </div>
-            <div class="font-mono small text-warning mb-1">Taylor &amp; Francis &bull; Scopus Q2</div>
-            <h3 class="h5 text-white fw-bold mb-2">Applied Artificial Intelligence</h3>
-            <p class="small text-muted mb-3">Reviewed blockchain integration, Federated Learning, and adaptive verification algorithms.</p>
-            <button type="button" class="ns-link-action ns-link-accent" data-bs-toggle="modal" data-bs-target="#modalPeerReviewGallery">View Full Record &rarr;</button>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 6. SELECTED PROJECTS (3 Primary + 3 Secondary Highlights -> projects.html) -->
+    <!-- 6. SELECTED PROJECTS (1-Project-Per-Page Horizontal Scroll Showcase -> projects.html) -->
     <section id="portfolio" class="ns-section" aria-label="Selected projects">
       <div class="container">
-        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-5">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
           <div>
             <span class="ns-eyebrow">Selected Work</span>
-            <h2 class="ns-section-title mb-0">Selected Projects</h2>
+            <h2 class="ns-section-title mb-1">Selected Projects</h2>
+            <p class="ns-section-desc mb-0">Scroll horizontally to explore each primary &amp; secondary engineering highlight.</p>
           </div>
-          <a href="projects.html" class="ns-btn-ghost">
-            <span>View all projects</span>
-            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-          </a>
+          <div class="d-flex align-items-center gap-3 flex-wrap">
+            <a href="projects.html" class="ns-btn-ghost">
+              <span>View all projects</span>
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+            <div class="ns-scroller-nav align-items-center">
+              <span class="font-mono small text-muted me-2" id="projPageIndicator">01 / 06</span>
+              <button type="button" class="ns-scroller-btn" id="projPrevBtn" aria-label="Previous project"><i class="fa-solid fa-chevron-left"></i></button>
+              <button type="button" class="ns-scroller-btn" id="projNextBtn" aria-label="Next project"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+          </div>
         </div>
 
-        <div class="ns-bento-projects">
+        <div class="ns-h-scroller" id="projScroller">
           <!-- Primary 1: S-SPARC AIREA 2026 (Hong Kong Merit Award) -->
-          <article class="ns-card-small ns-card-primary ns-tilt-card">
-            <div class="ns-proj-thumb">
-              <img src="img/airea.jpeg" class="cover" alt="S-SPARC AIREA 2026 Hong Kong Merit Award" loading="lazy" width="600" height="375" />
-            </div>
-            <div class="p-4 d-flex flex-column flex-grow-1">
-              <span class="font-mono small text-warning mb-1">Primary Highlight &bull; Hong Kong Merit Award</span>
-              <h3 class="h5 text-white fw-bold mb-2">S-SPARC (AIREA 2026)</h3>
-              <p class="small text-muted flex-grow-1">Eco-conscious AI learning system ranked among 212 international teams at EdUHK Hong Kong.</p>
-              <div class="d-flex gap-3 mt-2">
-                <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalAIREA2026">Details</button>
-                <a href="https://news.maranatha.edu/inovasi-ai-mahasiswa-informatika-maranatha-raih-penghargaan-internasional-di-hong-kong/" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Read News &rarr;</a>
+          <article class="ns-card-large ns-proj-showcase-card ns-card-primary">
+            <div class="ns-showcase-split">
+              <div class="ns-proj-thumb rounded-3">
+                <img src="img/airea.jpeg" class="cover" alt="S-SPARC AIREA 2026 Hong Kong Merit Award" loading="lazy" width="600" height="375" />
+              </div>
+              <div>
+                <span class="font-mono small text-warning d-block mb-2">Primary Highlight &bull; Hong Kong Merit Award</span>
+                <h3 class="h3 text-white fw-bold mb-3">S-SPARC (AIREA 2026)</h3>
+                <p class="text-secondary mb-4" style="text-align: justify;">Eco-conscious AI learning system ranked among 212 international teams at EdUHK Hong Kong, achieving 83.94% token reduction via semantic caching.</p>
+                <div class="d-flex gap-4">
+                  <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalAIREA2026">Details</button>
+                  <a href="https://news.maranatha.edu/inovasi-ai-mahasiswa-informatika-maranatha-raih-penghargaan-internasional-di-hong-kong/" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Read News &rarr;</a>
+                </div>
               </div>
             </div>
           </article>
 
           <!-- Primary 2: S-SPARC Impact-Edu 2026 -->
-          <article class="ns-card-small ns-card-primary ns-tilt-card">
-            <div class="ns-proj-thumb">
-              <img src="img/SL Yehezkiel David Setiawan_page-0001.jpg" class="cover" alt="S-SPARC Impact-Edu 2026 Most Favorite Poster" loading="lazy" width="600" height="375" />
-            </div>
-            <div class="p-4 d-flex flex-column flex-grow-1">
-              <span class="font-mono small text-warning mb-1">Primary Highlight &bull; Most Favorite Poster</span>
-              <h3 class="h5 text-white fw-bold mb-2">S-SPARC (Impact-Edu 2026)</h3>
-              <p class="small text-muted flex-grow-1">Awarded Most Favorite Poster at Telkom University for semantic knowledge reuse architecture.</p>
-              <div class="d-flex gap-3 mt-2">
-                <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalImpactEdu2026">Details</button>
-                <button class="ns-link-action ns-link-accent" data-bs-toggle="modal" data-bs-target="#modalPosterPdf" data-sparc-doc="cert">Certificate &rarr;</button>
+          <article class="ns-card-large ns-proj-showcase-card ns-card-primary">
+            <div class="ns-showcase-split">
+              <div class="ns-proj-thumb rounded-3">
+                <img src="img/SL Yehezkiel David Setiawan_page-0001.jpg" class="cover" alt="S-SPARC Impact-Edu 2026 Most Favorite Poster" loading="lazy" width="600" height="375" />
+              </div>
+              <div>
+                <span class="font-mono small text-warning d-block mb-2">Primary Highlight &bull; Most Favorite Poster</span>
+                <h3 class="h3 text-white fw-bold mb-3">S-SPARC (Impact-Edu 2026)</h3>
+                <p class="text-secondary mb-4" style="text-align: justify;">Awarded Most Favorite Poster at Telkom University for semantic knowledge reuse architecture and sustainable LLM inference gating.</p>
+                <div class="d-flex gap-4">
+                  <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalImpactEdu2026">Details</button>
+                  <button class="ns-link-action ns-link-accent" data-bs-toggle="modal" data-bs-target="#modalPosterPdf" data-sparc-doc="cert">Certificate &rarr;</button>
+                </div>
               </div>
             </div>
           </article>
 
           <!-- Primary 3: AI Cold Chain BRICS 2026 -->
-          <article class="ns-card-small ns-card-primary ns-tilt-card">
-            <div class="ns-proj-thumb">
-              <img src="img/brics.jpg" class="cover" alt="AI Cold Chain Monitoring BRICS 2026" loading="lazy" width="600" height="375" />
-            </div>
-            <div class="p-4 d-flex flex-column flex-grow-1">
-              <span class="font-mono small text-info mb-1">Primary Highlight &bull; BRICS 2026</span>
-              <h3 class="h5 text-white fw-bold mb-2">AI Cold Chain Monitoring</h3>
-              <p class="small text-muted flex-grow-1">AI-based spoilage risk prediction presented at the BRICS Industrial Innovation Contest Qualification.</p>
-              <div class="d-flex gap-3 mt-2">
-                <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalBRICS2026">Details</button>
-                <a href="https://news.maranatha.edu/inovasi-ai-dan-green-technology-mahasiswa-ftrc-tampil-di-brics-indonesia-overseas-qualification/" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Read News &rarr;</a>
+          <article class="ns-card-large ns-proj-showcase-card ns-card-primary">
+            <div class="ns-showcase-split">
+              <div class="ns-proj-thumb rounded-3">
+                <img src="img/brics.jpg" class="cover" alt="AI Cold Chain Monitoring BRICS 2026" loading="lazy" width="600" height="375" />
+              </div>
+              <div>
+                <span class="font-mono small text-info d-block mb-2">Primary Highlight &bull; BRICS 2026</span>
+                <h3 class="h3 text-white fw-bold mb-3">AI Cold Chain Monitoring</h3>
+                <p class="text-secondary mb-4" style="text-align: justify;">AI-based spoilage risk prediction and real-time thermal telemetry presented at the BRICS Industrial Innovation Contest Qualification.</p>
+                <div class="d-flex gap-4">
+                  <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalBRICS2026">Details</button>
+                  <a href="https://news.maranatha.edu/inovasi-ai-dan-green-technology-mahasiswa-ftrc-tampil-di-brics-indonesia-overseas-qualification/" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Read News &rarr;</a>
+                </div>
               </div>
             </div>
           </article>
 
           <!-- Secondary 1: SSTRANGE (Skripsi S1) -->
-          <article class="ns-card-small ns-tilt-card">
-            <div class="ns-proj-thumb">
-              <img src="https://img.youtube.com/vi/s1VIMZFjEK0/hqdefault.jpg" class="cover" alt="SSTRANGE GenAI Code Plagiarism Detection" loading="lazy" width="480" height="300" />
-            </div>
-            <div class="p-4 d-flex flex-column flex-grow-1">
-              <span class="font-mono small text-success mb-1">Secondary Highlight &bull; Skripsi (S1)</span>
-              <h3 class="h5 text-white fw-bold mb-2">SSTRANGE</h3>
-              <p class="small text-muted flex-grow-1">Generative AI code plagiarism detection system with 80.97% correctness and 80% uniqueness.</p>
-              <a href="https://youtu.be/s1VIMZFjEK0?si=bitRfkkjFwZ3cvjs" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent mt-2">Watch Demo &rarr;</a>
+          <article class="ns-card-large ns-proj-showcase-card">
+            <div class="ns-showcase-split">
+              <div class="ns-proj-thumb rounded-3">
+                <img src="https://img.youtube.com/vi/s1VIMZFjEK0/hqdefault.jpg" class="cover" alt="SSTRANGE GenAI Code Plagiarism Detection" loading="lazy" width="480" height="300" />
+              </div>
+              <div>
+                <span class="font-mono small text-success d-block mb-2">Secondary Highlight &bull; Skripsi (S1)</span>
+                <h3 class="h3 text-white fw-bold mb-3">SSTRANGE</h3>
+                <p class="text-secondary mb-4" style="text-align: justify;">Generative AI code plagiarism detection system achieving 80.97% correctness and 80% uniqueness in introductory programming assessments.</p>
+                <a href="https://youtu.be/s1VIMZFjEK0?si=bitRfkkjFwZ3cvjs" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Watch Demo &rarr;</a>
+              </div>
             </div>
           </article>
 
           <!-- Secondary 2: Green Mobility Hub (Juara 1 FIT Competition Salatiga) -->
-          <article class="ns-card-small ns-tilt-card">
-            <div class="ns-proj-thumb">
-              <img src="img/greenmobility.jpg" class="cover" alt="Green Mobility Hub 1st Place FIT Competition Salatiga" loading="lazy" width="480" height="300" />
-            </div>
-            <div class="p-4 d-flex flex-column flex-grow-1">
-              <span class="font-mono small text-warning mb-1">Secondary Highlight &bull; 1st Place FIT Salatiga</span>
-              <h3 class="h5 text-white fw-bold mb-2">Green Mobility Hub</h3>
-              <p class="small text-muted flex-grow-1">Urban energy efficiency and smart mobility web solution built in 12 hours at FIT Competition UKSW Salatiga.</p>
-              <a href="https://www.instagram.com/p/C-O2vzXzq5i/" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent mt-2">View Project &rarr;</a>
+          <article class="ns-card-large ns-proj-showcase-card">
+            <div class="ns-showcase-split">
+              <div class="ns-proj-thumb rounded-3">
+                <img src="img/greenmobility.jpg" class="cover" alt="Green Mobility Hub 1st Place FIT Competition Salatiga" loading="lazy" width="480" height="300" />
+              </div>
+              <div>
+                <span class="font-mono small text-warning d-block mb-2">Secondary Highlight &bull; 1st Place FIT Salatiga</span>
+                <h3 class="h3 text-white fw-bold mb-3">Green Mobility Hub</h3>
+                <p class="text-secondary mb-4" style="text-align: justify;">Urban energy efficiency and smart mobility web solution built in 12 hours at FIT Competition UKSW Salatiga, winning 1st Place.</p>
+                <a href="https://www.instagram.com/p/C-O2vzXzq5i/" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">View Project &rarr;</a>
+              </div>
             </div>
           </article>
 
           <!-- Secondary 3: AgriSense UNTAR -->
-          <article class="ns-card-small ns-tilt-card">
-            <div class="ns-proj-thumb">
-              <img src="img/agrisense.jpg" class="cover" alt="AgriSense AIoT Platform UNTAR" loading="lazy" width="480" height="300" />
-            </div>
-            <div class="p-4 d-flex flex-column flex-grow-1">
-              <span class="font-mono small text-warning mb-1">Secondary Highlight &bull; 3rd Place UNTAR</span>
-              <h3 class="h5 text-white fw-bold mb-2">AgriSense</h3>
-              <p class="small text-muted flex-grow-1">Satellite-based AIoT platform for real-time crop health and sustainable farming insights.</p>
-              <a href="https://untar.ac.id/2024/06/12/fti-untar-dorong-inovasi-dan-kreativitas-digital-untuk-masa-depan-indonesia/" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent mt-2">Read News &rarr;</a>
+          <article class="ns-card-large ns-proj-showcase-card">
+            <div class="ns-showcase-split">
+              <div class="ns-proj-thumb rounded-3">
+                <img src="img/agrisense.jpg" class="cover" alt="AgriSense AIoT Platform UNTAR" loading="lazy" width="480" height="300" />
+              </div>
+              <div>
+                <span class="font-mono small text-warning d-block mb-2">Secondary Highlight &bull; 3rd Place UNTAR</span>
+                <h3 class="h3 text-white fw-bold mb-3">AgriSense</h3>
+                <p class="text-secondary mb-4" style="text-align: justify;">Satellite-based AIoT platform delivering real-time crop health monitoring and sustainable farming insights.</p>
+                <a href="https://untar.ac.id/2024/06/12/fti-untar-dorong-inovasi-dan-kreativitas-digital-untuk-masa-depan-indonesia/" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Read News &rarr;</a>
+              </div>
             </div>
           </article>
         </div>
@@ -2147,7 +2189,8 @@
 
     <!-- Main Application & Lazy 3D Engine -->
     <script src="script/main.js?v=3" defer></script>
-    <script src="script/scroll-experience.js?v=1" defer></script>
+    <script src="script/scroll-experience.js?v=2" defer></script>
+    <script type="module" src="script/sparc-3d.js?v=1"></script>
 
     <!-- YZ.AI RAG Chatbot Widget -->
     <button id="yehez-chatbot-launcher" aria-label="Open YZ.AI Assistant">

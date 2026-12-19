@@ -71,62 +71,132 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================================
-  // 2. Lightweight Canvas 2D Particle Background (<= 110 particles)
+  // 2. Stage-Aware Ambient Canvas 2D (No Constellations)
+  //    - Hero: slow green-teal aurora + cursor-illuminated dot grid
+  //    - S-SPARC: floating token chips shifting amber -> 83.94% green
+  //    - Publications / Profile: dimmed calm gradient for reading focus
+  //    - Contact (#reach): 100% green chips slowing down (efficient system)
   // =========================================================================
   const bgCanvas = document.getElementById('neural-canvas');
   if (bgCanvas && !prefersReducedMotion) {
     const ctx = bgCanvas.getContext('2d');
     const isMobile = window.innerWidth < 768;
-    const COUNT = isMobile ? 48 : 105;
-    const MAX_DIST = isMobile ? 95 : 135;
     let w = (bgCanvas.width = window.innerWidth);
     let h = (bgCanvas.height = window.innerHeight);
 
-    const pts = Array.from({ length: COUNT }, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      vx: (Math.random() - 0.5) * 0.35,
-      vy: (Math.random() - 0.5) * 0.35,
-      r: 1 + Math.random() * 1.4,
-    }));
-
-    let scrollOffset = 0;
-    window.addEventListener('scroll', () => { scrollOffset = window.scrollY * 0.12; }, { passive: true });
+    const mouse = { x: w * 0.5, y: h * 0.4, active: false };
+    window.addEventListener('mousemove', (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+      mouse.active = true;
+    }, { passive: true });
+    window.addEventListener('mouseleave', () => { mouse.active = false; }, { passive: true });
     window.addEventListener('resize', () => {
       w = bgCanvas.width = window.innerWidth;
       h = bgCanvas.height = window.innerHeight;
     }, { passive: true });
 
+    const CHIP_COUNT = isMobile ? 28 : 56;
+    const chips = Array.from({ length: CHIP_COUNT }, (_, idx) => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      speed: 0.45 + Math.random() * 0.75,
+      w: 8 + Math.random() * 6,
+      h: 4,
+      rank: idx / CHIP_COUNT, // 0..1 threshold for green vs amber ratio
+      alpha: 0.35 + Math.random() * 0.45,
+    }));
+
+    const secSparc = document.getElementById('sparc');
+    const secPub = document.getElementById('publications');
+    const secReach = document.getElementById('reach');
+
+    function getStageState() {
+      const sy = window.scrollY + h * 0.45;
+      const sparcTop = secSparc ? secSparc.offsetTop : h;
+      const pubTop = secPub ? secPub.offsetTop : h * 2.2;
+      const reachTop = secReach ? secReach.offsetTop : document.body.scrollHeight - h * 1.2;
+
+      if (sy < sparcTop) {
+        return { stage: 'hero', greenRatio: 0.84, dim: 1.0, speedMul: 1.0 };
+      }
+      if (sy < pubTop) {
+        const p = Math.min(1, Math.max(0, (sy - sparcTop) / Math.max(1, pubTop - sparcTop)));
+        return { stage: 'sparc', greenRatio: 0.32 + (0.8394 - 0.32) * p, dim: 1.0, speedMul: 1.0 };
+      }
+      if (sy < reachTop) {
+        return { stage: 'calm', greenRatio: 0.8394, dim: 0.16, speedMul: 0.55 };
+      }
+      return { stage: 'contact', greenRatio: 1.0, dim: 0.85, speedMul: 0.32 };
+    }
+
+    let t = 0;
     function drawBg() {
       if (!document.hidden) {
+        t += 0.008;
         ctx.clearRect(0, 0, w, h);
-        for (let i = 0; i < COUNT; i++) {
-          const p = pts[i];
-          p.x += p.vx;
-          p.y += p.vy;
-          if (p.x < 0 || p.x > w) p.vx *= -1;
-          if (p.y < 0 || p.y > h) p.vy *= -1;
+        const st = getStageState();
 
-          const py = ((p.y - scrollOffset) % h + h) % h;
-          ctx.fillStyle = 'rgba(45, 212, 160, 0.55)';
-          ctx.beginPath();
-          ctx.arc(p.x, py, p.r, 0, Math.PI * 2);
-          ctx.fill();
+        // Slow-moving green-teal aurora blobs (prominent in Hero, calm elsewhere)
+        const auroraAlpha = st.stage === 'hero' ? 0.16 : st.stage === 'calm' ? 0.04 : 0.09;
+        const ax1 = w * (0.28 + Math.sin(t * 0.7) * 0.08);
+        const ay1 = h * (0.32 + Math.cos(t * 0.5) * 0.07);
+        const g1 = ctx.createRadialGradient(ax1, ay1, 0, ax1, ay1, Math.max(w, h) * 0.45);
+        g1.addColorStop(0, `rgba(45, 212, 160, ${auroraAlpha})`);
+        g1.addColorStop(1, 'rgba(45, 212, 160, 0)');
+        ctx.fillStyle = g1;
+        ctx.fillRect(0, 0, w, h);
 
-          for (let j = i + 1; j < COUNT; j++) {
-            const q = pts[j];
-            const qy = ((q.y - scrollOffset) % h + h) % h;
-            const dx = p.x - q.x;
-            const dy = py - qy;
-            const dist = Math.hypot(dx, dy);
-            if (dist < MAX_DIST) {
-              ctx.strokeStyle = `rgba(45, 212, 160, ${(1 - dist / MAX_DIST) * 0.22})`;
-              ctx.lineWidth = 0.8;
+        const ax2 = w * (0.74 + Math.cos(t * 0.6) * 0.08);
+        const ay2 = h * (0.65 + Math.sin(t * 0.55) * 0.07);
+        const g2 = ctx.createRadialGradient(ax2, ay2, 0, ax2, ay2, Math.max(w, h) * 0.42);
+        g2.addColorStop(0, `rgba(20, 184, 166, ${auroraAlpha * 0.85})`);
+        g2.addColorStop(1, 'rgba(20, 184, 166, 0)');
+        ctx.fillStyle = g2;
+        ctx.fillRect(0, 0, w, h);
+
+        // Hero: subtle dot grid that shifts with scroll depth & illuminates near cursor
+        if (st.stage === 'hero') {
+          const pitch = isMobile ? 34 : 28;
+          const glowRadius = 190;
+          const gridShift = (window.scrollY * 0.25) % pitch;
+          for (let gx = pitch / 2; gx < w; gx += pitch) {
+            for (let gy = (pitch / 2) - gridShift; gy < h + pitch; gy += pitch) {
+              let a = 0.075;
+              let r = 1.05;
+              if (mouse.active) {
+                const d = Math.hypot(gx - mouse.x, gy - mouse.y);
+                if (d < glowRadius) {
+                  const k = 1 - d / glowRadius;
+                  a += k * k * 0.52;
+                  r += k * 1.15;
+                }
+              }
+              ctx.fillStyle = `rgba(45, 212, 160, ${a})`;
               ctx.beginPath();
-              ctx.moveTo(p.x, py);
-              ctx.lineTo(q.x, qy);
-              ctx.stroke();
+              ctx.arc(gx, gy, r, 0, Math.PI * 2);
+              ctx.fill();
             }
+          }
+        }
+
+        // S-SPARC & Contact (plus dimmed in calm): small token chips floating upward
+        if (st.stage !== 'hero') {
+          for (let i = 0; i < CHIP_COUNT; i++) {
+            const c = chips[i];
+            c.y -= c.speed * st.speedMul;
+            if (c.y < -12) {
+              c.y = h + 12;
+              c.x = Math.random() * w;
+            }
+            const isGreen = c.rank <= st.greenRatio;
+            const alpha = c.alpha * st.dim;
+            ctx.fillStyle = isGreen
+              ? `rgba(45, 212, 160, ${alpha})`
+              : `rgba(251, 191, 36, ${alpha})`;
+            ctx.beginPath();
+            ctx.roundRect(c.x, c.y, c.w, c.h, 2);
+            ctx.fill();
           }
         }
       }
@@ -194,21 +264,24 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Hero: Title scales to 0.9 + fades, Portrait parallax ~40px
-  const heroTitle = document.getElementById('heroTitle');
+  // Hero -> S-SPARC -> Sections: Smooth Scroll-Driven Motion
+  const heroLeft = document.querySelector('#home .col-lg-7');
   const heroImg = document.getElementById('fotoHero');
   const heroCue = document.getElementById('heroScrollCue');
-  if (heroTitle) {
-    gsap.to(heroTitle, {
-      scale: 0.9,
-      opacity: 0.2,
+  if (heroLeft) {
+    gsap.to(heroLeft, {
+      y: -48,
+      scale: 0.94,
+      opacity: 0.12,
       ease: 'none',
       scrollTrigger: { trigger: '#home', start: 'top top', end: 'bottom top', scrub: true },
     });
   }
   if (heroImg) {
     gsap.to(heroImg, {
-      y: 40,
+      y: 55,
+      scale: 0.93,
+      opacity: 0.35,
       ease: 'none',
       scrollTrigger: { trigger: '#home', start: 'top top', end: 'bottom top', scrub: true },
     });
@@ -216,69 +289,139 @@ document.addEventListener('DOMContentLoaded', () => {
   if (heroCue) {
     gsap.to(heroCue, {
       opacity: 0,
-      scrollTrigger: { trigger: '#home', start: 'top top', end: '35% top', scrub: true },
+      scrollTrigger: { trigger: '#home', start: 'top top', end: '30% top', scrub: true },
     });
   }
 
-  // Desktop (>= 1024px) Pinned Experiences
+  // Stats strip staggered entrance
+  const statsItems = document.querySelectorAll('.ns-stats-strip .ns-stats-row > div');
+  if (statsItems.length) {
+    gsap.from(statsItems, {
+      y: 26,
+      opacity: 0,
+      duration: 0.5,
+      stagger: 0.08,
+      ease: 'power2.out',
+      clearProps: 'transform,opacity',
+      scrollTrigger: { trigger: '.ns-stats-strip', start: 'top 90%', once: true },
+    });
+  }
+
+  // S-SPARC flagship card scrubbed entrance
+  const sparcCard = document.getElementById('pub-card-sparc');
+  if (sparcCard) {
+    gsap.fromTo(
+      sparcCard,
+      { y: 48, scale: 0.97, opacity: 0.35 },
+      {
+        y: 0,
+        scale: 1,
+        opacity: 1,
+        ease: 'none',
+        scrollTrigger: { trigger: '#sparc', start: 'top 92%', end: 'top 28%', scrub: true },
+      }
+    );
+  }
+
+  // Section container entrances (smooth slide-up + fade)
+  ['#publications', '#peer-review', '#portfolio', '#qualification', '#reach'].forEach((sel) => {
+    const el = document.querySelector(`${sel} .container`);
+    if (!el) return;
+    gsap.from(el, {
+      y: 36,
+      opacity: 0,
+      duration: 0.55,
+      ease: 'power2.out',
+      clearProps: 'transform,opacity',
+      scrollTrigger: { trigger: sel, start: 'top 86%', once: true },
+    });
+  });
+
+  // Desktop (>= 1024px) Pinned 1-Card-Per-Page Horizontal Tracks
   const mm = gsap.matchMedia();
-  const phaseEl = document.getElementById('sparc-phase-text');
-  const retEl = document.getElementById('sparc-retrieval-counter');
-  const llmEl = document.getElementById('sparc-llm-counter');
-  const sessEl = document.getElementById('sparc-session-label');
 
-  const SPARC_STEPS = [
-    'Phase P1–P2: Initial student prompts route heavily to LLM inference.',
-    'Phase P3–P5: Semantic cache accumulates; green retrieval paths overtake LLM calls.',
-    'Phase P6–P7: Peak reuse — 83.94% of 2,122,873 tokens served via Knowledge Base.',
-  ];
+  function initHorizontalShowcase({ sectionId, trackId, cardSelector, indicatorId, prevBtnId, nextBtnId }) {
+    const sec = document.getElementById(sectionId);
+    const track = document.getElementById(trackId);
+    const indicator = indicatorId ? document.getElementById(indicatorId) : null;
+    if (!sec || !track) return;
 
-  mm.add('(min-width: 1024px)', () => {
-    // S-SPARC Pinned (180vh scrub, aggregate verified counters: 1,781,845 vs 341,028)
-    const sparcSec = document.getElementById('sparc');
-    if (sparcSec) {
-      ScrollTrigger.create({
-        trigger: sparcSec,
+    const getVisibleCount = () => track.querySelectorAll(`${cardSelector}:not(.is-hidden)`).length;
+    const getDist = () => Math.max(0, track.scrollWidth - track.clientWidth);
+
+    const updateIndicator = (progress) => {
+      if (!indicator) return;
+      const total = Math.max(1, getVisibleCount());
+      const idx = Math.min(total, Math.max(1, Math.round(progress * (total - 1)) + 1));
+      indicator.textContent = `${String(idx).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+    };
+    updateIndicator(0);
+
+    const tween = gsap.to(track, {
+      x: () => -getDist(),
+      ease: 'none',
+      scrollTrigger: {
+        trigger: sec,
         start: 'top top+=68',
-        end: '+=150%',
+        end: () => `+=${Math.max(400, getDist())}`,
         pin: true,
         anticipatePin: 1,
-        scrub: true,
-        onUpdate: (self) => {
-          const p = self.progress;
-          if (phaseEl) {
-            phaseEl.textContent = p < 0.33 ? SPARC_STEPS[0] : p < 0.7 ? SPARC_STEPS[1] : SPARC_STEPS[2];
-          }
-          if (sessEl) {
-            const sIdx = Math.min(7, Math.max(1, Math.round(1 + p * 6)));
-            sessEl.textContent = `Session P${sIdx} (P1 → P7)`;
-          }
-          const easeP = 0.15 + 0.85 * p;
-          if (retEl) retEl.textContent = `${Math.round(1781845 * easeP).toLocaleString()} tokens (83.94%)`;
-          if (llmEl) llmEl.textContent = `${Math.round(341028 * easeP).toLocaleString()} tokens (16.06%)`;
+        scrub: 0.6,
+        invalidateOnRefresh: true,
+        snap: {
+          snapTo: (value) => {
+            const steps = Math.max(1, getVisibleCount() - 1);
+            return Math.round(value * steps) / steps;
+          },
+          duration: { min: 0.15, max: 0.35 },
+          ease: 'power1.inOut',
         },
-      });
-    }
+        onUpdate: (self) => updateIndicator(self.progress),
+      },
+    });
 
-    // Publications Full-Page Horizontal Pinned Track (10 papers -> scroll moves 1 card per step)
-    const pubSec = document.getElementById('publications');
-    const pubTrack = document.getElementById('pubScroller');
-    if (pubSec && pubTrack) {
-      const getDist = () => Math.max(0, pubTrack.scrollWidth - pubSec.clientWidth + 64);
-      gsap.to(pubTrack, {
-        x: () => -getDist(),
-        ease: 'none',
-        scrollTrigger: {
-          trigger: pubSec,
-          start: 'top top+=68',
-          end: () => `+=${getDist()}`,
-          pin: true,
-          anticipatePin: 1,
-          scrub: 0.7,
-          invalidateOnRefresh: true,
-        },
-      });
-    }
+    const stepBy = (dir) => {
+      const st = tween.scrollTrigger;
+      if (!st) return;
+      const steps = Math.max(1, getVisibleCount() - 1);
+      const curIdx = Math.round(st.progress * steps);
+      const nextIdx = Math.min(steps, Math.max(0, curIdx + dir));
+      const targetY = st.start + (st.end - st.start) * (nextIdx / steps);
+      if (lenis) lenis.scrollTo(targetY);
+      else window.scrollTo({ top: targetY, behavior: 'smooth' });
+    };
+
+    const prevBtn = prevBtnId ? document.getElementById(prevBtnId) : null;
+    const nextBtn = nextBtnId ? document.getElementById(nextBtnId) : null;
+    if (prevBtn) prevBtn.addEventListener('click', (e) => { e.stopImmediatePropagation(); stepBy(-1); }, true);
+    if (nextBtn) nextBtn.addEventListener('click', (e) => { e.stopImmediatePropagation(); stepBy(1); }, true);
+  }
+
+  mm.add('(min-width: 1024px)', () => {
+    initHorizontalShowcase({
+      sectionId: 'publications',
+      trackId: 'pubScroller',
+      cardSelector: '.ns-pub-showcase-card',
+      indicatorId: 'pubPageIndicator',
+      prevBtnId: 'pubPrevBtn',
+      nextBtnId: 'pubNextBtn',
+    });
+    initHorizontalShowcase({
+      sectionId: 'peer-review',
+      trackId: 'prScroller',
+      cardSelector: '.ns-pr-showcase-card',
+      indicatorId: 'prPageIndicator',
+      prevBtnId: 'prPrevBtn',
+      nextBtnId: 'prNextBtn',
+    });
+    initHorizontalShowcase({
+      sectionId: 'portfolio',
+      trackId: 'projScroller',
+      cardSelector: '.ns-proj-showcase-card',
+      indicatorId: 'projPageIndicator',
+      prevBtnId: 'projPrevBtn',
+      nextBtnId: 'projNextBtn',
+    });
   });
 
   // Profile Timeline: vertical line draws as you scroll (scrub)
