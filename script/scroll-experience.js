@@ -395,58 +395,111 @@ document.addEventListener('DOMContentLoaded', () => {
     const nextBtn = nextBtnId ? document.getElementById(nextBtnId) : null;
     if (prevBtn) prevBtn.addEventListener('click', (e) => { e.stopImmediatePropagation(); stepBy(-1); }, true);
     if (nextBtn) nextBtn.addEventListener('click', (e) => { e.stopImmediatePropagation(); stepBy(1); }, true);
+    return tween.scrollTrigger;
   }
 
   mm.add('(min-width: 1024px)', () => {
-    initHorizontalShowcase({
-      sectionId: 'publications',
-      trackId: 'pubScroller',
-      cardSelector: '.ns-pub-showcase-card',
-      indicatorId: 'pubPageIndicator',
-      prevBtnId: 'pubPrevBtn',
-      nextBtnId: 'pubNextBtn',
-    });
-    initHorizontalShowcase({
-      sectionId: 'peer-review',
-      trackId: 'prScroller',
-      cardSelector: '.ns-pr-showcase-card',
-      indicatorId: 'prPageIndicator',
-      prevBtnId: 'prPrevBtn',
-      nextBtnId: 'prNextBtn',
-    });
-    initHorizontalShowcase({
-      sectionId: 'portfolio',
-      trackId: 'projScroller',
-      cardSelector: '.ns-proj-showcase-card',
-      indicatorId: 'projPageIndicator',
-      prevBtnId: 'projPrevBtn',
-      nextBtnId: 'projNextBtn',
-    });
+    // Store horizontal showcase triggers so wheel stepper can step card-by-card
+    const showcaseTriggers = [
+      initHorizontalShowcase({
+        sectionId: 'publications',
+        trackId: 'pubScroller',
+        cardSelector: '.ns-pub-showcase-card',
+        indicatorId: 'pubPageIndicator',
+        prevBtnId: 'pubPrevBtn',
+        nextBtnId: 'pubNextBtn',
+      }),
+      initHorizontalShowcase({
+        sectionId: 'peer-review',
+        trackId: 'prScroller',
+        cardSelector: '.ns-pr-showcase-card',
+        indicatorId: 'prPageIndicator',
+        prevBtnId: 'prPrevBtn',
+        nextBtnId: 'prNextBtn',
+      }),
+      initHorizontalShowcase({
+        sectionId: 'portfolio',
+        trackId: 'projScroller',
+        cardSelector: '.ns-proj-showcase-card',
+        indicatorId: 'projPageIndicator',
+        prevBtnId: 'projPrevBtn',
+        nextBtnId: 'projNextBtn',
+      }),
+    ];
 
-    // Smooth section-boundary settle when stopping between full-viewport sections
-    let settleTimer = null;
-    const snapSections = ['home', 'sparc', 'publications', 'peer-review', 'portfolio', 'reach']
-      .map((id) => document.getElementById(id))
-      .filter(Boolean);
+    // Full-Page & Card-by-Card Wheel Stepper (Desktop >= 1024px)
+    // Eliminates awkward half-way vertical scroll between sections
+    const getAllStops = () => {
+      const stops = [0];
+      const sparcEl = document.getElementById('sparc');
+      if (sparcEl) stops.push(Math.max(0, sparcEl.offsetTop - 68));
 
-    window.addEventListener('scroll', () => {
-      clearTimeout(settleTimer);
-      settleTimer = setTimeout(() => {
-        const y = window.scrollY;
-        const activePinned = ScrollTrigger.getAll().some((st) => st.pin && st.isActive);
-        if (activePinned) return;
+      const trackDefs = [
+        { trackId: 'pubScroller', sel: '.ns-pub-showcase-card' },
+        { trackId: 'prScroller', sel: '.ns-pr-showcase-card' },
+        { trackId: 'projScroller', sel: '.ns-proj-showcase-card' },
+      ];
+      showcaseTriggers.forEach((st, idx) => {
+        if (!st) return;
+        const track = document.getElementById(trackDefs[idx].trackId);
+        const count = track ? track.querySelectorAll(`${trackDefs[idx].sel}:not(.is-hidden)`).length : 1;
+        const steps = Math.max(1, count - 1);
+        for (let i = 0; i <= steps; i++) {
+          stops.push(Math.round(st.start + (st.end - st.start) * (i / steps)));
+        }
+      });
 
-        for (const sec of snapSections) {
-          const targetY = sec.id === 'home' ? 0 : Math.max(0, sec.offsetTop - 68);
-          const diff = targetY - y;
-          if (Math.abs(diff) > 16 && Math.abs(diff) < window.innerHeight * 0.38) {
-            if (lenis) lenis.scrollTo(targetY, { duration: 0.45 });
-            else window.scrollTo({ top: targetY, behavior: 'smooth' });
+      const qualEl = document.getElementById('qualification');
+      const reachEl = document.getElementById('reach');
+      if (qualEl) stops.push(Math.max(0, qualEl.offsetTop - 68));
+      if (reachEl) stops.push(Math.max(0, reachEl.offsetTop - 68));
+      return stops;
+    };
+
+    let isStepping = false;
+    window.addEventListener('wheel', (e) => {
+      if (document.body.classList.contains('modal-open')) return;
+      if (e.target.closest('#sparc-3d-canvas, #yehez-chatbot-window, iframe, .modal')) return;
+      if (Math.abs(e.deltaY) < 8) return;
+
+      const y = window.scrollY;
+      const qualEl = document.getElementById('qualification');
+      const reachEl = document.getElementById('reach');
+      const qualTop = qualEl ? qualEl.offsetTop - 68 : Infinity;
+      const reachTop = reachEl ? reachEl.offsetTop - 68 : Infinity;
+
+      // Allow free scroll inside taller #qualification timeline until hitting its edges
+      if (y > qualTop + 24 && y < reachTop - 24) {
+        return;
+      }
+
+      e.preventDefault();
+      if (isStepping) return;
+
+      const stops = getAllStops();
+      const dir = e.deltaY > 0 ? 1 : -1;
+      let targetY = null;
+
+      if (dir > 0) {
+        targetY = stops.find((s) => s > y + 24);
+      } else {
+        for (let i = stops.length - 1; i >= 0; i--) {
+          if (stops[i] < y - 24) {
+            targetY = stops[i];
             break;
           }
         }
-      }, 220);
-    }, { passive: true });
+      }
+
+      if (typeof targetY !== 'number') return;
+      isStepping = true;
+      if (lenis) {
+        lenis.scrollTo(targetY, { duration: 0.62, lock: true });
+      } else {
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
+      }
+      setTimeout(() => { isStepping = false; }, 520);
+    }, { passive: false });
   });
 
   // Profile Timeline: vertical line draws as you scroll (scrub)
