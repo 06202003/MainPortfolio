@@ -268,6 +268,8 @@ function initBgDirector() {
           ready = true;
           safePlay(heroLayer.video);
           heroLayer.video.style.setProperty('--layer-op', '1');
+          const sparcLayer = layers.get('sparc-cache');
+          if (sparcLayer) attachSource(sparcLayer);
         };
         heroLayer.video.addEventListener('canplay', onReady, { once: true });
         setTimeout(() => {

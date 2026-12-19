@@ -220,8 +220,8 @@ document.addEventListener('DOMContentLoaded', () => {
     countEls.forEach((el) => countObserver.observe(el));
   }
 
-  // 4. GSAP Reveal-on-Scroll (< 600ms, respects reduced motion)
-  if (!prefersReducedMotion && typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined') {
+  // 4. GSAP Reveal-on-Scroll (only when not in 100dvh Deck Mode)
+  if (!prefersReducedMotion && !document.documentElement.classList.contains('ns-deck-mode') && typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined') {
     window.gsap.registerPlugin(window.ScrollTrigger);
     document.querySelectorAll('.ns-section .ns-card-large, .ns-section .ns-card-small, .ns-timeline-item').forEach((el) => {
       window.gsap.from(el, {
