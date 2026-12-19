@@ -118,7 +118,10 @@ function initScene(THREE, canvas, quality) {
     mouse.x += (mouse.tx - mouse.x) * 0.04;
     mouse.y += (mouse.ty - mouse.y) * 0.04;
 
-    neuralField.update(elapsed, scrollState.heroOpacity);
+    const stageTint = scrollState.sparcProgress > 0.01 && scrollState.sparcProgress < 0.99
+      ? '#2dd4a0'
+      : (window.scrollY > window.innerHeight * 2.2 ? '#38bdf8' : '#2dd4a0');
+    neuralField.update(elapsed, scrollState.heroOpacity, stageTint);
     sparcViz.update(elapsed, scrollState.sparcProgress);
 
     camera.lookAt(
@@ -138,8 +141,10 @@ function initScene(THREE, canvas, quality) {
   animate();
 }
 
-// Lazy-load after first paint
-const schedule = window.requestIdleCallback || ((cb) => setTimeout(cb, 120));
+// Lazy-load right after first paint
+const schedule = window.requestIdleCallback
+  ? (cb) => window.requestIdleCallback(cb, { timeout: 250 })
+  : (cb) => setTimeout(cb, 40);
 if (document.readyState === 'complete') {
   schedule(bootThree);
 } else {

@@ -45,9 +45,9 @@ export function createNeuralField(THREE, quality) {
     uniforms: {
       uTime: { value: 0 },
       uPixelRatio: { value: quality.dpr },
-      uColorA: { value: new THREE.Color('#10b981') },
-      uColorB: { value: new THREE.Color('#34d399') },
-      uOpacity: { value: 0.85 },
+      uColorA: { value: new THREE.Color('#2dd4a0') },
+      uColorB: { value: new THREE.Color('#99f6e4') },
+      uOpacity: { value: 0.95 },
     },
     transparent: true,
     depthWrite: false,
@@ -61,11 +61,11 @@ export function createNeuralField(THREE, quality) {
 
       void main() {
         vec3 p = position;
-        p.y += sin(uTime * 0.55 + aPhase + p.x * 0.2) * 0.2;
+        p.y += sin(uTime * 0.55 + aPhase + p.x * 0.2) * 0.24;
         vec4 mv = modelViewMatrix * vec4(p, 1.0);
         gl_Position = projectionMatrix * mv;
-        vPulse = 0.5 + 0.5 * sin(uTime * 1.4 + aPhase);
-        gl_PointSize = aSize * (22.0 + vPulse * 8.0) * uPixelRatio * (1.0 / -mv.z);
+        vPulse = pow(0.5 + 0.5 * sin(uTime * 1.6 + aPhase), 2.0);
+        gl_PointSize = aSize * (34.0 + vPulse * 22.0) * uPixelRatio * (1.0 / -mv.z);
       }
     `,
     fragmentShader: `
@@ -103,9 +103,9 @@ export function createNeuralField(THREE, quality) {
   const lineGeo = new THREE.BufferGeometry();
   lineGeo.setAttribute('position', new THREE.Float32BufferAttribute(linePos, 3));
   const lineMat = new THREE.LineBasicMaterial({
-    color: 0x10b981,
+    color: 0x2dd4a0,
     transparent: true,
-    opacity: 0.22,
+    opacity: 0.34,
     depthWrite: false,
     blending: THREE.AdditiveBlending,
   });
@@ -115,11 +115,15 @@ export function createNeuralField(THREE, quality) {
 
   return {
     group,
-    update(elapsed, opacityScale = 1) {
+    update(elapsed, opacityScale = 1, tintHex = null) {
       pointMat.uniforms.uTime.value = elapsed;
-      pointMat.uniforms.uOpacity.value = 0.85 * opacityScale;
-      lineMat.opacity = 0.22 * opacityScale;
-      group.rotation.y = elapsed * 0.03;
+      pointMat.uniforms.uOpacity.value = 0.95 * opacityScale;
+      if (tintHex) {
+        pointMat.uniforms.uColorA.value.set(tintHex);
+        lineMat.color.set(tintHex);
+      }
+      lineMat.opacity = 0.34 * opacityScale;
+      group.rotation.y = elapsed * 0.032;
     },
     dispose() {
       pointGeo.dispose();

@@ -38,8 +38,8 @@ export function createSparcViz(THREE) {
   kbGeo.setDrawRange(0, 20);
 
   const kbMat = new THREE.PointsMaterial({
-    color: 0x10b981,
-    size: 0.16,
+    color: 0x2dd4a0,
+    size: 0.32,
     transparent: true,
     opacity: 0.95,
     blending: THREE.AdditiveBlending,
@@ -62,9 +62,9 @@ export function createSparcViz(THREE) {
   llmGeo.setAttribute('position', new THREE.BufferAttribute(llmPositions, 3));
   const llmMat = new THREE.PointsMaterial({
     color: 0xf59e0b,
-    size: 0.2,
+    size: 0.38,
     transparent: true,
-    opacity: 0.85,
+    opacity: 0.9,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
   });
@@ -84,10 +84,10 @@ export function createSparcViz(THREE) {
   qGeo.setAttribute('color', new THREE.BufferAttribute(qColors, 3));
 
   const qMat = new THREE.PointsMaterial({
-    size: 0.14,
+    size: 0.28,
     vertexColors: true,
     transparent: true,
-    opacity: 0.95,
+    opacity: 1.0,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
   });

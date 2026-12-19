@@ -39,7 +39,7 @@ export function detectQuality() {
     prefersReducedMotion,
     isMobile,
     dpr: Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2),
-    heroPoints: isMobile ? 500 : 1500,
-    connectionSample: isMobile ? 90 : 180,
+    heroPoints: isMobile ? 700 : 1850,
+    connectionSample: isMobile ? 110 : 240,
   };
 }
