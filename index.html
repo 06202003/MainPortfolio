@@ -91,15 +91,8 @@
   <!-- Core Stylesheets -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet"
     integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous" />
-  <link rel="stylesheet" href="css/style.css?v=56" />
-  <link rel="stylesheet" href="css/custom-carousel.css" />
   <link rel="stylesheet" href="css/chatbot.css?v=46" />
-  <link rel="stylesheet" href="css/three-world.css?v=3" />
-  <link rel="stylesheet" href="css/peer-review.css?v=2" />
-  <link rel="stylesheet" href="css/blog.css" />
-  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.css" />
+  <link rel="stylesheet" href="css/neural-space.css?v=3" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css"
     integrity="sha512-KfkfwYDsLkIlwQp6LFnl8zNdLGxu9YAA1QvwINks4PhcElQSvqcyVLLD9aMhXd13uQjoXtEKNosOWaZqXgel0g=="
     crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -345,1578 +338,484 @@
   </script>
 </head>
 
-<body>
+<body class="ns-body">
+  <!-- Fixed 3D Neural Space WebGL Canvas -->
+  <canvas id="neural-canvas" aria-hidden="true"></canvas>
+
   <!-- Skip to Main Content Link (Accessibility) -->
   <a href="#main-content" class="btn btn-outline-light btn-sm visually-hidden-focusable"
     style="position: fixed; top: -40px; left: 0; z-index: 100; padding: 10px 20px;"
     onclick="document.getElementById('main-content').focus();">Skip to Main Content</a>
 
-  <!-- Navigation -->
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark text-white sticky-top" aria-label="Main Navigation">
-    <div class="container-fluid">
-      <div class="d-flex align-items-center">
-        <button id="secret-door-trigger" class="secret-door-btn"
-          onclick="if(window.enter3DWorld) window.enter3DWorld();" title="Open another world: Beyond The Door"
-          aria-label="Enter hidden 3D archive">
-          <i class="fa-solid fa-door-open me-2 text-warning"></i>
-          <span class="door-label">Beyond The Door</span>
-        </button>
-        <a class="navbar-brand m-0" href="#home" aria-label="Yehezkiel David Setiawan - Portfolio Home">
-          <span class="visually-hidden">Yehezkiel David Setiawan Portfolio</span>
-        </a>
-      </div>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
-        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation menu">
+  <!-- Navigation (6 items + Contact Me CTA) -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top ns-navbar" aria-label="Main Navigation">
+    <div class="container">
+      <a class="ns-brand" href="#home" aria-label="Yehezkiel David Setiawan - Home">
+        <span class="ns-brand-mark">YZ</span>
+        <span>Yehezkiel D.</span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+        aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation menu">
         <span class="navbar-toggler-icon"></span>
       </button>
-      <div class="text-white collapse navbar-collapse" id="navbarSupportedContent">
-        <ul class="navbar-nav me-auto mb-2 mb-lg-0 mx-auto">
-          <li class="nav-item">
-            <a class="nav-link" href="#home">Home</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#about">About</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#qualification">Qualification</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#publications">Publications</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#peer-review">Peer Review</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#portfolio">Portfolio</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="blog.html">Blog</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#reach">Reach Me!</a>
-          </li>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#sparc">S-SPARC</a></li>
+          <li class="nav-item"><a class="nav-link" href="#publications">Publications</a></li>
+          <li class="nav-item"><a class="nav-link" href="#peer-review">Peer Review</a></li>
+          <li class="nav-item"><a class="nav-link" href="#portfolio">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#reach">Contact</a></li>
         </ul>
-        <div class="d-flex align-items-center gap-2">
-          <a href="https://wa.me/6289507647137" target="_blank" rel="noopener noreferrer" class="btn btn-success rounded-pill px-3 py-2 fw-semibold shadow-sm"
-            aria-label="Contact via WhatsApp">
-            Contact Me! <i class="fa-brands fa-whatsapp ms-1 fa-lg"></i>
-          </a>
-        </div>
+        <a href="https://wa.me/6289507647137" target="_blank" rel="noopener noreferrer" class="ns-nav-cta"
+          aria-label="Contact via WhatsApp">
+          <span>Contact Me</span>
+          <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+        </a>
       </div>
     </div>
   </nav>
 
-  <!-- Home Section -->
   <main id="main-content">
-    <section class="bg-dark" aria-label="Hero section" style="background-color: #212529 !important;">
-      <div id="home" style="width: 100%; background-color: #212529;">
-        <div class="container text-white py-5" style="height: auto">
-          <div class="row d-flex justify-content-center align-items-center" style="min-height: 90vh">
-            <div class="col-lg-4 col-md-5 order-sm-1 text-center mb-4 mb-md-0" data-aos="fade-right" data-aos-duration="800">
-              <img id="fotoHero" src="img/david_hero.webp" class="foto-hero rounded-5 shadow-lg border border-secondary border-opacity-50"
-                alt="Yehezkiel David Setiawan - AI Engineer portrait" width="380" height="380" fetchpriority="high" decoding="async" />
+    <!-- 1. HERO (No cards, 3D neural field behind) -->
+    <section id="home" class="ns-hero" aria-label="Hero section">
+      <div class="container">
+        <div class="row align-items-center justify-content-between g-5">
+          <div class="col-lg-7">
+            <div class="ns-hero-role" id="heroTypewriter">AI Engineer &amp; LLM Researcher</div>
+            <h1 class="ns-hero-title" id="heroTitle">Yehezkiel David Setiawan</h1>
+            <p class="ns-hero-summary">
+              AI Engineer and researcher specializing in sustainable Large Language Model architectures, semantic code intelligence, and enterprise-scale systems. Graduated with a Master of Computer Science (Summa Cum Laude, GPA 4.00) from Maranatha Christian University and lead researcher of S-SPARC.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="#sparc" class="ns-btn-primary ns-magnetic">
+                <i class="fa-solid fa-flask" aria-hidden="true"></i>
+                <span>Explore Research</span>
+              </a>
+              <a href="data/Yehezkiel.pdf" download="Yehezkiel_David_Setiawan_CV.pdf" class="ns-btn-ghost ns-magnetic">
+                <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
+                <span>Download CV</span>
+              </a>
             </div>
+          </div>
+          <div class="col-lg-4 text-center text-lg-end">
+            <div class="ns-portrait-wrap">
+              <img id="fotoHero" src="img/david_hero.webp" class="ns-portrait-img"
+                alt="Yehezkiel David Setiawan - AI Engineer & LLM Researcher" width="360" height="360" fetchpriority="high" decoding="async" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            <div class="col-lg-7 col-md-6 order-sm-0 px-lg-5" data-aos="fade-left" data-aos-duration="800" data-aos-delay="100">
-              <div class="d-inline-flex align-items-center gap-2 mb-2 px-3 py-1 rounded-pill hero-top-badge">
-                <i class="fa-solid fa-microchip text-success"></i>
-                <span class="small fw-semibold" style="color: #34d399;">AI Engineer &amp; LLM Researcher</span>
+    <!-- 2. STATS STRIP (One horizontal line, no cards, count-up animation) -->
+    <section class="ns-stats-strip" aria-label="Key achievements summary">
+      <div class="container">
+        <div class="ns-stats-row">
+          <div>
+            <div class="ns-stat-val"><span class="ns-countup" data-target="10">10</span></div>
+            <div class="ns-stat-label">Peer-Reviewed Publications</div>
+          </div>
+          <div>
+            <div class="ns-stat-val"><span class="ns-countup" data-target="3">3</span></div>
+            <div class="ns-stat-label">International Honors</div>
+          </div>
+          <div>
+            <div class="ns-stat-val"><span class="ns-countup" data-target="3">3</span></div>
+            <div class="ns-stat-label">Publisher Reviewer Roles</div>
+          </div>
+          <div>
+            <div class="ns-stat-val"><span class="ns-countup" data-target="4.00" data-decimals="2">4.00</span></div>
+            <div class="ns-stat-label">M.Comp GPA (Summa Cum Laude)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. S-SPARC SPOTLIGHT (The single large card + 3D visualization) -->
+    <section id="sparc" class="ns-section" aria-label="S-SPARC flagship research spotlight">
+      <div class="container">
+        <div class="ns-card-large" id="pub-card-sparc">
+          <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+              <span class="ns-eyebrow">Flagship Research &bull; AIREA 2026 Merit Award (Hong Kong)</span>
+              <h2 class="ns-section-title mb-1">S-SPARC</h2>
+              <p class="text-success fw-semibold mb-3">Smart Personal Assistant for Responsible Consumption</p>
+
+              <div class="ns-sparc-metrics">
+                <div>
+                  <div class="ns-sparc-kpi-num text-success">83.94%</div>
+                  <div class="ns-sparc-kpi-lbl">Token Reduction</div>
+                </div>
+                <div>
+                  <div class="ns-sparc-kpi-num">60</div>
+                  <div class="ns-sparc-kpi-lbl">Participants</div>
+                </div>
+                <div>
+                  <div class="ns-sparc-kpi-num">2,122,873</div>
+                  <div class="ns-sparc-kpi-lbl">Total Tokens</div>
+                </div>
               </div>
 
-              <h1 class="my-2 font-heading fw-bold" style="font-size: clamp(2.4rem, 4vw, 3.4rem); letter-spacing: -0.5px; line-height: 1.15;">
-                Yehezkiel David Setiawan
-              </h1>
-
-              <div class="d-flex align-items-center mb-3" style="min-height: 36px;">
-                <span class="fs-4 fw-bold asep" style="color: #34d399 !important;" id="heroTypewriter">AI Engineer &amp; LLM Researcher</span>
-              </div>
-              
-              <p class="fs-6 mt-2 mb-4" style="line-height: 1.75; max-width: 620px; color: #cbd5e1;">
-                AI Engineer and researcher specializing in sustainable Large Language Model architectures, semantic code intelligence, and enterprise-scale systems. Graduated with a Master of Computer Science (Summa Cum Laude, GPA 4.00) from Maranatha Christian University and lead researcher of S-SPARC.
-              </p>
-
-              <!-- Sleek Subtle Badges -->
-              <div class="d-flex flex-wrap gap-2 mb-4 align-items-center">
-                <span class="hero-badge-pill">
-                  <i class="fa-solid fa-graduation-cap text-info me-1"></i> M.Comp (2026)
-                </span>
-                <span class="hero-badge-pill">
-                  <i class="fa-solid fa-award text-success me-1"></i> AIREA 2026 Merit Award
-                </span>
-                <span class="hero-badge-pill">
-                  <i class="fa-solid fa-shield-halved text-warning me-1"></i> Verified Nature &amp; Springer Reviewer
-                </span>
+              <!-- Expandable Behind the Paper (Exact verified text from enhancement.md) -->
+              <div class="mb-4">
+                <button class="ns-link-action ns-link-accent" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#behindPaperSparc" aria-expanded="false" aria-controls="behindPaperSparc">
+                  <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+                  <span>Behind the Paper</span>
+                  <i class="fa-solid fa-chevron-down small ms-1" aria-hidden="true"></i>
+                </button>
+                <div class="collapse" id="behindPaperSparc">
+                  <div class="ns-behind-paper">
+                    This research started from a simple but unsettling fact: a single LLM prompt emits 4x more CO2 than a Google search. Amid the rapid adoption of AI in education, my team and I wanted to know — could we keep students productive with AI without constantly burdening computationally expensive generative models? The biggest challenge was balancing the prevention of "lazy prompting" while still preserving learning quality — that's why S-SPARC uses a tiered semantic similarity threshold instead of simple blocking. The most surprising result: out of 2,122,873 total tokens processed during the experiment with 60 students, 83.94% were satisfied through knowledge reuse without calling the external LLM at all — the knowledge base actually got smarter over time, with retrieval usage climbing to a peak of 582,711 tokens by session P7.
+                  </div>
+                </div>
               </div>
 
-              <!-- Hero Actions -->
-              <div class="d-flex flex-wrap gap-2 align-items-center mt-2">
-                <a href="#about" class="btn-hero-primary">
-                  <i class="fa-solid fa-arrow-down me-2"></i> Read more about Me
+              <div class="d-flex flex-wrap gap-3 align-items-center">
+                <button type="button" class="ns-btn-primary ns-magnetic" data-bs-toggle="modal" data-bs-target="#modalPosterPdf" data-sparc-doc="poster">
+                  <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+                  <span>View Poster</span>
+                </button>
+                <a href="data/S-SPARC Pitch Deck.pdf" target="_blank" rel="noopener noreferrer" class="ns-btn-ghost">
+                  <i class="fa-solid fa-display" aria-hidden="true"></i>
+                  <span>Pitch Deck</span>
                 </a>
+                <button type="button" id="btn-ask-sparc-ai" class="ns-link-action ns-link-accent ms-lg-2">
+                  <i class="fa-solid fa-brain" aria-hidden="true"></i>
+                  <span>Ask YZ.AI about this research</span>
+                </button>
               </div>
             </div>
 
-            <div class="col-lg-1 col-md-1 hidden order-sm-2" data-aos="zoom-in" data-aos-duration="700" data-aos-delay="200"
-              aria-label="Social media links">
-              <div class="tengah d-flex flex-column align-items-center gap-3 py-2">
-                <a href="https://github.com/06202003/" target="_blank" rel="noopener noreferrer"
-                  aria-label="GitHub profile" class="social-hero-icon"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
-                <a href="https://www.linkedin.com/in/ydavids/" target="_blank" rel="noopener noreferrer"
-                  aria-label="LinkedIn profile" class="social-hero-icon"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
-                <a href="https://mail.google.com/mail/u/1/?view=cm&fs=1&to=yehezkieldavid2006@gmail.com&tf=1"
-                  target="_blank" rel="noopener noreferrer" aria-label="Send email" class="social-hero-icon"><i class="fa-brands fa-google" aria-hidden="true"></i></a>
-                <a href="https://www.instagram.com/yz.jsx/" target="_blank" rel="noopener noreferrer"
-                  aria-label="Instagram profile" class="social-hero-icon"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
-                <a href="https://discordapp.com/users/705312106488135681" target="_blank" rel="noopener noreferrer"
-                  aria-label="Discord profile" class="social-hero-icon"><i class="fa-brands fa-discord" aria-hidden="true"></i></a>
+            <!-- Right: 3D Visualization Anchor + Legend + Live Scroll Counter + Static SVG Fallback -->
+            <div class="col-lg-6">
+              <div class="ns-sparc-viz-box" id="sparc-viz-anchor">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                  <div class="ns-sparc-legend">
+                    <span><span class="ns-legend-dot" style="background: #10b981;"></span>Knowledge Base (Reuse)</span>
+                    <span><span class="ns-legend-dot" style="background: #f59e0b;"></span>LLM Inference</span>
+                  </div>
+                  <span class="font-mono small text-muted" id="sparc-session-label">Session P1 &rarr; P7</span>
+                </div>
+
+                <!-- Static SVG Fallback (shown if WebGL unavailable or reduced motion) -->
+                <div id="sparc-svg-fallback" class="my-3 text-center">
+                  <svg viewBox="0 0 420 150" class="w-100" style="max-height: 170px;" role="img" aria-label="S-SPARC retrieval vs LLM inference flow">
+                    <rect x="12" y="50" width="90" height="48" rx="8" fill="#0f2a43" stroke="#34d399" stroke-width="1.5"/>
+                    <text x="57" y="78" fill="#f8fafc" font-size="11" text-anchor="middle" font-family="Inter, sans-serif">Query</text>
+                    <path d="M102 65 L185 38" stroke="#10b981" stroke-width="2.5" stroke-dasharray="4 3"/>
+                    <path d="M102 82 L185 112" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="4 3"/>
+                    <rect x="185" y="14" width="220" height="46" rx="8" fill="#07131f" stroke="#10b981" stroke-width="1.5"/>
+                    <text x="295" y="35" fill="#34d399" font-size="11" font-weight="700" text-anchor="middle" font-family="Inter, sans-serif">Knowledge Base (83.94%)</text>
+                    <text x="295" y="50" fill="#94a3b8" font-size="9.5" text-anchor="middle" font-family="JetBrains Mono, monospace">1,781,845 retrieval tokens</text>
+                    <rect x="185" y="90" width="220" height="46" rx="8" fill="#07131f" stroke="#f59e0b" stroke-width="1.5"/>
+                    <text x="295" y="111" fill="#fbbf24" font-size="11" font-weight="700" text-anchor="middle" font-family="Inter, sans-serif">LLM Inference (16.06%)</text>
+                    <text x="295" y="126" fill="#94a3b8" font-size="9.5" text-anchor="middle" font-family="JetBrains Mono, monospace">341,028 inference tokens</text>
+                  </svg>
+                </div>
+
+                <div class="ns-sparc-counter">
+                  <div>
+                    <div class="font-mono small text-muted">Retrieval Reuse</div>
+                    <div class="fw-bold text-success font-mono" id="sparc-retrieval-counter">1,781,845 tokens</div>
+                  </div>
+                  <div class="text-end">
+                    <div class="font-mono small text-muted">LLM Inference</div>
+                    <div class="fw-bold font-mono" style="color: #fbbf24;" id="sparc-llm-counter">341,028 tokens</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PUBLICATIONS (3 Featured Cards + Plain Text List Below) -->
+    <section id="publications" class="ns-section" aria-label="Academic publications">
+      <div class="container">
+        <div class="mb-5">
+          <span class="ns-eyebrow">Scholarly Output</span>
+          <h2 class="ns-section-title">Publications</h2>
+          <p class="ns-section-desc">Selected journal and conference papers on sustainable LLMs, code intelligence, and AI in education.</p>
+        </div>
+
+        <!-- 3 Featured Cards: ACS, Springer Discover Computing, IEEE ICALT -->
+        <div class="ns-pub-featured-grid">
+          <article class="ns-card-large ns-pub-featured-card" id="pub-card-acs">
+            <div>
+              <div class="font-mono small text-success mb-2">Applied Computer Science &bull; 2026</div>
+              <h3 class="h5 text-white fw-bold mb-2">Machine learning approach to detect GAI-disguised academic programming plagiarism</h3>
+              <p class="small text-muted mb-3">Co-Author &bull; Politechnika Lubelska (Q2 &bull; SJR 0.3)</p>
+            </div>
+            <div class="d-flex gap-4 pt-3 border-top border-secondary border-opacity-25">
+              <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalAppliedComputerScience2026">Read More</button>
+              <a href="https://doi.org/10.35784/acs_8915" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Read Paper &rarr;</a>
+            </div>
+          </article>
+
+          <article class="ns-card-large ns-pub-featured-card" id="pub-card-springer">
+            <div>
+              <div class="font-mono small text-success mb-2">Discover Computing &bull; 2025</div>
+              <h3 class="h5 text-white fw-bold mb-2">Detecting GenAI assistance in programming assessments with over-uniqueness and sample matching</h3>
+              <p class="small text-muted mb-3">Co-Author &bull; Springer Nature Netherlands</p>
+            </div>
+            <div class="d-flex gap-4 pt-3 border-top border-secondary border-opacity-25">
+              <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalSpringer2025">Read More</button>
+              <a href="https://doi.org/10.1007/s10791-025-09884-9" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Read Paper &rarr;</a>
+            </div>
+          </article>
+
+          <article class="ns-card-large ns-pub-featured-card" id="pub-card-icalt">
+            <div>
+              <div class="font-mono small text-success mb-2">IEEE ICALT &bull; 2025</div>
+              <h3 class="h5 text-white fw-bold mb-2">Web-Based Similarity Detector for Programming Plagiarism</h3>
+              <p class="small text-muted mb-3">Co-Author &bull; IEEE Conference (Taiwan)</p>
+            </div>
+            <div class="d-flex gap-4 pt-3 border-top border-secondary border-opacity-25">
+              <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalICALT2025">Read More</button>
+              <a href="https://doi.org/10.1109/ICALT64023.2025.00113" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Read Paper &rarr;</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Plain Text List of Remaining 7 Publications + Filter on List Only -->
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+          <h3 class="h5 text-white fw-bold mb-0">Additional Publications</h3>
+          <div class="ns-filter-bar" id="pubListFilter">
+            <button class="ns-filter-btn active" data-filter="all">All</button>
+            <button class="ns-filter-btn" data-filter="journal">Journals</button>
+            <button class="ns-filter-btn" data-filter="conference">Conferences</button>
+          </div>
+        </div>
+
+        <div class="ns-plain-list" id="pubPlainList">
+          <div class="ns-plain-row" id="pub-card-software-impact" data-cat="journal">
+            <span class="font-mono small text-muted">2026</span>
+            <div>
+              <span class="text-white fw-semibold">E-STRANGE: A programming support platform in Academia for Code Ethics, Quality, and Efficiency</span>
+              <span class="text-muted small d-block">Software Impacts (Elsevier B.V.) &bull; Co-Author</span>
+            </div>
+            <a href="https://doi.org/10.1016/j.simpa.2026.100814" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Paper &rarr;</a>
+          </div>
+
+          <div class="ns-plain-row" id="pub-card-ioces" data-cat="conference">
+            <span class="font-mono small text-muted">2026</span>
+            <div>
+              <span class="text-white fw-semibold">Promoting Sustainable Use of LLM Through Mindful Prompting and Gamification (S-SPARC)</span>
+              <span class="text-muted small d-block">IOCES 2026 (MDPI Switzerland) &bull; First Author</span>
+            </div>
+            <a href="https://sciforum.net/event/IOCES2026?subscribe&section=#session4095" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Abstract &rarr;</a>
+          </div>
+
+          <div class="ns-plain-row" id="pub-card-icicl" data-cat="conference">
+            <span class="font-mono small text-muted">2026</span>
+            <div>
+              <span class="text-white fw-semibold">How Unique and Accurate Is GenAI Generated Code in Introductory Programming?</span>
+              <span class="text-muted small d-block">ICICL (Springer Nature) &bull; First Author</span>
+            </div>
+            <a href="https://doi.org/10.1007/978-3-032-20381-6_50" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Paper &rarr;</a>
+          </div>
+
+          <div class="ns-plain-row" id="pub-card-jaic" data-cat="journal">
+            <span class="font-mono small text-muted">2024</span>
+            <div>
+              <span class="text-white fw-semibold">ChatGPT Impact Analysis on API Testing: A Controlled Experiment</span>
+              <span class="text-muted small d-block">JAIC (Politeknik Negeri Batam) &bull; First Author</span>
+            </div>
+            <a href="https://doi.org/10.30871/jaic.v8i2.8182" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Paper &rarr;</a>
+          </div>
+
+          <div class="ns-plain-row" id="pub-card-konstelasi" data-cat="conference">
+            <span class="font-mono small text-muted">2024</span>
+            <div>
+              <span class="text-white fw-semibold">Transformasi Ekosistem Digital melalui Implementasi Super App Kantor</span>
+              <span class="text-muted small d-block">KONSTELASI (Atma Jaya Yogyakarta) &bull; First Author</span>
+            </div>
+            <a href="https://doi.org/10.24002/konstelasi.v4i1.9179" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Paper &rarr;</a>
+          </div>
+
+          <div class="ns-plain-row" id="pub-card-icsthe" data-cat="conference">
+            <span class="font-mono small text-muted">2024</span>
+            <div>
+              <span class="text-white fw-semibold">ParkSphere: Smart Mobility Solution for Sustainable Urban Parking</span>
+              <span class="text-muted small d-block">ICSTHE 2024 (Krida Wacana) &bull; First Author</span>
+            </div>
+            <a href="https://youtu.be/QeGgcQXul54" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Video &rarr;</a>
+          </div>
+
+          <div class="ns-plain-row" id="pub-card-tale" data-cat="conference">
+            <span class="font-mono small text-muted">2023</span>
+            <div>
+              <span class="text-white fw-semibold">Plagiarism and AI Assistance Misuse in Web Programming: Unfair Benefits and Characteristics</span>
+              <span class="text-muted small d-block">IEEE TALE 2023 (New Zealand) &bull; Co-Author</span>
+            </div>
+            <a href="https://doi.org/10.1109/TALE56641.2023.10398397" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Paper &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PEER REVIEW (One single strip, no cards) -->
+    <section id="peer-review" class="ns-peer-strip" aria-label="Peer review verification">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-4">
+          <div>
+            <span class="ns-eyebrow mb-1">Verified Reviewer</span>
+            <h2 class="h4 text-white fw-bold mb-1">Nature Portfolio &middot; Springer Nature &middot; Taylor &amp; Francis</h2>
+            <p class="small text-muted mb-0">
+              Technical peer reviews for <em>Scientific Data</em> (IF 9.8), <em>Research Integrity and Peer Review</em> (BMC), and <em>Applied Artificial Intelligence</em>.
+            </p>
+          </div>
+          <button type="button" class="ns-btn-ghost" data-bs-toggle="modal" data-bs-target="#modalPeerReviewGallery">
+            <i class="fa-solid fa-certificate text-success" aria-hidden="true"></i>
+            <span>View certificates</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SELECTED PROJECTS (5-item asymmetric bento grid -> projects.html) -->
+    <section id="portfolio" class="ns-section" aria-label="Selected projects">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-5">
+          <div>
+            <span class="ns-eyebrow">Selected Work</span>
+            <h2 class="ns-section-title mb-0">Selected Projects</h2>
+          </div>
+          <a href="projects.html" class="ns-btn-ghost">
+            <span>View all projects</span>
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="ns-bento-projects">
+          <!-- 1. S-SPARC Impact-Edu -->
+          <article class="ns-card-small ns-tilt-card">
+            <div class="ns-proj-thumb">
+              <img src="img/SL Yehezkiel David Setiawan_page-0001.jpg" class="cover" alt="S-SPARC Impact-Edu 2026 Most Favorite Poster" loading="lazy" width="600" height="375" />
+            </div>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <span class="font-mono small text-warning mb-1">Most Favorite Poster &bull; Impact-Edu 2026</span>
+              <h3 class="h5 text-white fw-bold mb-2">S-SPARC (Impact-Edu 2026)</h3>
+              <p class="small text-muted flex-grow-1">Poster showcase of S-SPARC's semantic knowledge reuse and mindful prompting architecture at Telkom University.</p>
+              <div class="d-flex gap-3 mt-2">
+                <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalImpactEdu2026">Details</button>
+                <button class="ns-link-action ns-link-accent" data-bs-toggle="modal" data-bs-target="#modalPosterPdf" data-sparc-doc="cert">Certificate &rarr;</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. AI Cold Chain Monitoring -->
+          <article class="ns-card-small ns-tilt-card">
+            <div class="ns-proj-thumb">
+              <img src="img/brics.jpg" class="cover" alt="AI Cold Chain Monitoring BRICS 2026" loading="lazy" width="600" height="375" />
+            </div>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <span class="font-mono small text-info mb-1">BRICS 2026 Qualification</span>
+              <h3 class="h5 text-white fw-bold mb-2">AI Cold Chain Monitoring</h3>
+              <p class="small text-muted flex-grow-1">AI-based spoilage risk prediction presented at the BRICS Industrial Innovation Contest Indonesia Qualification.</p>
+              <div class="d-flex gap-3 mt-2">
+                <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalBRICS2026">Details</button>
+                <a href="https://news.maranatha.edu/inovasi-ai-dan-green-technology-mahasiswa-ftrc-tampil-di-brics-indonesia-overseas-qualification/" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Read News &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. SSTRANGE -->
+          <article class="ns-card-small ns-tilt-card">
+            <div class="ns-proj-thumb">
+              <img src="https://img.youtube.com/vi/s1VIMZFjEK0/hqdefault.jpg" class="cover" alt="SSTRANGE GenAI Code Plagiarism Detection" loading="lazy" width="480" height="300" />
+            </div>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <span class="font-mono small text-success mb-1">Undergraduate Thesis (S1)</span>
+              <h3 class="h5 text-white fw-bold mb-2">SSTRANGE</h3>
+              <p class="small text-muted flex-grow-1">Generative AI code plagiarism detection system with 80.97% correctness and 80% uniqueness.</p>
+              <a href="https://youtu.be/s1VIMZFjEK0?si=bitRfkkjFwZ3cvjs" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent mt-2">Watch Demo &rarr;</a>
+            </div>
+          </article>
+
+          <!-- 4. AgriSense -->
+          <article class="ns-card-small ns-tilt-card">
+            <div class="ns-proj-thumb">
+              <img src="img/agrisense.jpg" class="cover" alt="AgriSense AIoT Platform" loading="lazy" width="480" height="300" />
+            </div>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <span class="font-mono small text-warning mb-1">3rd Place &bull; UNTAR</span>
+              <h3 class="h5 text-white fw-bold mb-2">AgriSense</h3>
+              <p class="small text-muted flex-grow-1">Satellite-based AIoT platform for real-time crop health and sustainable farming insights.</p>
+              <a href="https://untar.ac.id/2024/06/12/fti-untar-dorong-inovasi-dan-kreativitas-digital-untuk-masa-depan-indonesia/" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent mt-2">Read News &rarr;</a>
+            </div>
+          </article>
+
+          <!-- 5. Perwalian -->
+          <article class="ns-card-small ns-tilt-card">
+            <div class="ns-proj-thumb">
+              <img src="https://img.youtube.com/vi/9__uz0xQnjc/hqdefault.jpg" class="cover" alt="Perwalian Academic Management System" loading="lazy" width="480" height="300" />
+            </div>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <span class="font-mono small text-success mb-1">Full-Stack &bull; Score 100/100</span>
+              <h3 class="h5 text-white fw-bold mb-2">Perwalian</h3>
+              <p class="small text-muted flex-grow-1">Course registration and academic advisory system connecting study programs with students.</p>
+              <a href="https://youtu.be/9__uz0xQnjc" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent mt-2">Watch Demo &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PROFILE & QUALIFICATION (Single Vertical Timeline, No Cards) -->
+    <section id="qualification" class="ns-section" aria-label="Profile and qualification timeline">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-5">
+            <span class="ns-eyebrow">Profile &amp; Background</span>
+            <h2 class="ns-section-title">Academic &amp; Engineering Journey</h2>
+            <p class="text-muted mb-4" style="line-height: 1.75;">
+              Based in Bandung, Indonesia, I bridge theoretical AI research and production enterprise engineering. My work spans sustainable LLM inference caching, code plagiarism detection, and large-scale operational platforms.
+            </p>
+            <a href="data/Yehezkiel.pdf" download="Yehezkiel_David_Setiawan_CV.pdf" class="ns-btn-ghost">
+              <i class="fa-solid fa-file-arrow-down text-success" aria-hidden="true"></i>
+              <span>Download Full CV (PDF)</span>
+            </a>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="ns-timeline">
+              <div class="ns-timeline-item">
+                <span class="ns-timeline-dot" aria-hidden="true"></span>
+                <div class="font-mono small text-success mb-1">2025 &ndash; 2026</div>
+                <h3 class="h5 text-white fw-bold mb-1">Master of Computer Science (M.Kom.) &mdash; GPA 4.00 / 4.00</h3>
+                <p class="small text-muted mb-0">Maranatha Christian University (Summa Cum Laude). Thesis: <em>S-SPARC: Promoting Sustainable Use of LLM Through Mindful Prompting and Gamification</em>.</p>
+              </div>
+
+              <div class="ns-timeline-item">
+                <span class="ns-timeline-dot" aria-hidden="true"></span>
+                <div class="font-mono small text-success mb-1">2025 &ndash; 2026</div>
+                <h3 class="h5 text-white fw-bold mb-1">Technical Lead &amp; System Analyst</h3>
+                <p class="small text-muted mb-0">PT. Royal Medicalink Pharmalab &mdash; Architecting enterprise Super App systems, automated data intelligence pipelines, and applied ML models.</p>
+              </div>
+
+              <div class="ns-timeline-item">
+                <span class="ns-timeline-dot" aria-hidden="true"></span>
+                <div class="font-mono small text-info mb-1">2021 &ndash; 2025</div>
+                <h3 class="h5 text-white fw-bold mb-1">Bachelor of Informatics Engineering (S.Kom.) &mdash; GPA 3.96 / 4.00</h3>
+                <p class="small text-muted mb-0">Maranatha Christian University (Cum Laude). Final Project: <em>SSTRANGE (Web-Based Generative AI Code Plagiarism Detection)</em>.</p>
+              </div>
+
+              <div class="ns-timeline-item">
+                <span class="ns-timeline-dot" aria-hidden="true"></span>
+                <div class="font-mono small text-muted mb-1">2023 &ndash; 2024</div>
+                <h3 class="h5 text-white fw-bold mb-1">Fullstack Engineer Intern &bull; WIT.id</h3>
+                <p class="small text-muted mb-0">Built RESTful APIs and web services using Go and Laravel; President of the IT Faculty Student Senate (2023&ndash;2024).</p>
               </div>
             </div>
           </div>
         </div>
       </div>
     </section>
-    <!-- End Home Section -->
 
-    <!-- About Section -->
-    <section id="about" aria-label="About Yehezkiel" style="scroll-margin-top: 80px; padding-bottom: 80px; position: relative; z-index: 2;">
-      <div class="container pt-5">
-        <div class="row d-flex justify-content-center align-items-center">
-          <div class="col-lg-4 col-md-5 mb-4 mb-md-0 text-center text-md-start" data-aos="fade-right" data-aos-duration="800">
-            <button class="btn p-0 border-0 shadow-sm" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasBottom"
-              aria-controls="offcanvasBottom" aria-label="Open video and quotes gallery" style="border-radius: 16px; overflow: hidden; width: 100%; max-width: 330px; background: #000;">
-              <video class="w-100 d-block" id="aboutProfileVideo" playsinline muted loop poster="img/david_hero.webp" preload="none"
-                style="object-fit: contain; aspect-ratio: 480 / 864; border-radius: 16px; width: 100%; height: auto; background-color: #000;" aria-label="Profile video introduction">
-                <source data-src="media/video.mp4" type="video/mp4" />
-                Your browser does not support the video tag.
-              </video>
-            </button>
-          </div>
-          <div class="col-lg-8 col-md-7 ps-lg-5" data-aos="fade-left" data-aos-duration="800">
-            <span class="text-uppercase text-muted fw-bold small" style="letter-spacing: 1.5px; font-size: 0.8rem;">Profile &amp; Background</span>
-            <h2 class="display-6 fw-bold text-dark mb-3" style="font-family: 'Space Grotesk', sans-serif;">
-              About Me
-            </h2>
-            
-            <p class="text-dark mb-3" style="font-size: 1.02rem; line-height: 1.7; text-align: justify;">
-              I am an AI engineer and LLM researcher from Bandung, Indonesia. I graduated with a <strong>Master of Computer Science (M.Kom.) with a perfect GPA of 4.00 / 4.00 (Summa Cum Laude)</strong> and a Bachelor of Informatics Engineering (S.Kom., IPK 3.96 / 4.00, Cum Laude) from Maranatha Christian University.
-            </p>
-
-            <p class="text-secondary mb-4" style="font-size: 0.95rem; line-height: 1.7; text-align: justify;">
-              My work bridges theoretical AI research and production system architecture. As Lead Engineer &amp; System Analyst at PT. Royal Medicalink Pharmalab, I architect scalable software solutions, automated data intelligence pipelines, and machine learning models. My flagship research platform, <strong>S-SPARC</strong>, won the international <strong>Merit Award at AIREA 2026 in Hong Kong</strong> and <strong>Most Favorite Poster at Impact-Edu 2026</strong>. I also serve as a verified technical peer reviewer for <em>Scientific Data</em> (Nature Portfolio, IF: 9.8) and Springer Nature.
-            </p>
-
-            <!-- Minimalist Editorial Highlights (Clean Two-Column Grid, Zero Box Slop) -->
-            <div class="row g-3 mb-4 pt-3 border-top">
-              <div class="col-sm-6">
-                <div class="d-flex align-items-baseline gap-2">
-                  <span class="text-success fw-bold">&bull;</span>
-                  <div>
-                    <span class="d-block text-dark fw-bold small">Dual Academic Degrees</span>
-                    <span class="text-muted small">M.Kom. (IPK 4.00 Summa Cum Laude) &bull; S.Kom. (IPK 3.96 Cum Laude)</span>
-                  </div>
-                </div>
-              </div>
-              <div class="col-sm-6">
-                <div class="d-flex align-items-baseline gap-2">
-                  <span class="text-success fw-bold">&bull;</span>
-                  <div>
-                    <span class="d-block text-dark fw-bold small">International Honors</span>
-                    <span class="text-muted small">AIREA 2026 Merit Award (Hong Kong) &bull; Impact-Edu Winner</span>
-                  </div>
-                </div>
-              </div>
-              <div class="col-sm-6">
-                <div class="d-flex align-items-baseline gap-2">
-                  <span class="text-success fw-bold">&bull;</span>
-                  <div>
-                    <span class="d-block text-dark fw-bold small">Editorial Service</span>
-                    <span class="text-muted small">Verified Reviewer &bull; Nature Scientific Data (IF: 9.8)</span>
-                  </div>
-                </div>
-              </div>
-              <div class="col-sm-6">
-                <div class="d-flex align-items-baseline gap-2">
-                  <span class="text-success fw-bold">&bull;</span>
-                  <div>
-                    <span class="d-block text-dark fw-bold small">Industry Leadership</span>
-                    <span class="text-muted small">Lead Engineer &amp; System Analyst @ Royal Medicalink</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Single Clean Action: Download CV -->
-            <div class="pt-2">
-              <a href="data/Yehezkiel.pdf" download="Yehezkiel_David_Setiawan_CV.pdf"
-                class="btn btn-dark rounded-pill px-4 py-2 fw-semibold shadow-sm d-inline-flex align-items-center gap-2"
-                aria-label="Download Curriculum Vitae in PDF format">
-                <i class="fa-solid fa-file-arrow-down"></i>
-                <span>Download Curriculum Vitae (PDF)</span>
-                <span class="badge bg-secondary text-white fw-normal ms-1" style="font-size: 0.72rem;">1.2 MB</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- End About Section -->
-
-      <div class="offcanvas offcanvas-bottom h-100" tabindex="-1" id="offcanvasBottom"
-        aria-labelledby="offcanvasBottomLabel" aria-modal="true" role="dialog">
-        <div class="offcanvas-header">
-          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-        </div>
-        <div class="offcanvas-body small">
-          <div class="container">
-            <div class="row d-flex justify-content-center align-items-center">
-              <div class="col-md-4">
-                <div class="card border-0 mx-auto" style="max-width: 390px; width: 100%; overflow-y: hidden">
-                  <div class="card-body p-0"
-                    style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 16px;">
-                    <iframe src="https://www.youtube.com/embed/s41cY0YNGBE" title="Master's Thesis AI Video Showcase"
-                      frameborder="0"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowfullscreen
-                      style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 16px;"></iframe>
-                  </div>
-                </div>
-              </div>
-              <div class="col-md-8">
-                <div class="row align-items-center">
-                  <div class="col-md-4">
-                    <div class="card m-3">
-                      <div class="card-body">
-                        <blockquote class="blockquote">
-                          <p>"Programming is not about what you know; it's about what you can figure out."</p>
-                          <footer class="blockquote-footer">Chris Pine</footer>
-                        </blockquote>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="col-md-8">
-                    <div class="card m-3">
-                      <div class="card-body">
-                        <blockquote class="blockquote">
-                          <p>"Information technology and business are becoming inextricably interwoven. I don't think
-                            anybody can talk meaningfully about one without the talking about the other."</p>
-                          <footer class="blockquote-footer">Bill Gates</footer>
-                        </blockquote>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="row">
-                  <div class="col">
-                    <div class="card m-3">
-                      <div class="card-body">
-                        <blockquote class="blockquote">
-                          <p>"Leadership is not about being in charge. It's about taking care of those in your charge."
-                          </p>
-                          <footer class="blockquote-footer">Simon Sinek</footer>
-                        </blockquote>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="col">
-                    <div class="card m-3">
-                      <div class="card-body">
-                        <blockquote class="blockquote">
-                          <p>"Good design is obvious. Great design is transparent."</p>
-                          <footer class="blockquote-footer">Joe Sparano</footer>
-                        </blockquote>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="col">
-                    <div class="card m-3">
-                      <div class="card-body">
-                        <blockquote class="blockquote">
-                          <p>"The best way to predict the future is to invent it."</p>
-                          <footer class="blockquote-footer">Alan Kay</footer>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="row">
-                <div class="col-md-7">
-                  <div class="card m-3">
-                    <div class="card-body">
-                      <div>
-                        <p>"A full-stack developer is someone who is not only comfortable working with backend and
-                          frontend technologies but also has a good understanding of the entire web development
-                          process."</p>
-                        <p class="fw-bold">- Chris Wanstrath</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-md-5">
-                  <div class="card m-3">
-                    <div class="card-body">
-                      <div>
-                        <p>"Being a student is easy. Learning requires actual work."</p>
-                        <p class="fw-bold">- William Crawford</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      </div>
-      <!-- About -->
-
-      <!-- Wave -->
-      <svg class="wave-top aaaa" viewBox="0 0 1200 250">
-        <path fill-rule="evenodd" clip-rule="evenodd"
-          d="M0 108.306L50 114.323C100 120.34 200 132.374 300 168.476C400 204.578 500 264.749 600 246.698C700 228.647 800 132.374 900 108.306C1000 84.2382 1100 132.374 1150 156.442L1200 180.51V-8.5451e-06H1150C1100 -8.5451e-06 1000 -8.5451e-06 900 -8.5451e-06C800 -8.5451e-06 700 -8.5451e-06 600 -8.5451e-06C500 -8.5451e-06 400 -8.5451e-06 300 -8.5451e-06C200 -8.5451e-06 100 -8.5451e-06 50 -8.5451e-06H0V108.306Z"
-          fill="white" />
-      </svg>
-      <!-- Wave -->
-
-      <!-- Skills & Qualification Section -->
-      <section id="skills" style="background-color: #212529" aria-label="Qualifications and skills">
-        <div class="container text-white bg-dark" style="height: auto">
-          <div class="row d-flex justify-content-center align-items-center" id="qualification" data-aos="fade-up">
-            <h2 class="text-center pt-5 mt-5">Qualification</h2>
-            <p class="text-center fs-5 py-2">"Dive into a captivating journey through my remarkable experiences, where
-              every step unveils a tapestry of triumphs, challenges, and unforgettable moments."</p>
-          </div>
-          <div class="row d-flex justify-content-center align-items-center gap-2 mb-4">
-            <div class="col-auto" data-aos="fade-up" data-aos-delay="100">
-              <button class="qual-tab-btn active" data-target="div1">
-                <i class="fa-solid fa-graduation-cap me-2 text-warning"></i> Education
-              </button>
-            </div>
-            <div class="col-auto" data-aos="fade-up" data-aos-delay="200">
-              <button class="qual-tab-btn" data-target="div2">
-                <i class="fa-solid fa-sitemap me-2 text-info"></i> Organization
-              </button>
-            </div>
-            <div class="col-auto" data-aos="fade-up" data-aos-delay="300">
-              <button class="qual-tab-btn" data-target="div3">
-                <i class="fa-solid fa-briefcase me-2 text-success"></i> Experience
-              </button>
-            </div>
-          </div>
-          <div class="row d-flex justify-content-center align-items-center" data-aos="fade-up" data-aos-delay="150">
-            <div id="div1">
-              <div class="container">
-                <!-- Prominent Maranatha Christian University Branding -->
-                <div class="text-center mb-4 pt-2">
-                  <div class="d-inline-flex align-items-center gap-3 px-4 py-2 rounded-4" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.16); backdrop-filter: blur(14px);">
-                    <div class="marnat-logo-badge">
-                      <img src="img/marnat.png" alt="Maranatha Christian University Crest" class="marnat-logo-img" />
-                    </div>
-                    <div class="text-start">
-                      <h4 class="text-white fw-bold mb-0" style="font-size: 1.2rem; letter-spacing: -0.3px;">Maranatha Christian University</h4>
-                      <p class="mb-0 small" style="color: #cbd5e1;">Faculty of Smart Technology &amp; Engineering &bull; Bandung, Indonesia</p>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Degree Cards: Equal Height, Clean Transparent Background, Photos In-Card -->
-                <div class="row my-2 g-4 justify-content-center align-items-stretch">
-                  
-                  <!-- S2: Master of Computer Science -->
-                  <div class="col-lg-6 col-md-6 d-flex">
-                    <div class="education-card w-100 d-flex flex-column rounded-4 overflow-hidden">
-                      <div style="height: 270px; width: 100%; overflow: hidden; position: relative; background: #0f172a;">
-                        <img src="img/wisuda/wisuda-s2-master-studio.webp"
-                          alt="Yehezkiel David Setiawan - Master of Computer Science Studio Graduation Photo"
-                          class="w-100 h-100 d-block"
-                          style="object-fit: cover; object-position: top center; cursor: pointer;"
-                          data-bs-toggle="modal" data-bs-target="#modalWisudaGallery"
-                          title="Click to view full graduation gallery" />
-                      </div>
-                      <div class="p-4 d-flex flex-column flex-grow-1 text-start">
-                        <div class="d-flex align-items-center gap-2 mb-2 flex-wrap">
-                          <span class="badge bg-success px-3 py-1 fw-semibold" style="font-size: 0.78rem;">IPK 4.00 / 4.00 &bull; Summa Cum Laude</span>
-                          <span class="badge bg-secondary px-2 py-1 text-white" style="font-size: 0.78rem;"><i class="fa-solid fa-calendar-days me-1"></i> 2025&ndash;2026</span>
-                        </div>
-                        <h3 class="fw-bold mb-1 text-white" style="font-size: 1.35rem;">Master of Computer Science (M.Kom.)</h3>
-                        <h5 class="mb-2 fw-medium" style="color: #cbd5e1; font-size: 0.95rem;">Maranatha Christian University, Bandung</h5>
-                        <p class="mt-auto mb-0 small" style="line-height: 1.6; color: #cbd5e1;">
-                          Thesis: <em>Sustainable LLM Use Through Mindful Prompting and Gamification (S-SPARC)</em>.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- S1: Bachelor of Informatics -->
-                  <div class="col-lg-6 col-md-6 d-flex">
-                    <div class="education-card w-100 d-flex flex-column rounded-4 overflow-hidden">
-                      <div style="height: 270px; width: 100%; overflow: hidden; position: relative; background: #0f172a;">
-                        <img src="img/wisuda/wisuda-s1-cumlaude.webp"
-                          alt="Yehezkiel David Setiawan - Bachelor of Informatics Cum Laude Graduation Photo"
-                          class="w-100 h-100 d-block"
-                          style="object-fit: cover; object-position: center 25%; cursor: pointer;"
-                          data-bs-toggle="modal" data-bs-target="#modalWisudaGallery"
-                          title="Click to view full graduation gallery" />
-                      </div>
-                      <div class="p-4 d-flex flex-column flex-grow-1 text-start">
-                        <div class="d-flex align-items-center gap-2 mb-2 flex-wrap">
-                          <span class="badge bg-primary px-3 py-1 fw-semibold" style="font-size: 0.78rem;">IPK 3.96 / 4.00 &bull; Cum Laude</span>
-                          <span class="badge bg-secondary px-2 py-1 text-white" style="font-size: 0.78rem;"><i class="fa-solid fa-calendar-days me-1"></i> 2021&ndash;2025</span>
-                        </div>
-                        <h3 class="fw-bold mb-1 text-white" style="font-size: 1.35rem;">Informatics Engineering (S.Kom.)</h3>
-                        <h5 class="mb-2 fw-medium" style="color: #cbd5e1; font-size: 0.95rem;">Maranatha Christian University, Bandung</h5>
-                        <p class="mt-auto mb-0 small" style="line-height: 1.6; color: #cbd5e1;">
-                          Final Project: <em>Web-Based Generative AI Code Plagiarism Detection (SSTRANGE)</em>.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                </div>
-              </div>
-            </div>
-            <div id="div2">
-              <div class="container">
-                <div class="row my-5 d-flex justify-content-center align-items-center" style="height: auto">
-                  <div class="col-md-5 px-2 py-2">
-                    <h3>Academic Coordinator</h3>
-                    <p>Information Technology Faculty Student Senate,<br />Maranatha Christian University</p>
-                    <p><i class="fa-solid fa-calendar-days fa-fade" aria-hidden="true"></i> 2022-2023</p>
-                  </div>
-                  <div class="col-md-5 px-2 py-2">
-                    <h3>President</h3>
-                    <p>Information Technology Faculty Student Senate,<br />Maranatha Christian University</p>
-                    <p><i class="fa-solid fa-calendar-days fa-fade" aria-hidden="true"></i> 2023-2024</p>
-                  </div>
-                  <div class="col-md-2 px-2 py-2">
-                    <img src="img/sema.png" alt="Student Senate Logo" class="sema" />
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div id="div3">
-              <div class="container">
-                <div class="row my-5 d-flex justify-content-center align-items-center" style="height: auto">
-                  <!-- <div class="col-md-4 px-2 py-2">
-                  <h2>Lecturer Assistant & Laboratory Staff</h2>
-                  <h5>Faculty of Smart Technology & Engineering, Maranatha Christian University</h5>
-                  <p style="font-size: 0.8em">Basic Web | Basic Programming | Computer Network | Advanced Database | Advanced Web | Machine Learning | Computer Graphic | Big Data Analytics</p>
-                  <h5><i class="fa-solid fa-calendar-days fa-fade"></i> 2022-2024</h5>
-                </div>
-                <div class="col-md-2">
-                  <img src="img/logoftrc.png" alt="" class="sema" />
-                </div> -->
-                  <div class="col-md-4 px-2 py-2 pe-2">
-                    <h3>Fullstack Engineer Internship</h3>
-                    <h4>WIT.id</h4>
-                    <p>Expertise: Laravel & GO</p>
-                    <p><i class="fa-solid fa-calendar-days fa-fade" aria-hidden="true"></i> 2023-2024</p>
-                  </div>
-                  <div class="col-md-2">
-                    <img src="img/WIT.png" alt="WIT.id Company Logo" class="sema" />
-                  </div>
-                  <div class="col-md-4 ps-5 pe-2 py-2 border-start border-3">
-                    <h3>Technical Lead</h3>
-                    <h4>Royal Medicalink Pharmalab</h4>
-                    <p>Super App System Analyst & Business Data Analyst</p>
-                    <p><i class="fa-solid fa-calendar-days fa-fade" aria-hidden="true"></i> 2025-2026</p>
-                  </div>
-                  <div class="col-md-2">
-                    <img src="img/logoroyal.png" alt="Royal Medicalink Pharmalab Logo" class="sema" />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <!-- End Skills & Qualification Section -->
-
-      <!-- Wave -->
-      <svg class="wave-top" viewBox="0 0 1200 250" style="background-color: #212529">
-        <path fill-rule="evenodd" clip-rule="evenodd"
-          d="M0 108.306L50 114.323C100 120.34 200 132.374 300 168.476C400 204.578 500 264.749 600 246.698C700 228.647 800 132.374 900 108.306C1000 84.2382 1100 132.374 1150 156.442L1200 180.51V-8.5451e-06H1150C1100 -8.5451e-06 1000 -8.5451e-06 900 -8.5451e-06C800 -8.5451e-06 700 -8.5451e-06 600 -8.5451e-06C500 -8.5451e-06 400 -8.5451e-06 300 -8.5451e-06C200 -8.5451e-06 100 -8.5451e-06 50 -8.5451e-06H0V108.306Z"
-          fill="#212529" />
-      </svg>
-      <!-- Wave -->
-
-      <!-- Publications Spotlight & Carousel Section (100vh Split Layout) -->
-      <section id="publications" class="publications-section" aria-label="Academic publications and research showcase">
-        <!-- Top Zone: 70vh S-SPARC Spotlight Hero -->
-        <div class="sparc-spotlight-zone" style="padding: 40px 0;">
-          <div class="container">
-            <div class="row align-items-center g-4">
-              <!-- Left Column: Crisp Typography, Clean Data Strip & Just 2 Actions -->
-              <div class="col-lg-7" data-aos="fade-right" data-aos-duration="800">
-                <div class="d-flex align-items-center gap-2 flex-wrap mb-3">
-                  <span class="badge bg-success-subtle text-success border border-success px-2 py-1 small fw-semibold" style="font-size: 0.76rem;">
-                    Master's Thesis Research &bull; IPK 4.00
-                  </span>
-                  <span class="badge bg-dark border border-secondary text-light px-2 py-1 small" style="font-size: 0.76rem;">
-                    AIREA 2026 Merit Award (Hong Kong)
-                  </span>
-                  <span class="badge bg-dark border border-secondary text-warning px-2 py-1 small" style="font-size: 0.76rem;">
-                    Impact-Edu Most Favorite Poster
-                  </span>
-                </div>
-
-                <h1 class="display-4 fw-bold text-white mb-1" style="font-family: 'Space Grotesk', sans-serif; letter-spacing: -1px;">
-                  S-SPARC
-                </h1>
-                <p class="fs-5 mb-3 text-success fw-semibold">
-                  Smart Personal Assistant for Responsible Consumption
-                </p>
-
-                <p class="text-slate-300 mb-4" style="color: #cbd5e1; font-size: 0.96rem; line-height: 1.7; text-align: justify;">
-                  An eco-conscious AI learning system designed to mitigate environmental computational costs and "lazy prompting" in academia. Through <strong>tiered semantic retrieval caching (FAISS)</strong>, <strong>diagnostic gating (C-I-O-E)</strong>, and <strong>gamification</strong>, S-SPARC achieved an <strong>83.94% token reduction</strong> across 2,122,873 tokens in controlled trials with 60 students &mdash; saving computational energy while significantly improving academic performance (effect size <em>d</em> = 1.54, +33.7%).
-                </p>
-
-                <!-- Precision Impact Metrics: Clean Editorial Baseline (No Box Clutter) -->
-                <div class="row g-3 my-3">
-                  <div class="col-6 col-sm-3">
-                    <div class="sparc-stat-item">
-                      <span class="sparc-stat-num text-success">83.94%</span>
-                      <span class="sparc-stat-title">Token Reduction</span>
-                    </div>
-                  </div>
-                  <div class="col-6 col-sm-3">
-                    <div class="sparc-stat-item">
-                      <span class="sparc-stat-num text-white">60</span>
-                      <span class="sparc-stat-title">Students Tested</span>
-                    </div>
-                  </div>
-                  <div class="col-6 col-sm-3">
-                    <div class="sparc-stat-item">
-                      <span class="sparc-stat-num text-white">2.12M</span>
-                      <span class="sparc-stat-title">Workload Tokens</span>
-                    </div>
-                  </div>
-                  <div class="col-6 col-sm-3">
-                    <div class="sparc-stat-item">
-                      <span class="sparc-stat-num text-info">+33.7%</span>
-                      <span class="sparc-stat-title">Academic Gain</span>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Clean, Unified Two-Button Action Group (No Rainbow Button Spam) -->
-                <div class="d-flex gap-3 align-items-center flex-wrap">
-                  <a href="blog-s-sparc.html" class="btn btn-success rounded-pill px-4 py-2 fw-semibold shadow-sm d-inline-flex align-items-center gap-2">
-                    <i class="fa-solid fa-book-open"></i>
-                    <span>Read Research Story</span>
-                    <i class="fa-solid fa-arrow-right small ms-1"></i>
-                  </a>
-                  <button type="button" class="btn btn-outline-light rounded-pill px-4 py-2 fw-semibold d-inline-flex align-items-center gap-2"
-                    data-bs-toggle="modal" data-bs-target="#modalPosterPdf" data-sparc-doc="poster">
-                    <i class="fa-solid fa-file-pdf text-danger"></i>
-                    <span>View Poster &amp; Pitch Deck</span>
-                  </button>
-                </div>
-              </div>
-
-              <!-- Right Column: Interactive Multi-Media Showcase (Video, Chart, Poster) -->
-              <div class="col-lg-5" id="pub-card-sparc" data-aos="fade-left" data-aos-duration="800" data-aos-delay="150">
-                <div class="p-3 bg-dark border border-secondary rounded-4 shadow-lg text-center" style="background-color: #111827 !important;">
-
-                  <!-- Segmented Tab Navigation -->
-                  <div class="sparc-media-nav mb-3">
-                    <button class="sparc-media-tab active" data-tab="video">
-                      <i class="fa-solid fa-circle-play text-danger me-1"></i> Video
-                    </button>
-                    <button class="sparc-media-tab" data-tab="chart">
-                      <i class="fa-solid fa-chart-column text-success me-1"></i> Token Savings
-                    </button>
-                    <button class="sparc-media-tab" data-tab="poster">
-                      <i class="fa-solid fa-certificate text-warning me-1"></i> Poster &amp; Award
-                    </button>
-                  </div>
-
-                  <!-- Pane 1: Video Documentation -->
-                  <div id="sparc-pane-video" class="sparc-media-pane active">
-                    <div class="sparc-video-wrapper mb-2 rounded-3 overflow-hidden border border-secondary">
-                      <video id="sparcHeroVideo" controls poster="img/airea.jpeg" preload="none" class="w-100 d-block" style="aspect-ratio: 16/9; max-height: 260px; object-fit: contain; background: #000;">
-                        <source src="media/Airea.mp4" type="video/mp4">
-                        Your browser does not support HTML5 video.
-                      </video>
-                    </div>
-                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 text-start px-1 mt-2">
-                      <div>
-                        <span class="d-block text-white fw-bold small">AIREA 2026 Merit Award Documentation</span>
-                        <span class="text-muted" style="font-size: 0.75rem;">The Education University of Hong Kong</span>
-                      </div>
-                      <button class="btn btn-sm btn-outline-light rounded-pill px-3 py-1" style="font-size: 0.78rem;" data-bs-toggle="modal" data-bs-target="#modalAIREA2026">
-                        Details <i class="fa-solid fa-arrow-right ms-1"></i>
-                      </button>
-                    </div>
-                  </div>
-
-                  <!-- Pane 2: Token Analytics Chart -->
-                  <div id="sparc-pane-chart" class="sparc-media-pane">
-                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
-                      <span id="sparcChartTitle" class="text-white small fw-bold">
-                        <i class="fa-solid fa-chart-column me-1 text-success"></i> Token Usage per Practical Session (P1&ndash;P7)
-                      </span>
-                      <button id="toggleChartMode" class="btn btn-sm btn-outline-success rounded-pill py-0 px-2" style="font-size: 0.72rem;">
-                        Toggle Savings
-                      </button>
-                    </div>
-                    <div style="position: relative; height: 210px; width: 100%;">
-                      <canvas id="sparcTokenChart"></canvas>
-                    </div>
-                  </div>
-
-                  <!-- Pane 3: Poster PDF Preview -->
-                  <div id="sparc-pane-poster" class="sparc-media-pane text-center py-2">
-                    <div class="poster-preview-thumb mx-auto mb-2" style="width: 140px; height: 185px; max-width: 100%; cursor: pointer;"
-                      data-bs-toggle="modal" data-bs-target="#modalPosterPdf" data-sparc-doc="poster">
-                      <img src="img/S-SPARC_IMPACT_EDU_thumb.webp" alt="S-SPARC Impact-Edu 2026 Poster Thumbnail" class="w-100 h-100 rounded-2"
-                        style="object-fit: cover;" loading="lazy" decoding="async" width="140" height="185" />
-                    </div>
-                    <span class="d-block text-white fw-bold small mb-2">Impact-Edu 2026 Most Favorite Poster</span>
-                    <div class="d-flex justify-content-center flex-wrap gap-2">
-                      <button class="btn btn-sm btn-success rounded-pill px-3 py-1" style="font-size: 0.8rem;" data-bs-toggle="modal" data-bs-target="#modalPosterPdf" data-sparc-doc="poster">
-                        <i class="fa-solid fa-expand me-1"></i> View Full Poster PDF
-                      </button>
-                      <button class="btn btn-sm btn-outline-light rounded-pill px-3 py-1" style="font-size: 0.8rem;" data-bs-toggle="modal" data-bs-target="#modalImpactEdu2026">
-                        Certificate
-                      </button>
-                    </div>
-                  </div>
-
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Bottom Zone: 30vh Horizontal Publication Carousel -->
-        <div class="publications-carousel-zone" data-aos="fade-up" data-aos-duration="800">
-          <div class="container">
-            <div class="d-flex align-items-center justify-content-between mb-3">
-              <h4 class="text-white fw-bold m-0" style="font-family: 'Space Grotesk', sans-serif;">
-                <i class="fa-solid fa-book-journal-whills text-success me-2"></i> Peer-Reviewed Publications &
-                Conferences
-              </h4>
-              <span class="text-muted small d-none d-md-inline">Scroll horizontally to explore <i
-                  class="fa-solid fa-arrow-right-long ms-1"></i></span>
-            </div>
-
-            <!-- Publications Carousel (10 Publications Showcase) -->
-            <div class="owl-carousel owl-theme publications-carousel py-2">
-
-              <!-- 1. Applied Computer Science 2026 Card -->
-              <div class="item" id="pub-card-acs">
-                <div class="pub-card-mini">
-                  <div>
-                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
-                      <span class="sjr-badge">Q2 &bull; SJR 0.3</span>
-                      <span class="badge bg-secondary text-white" style="font-size: 0.7rem;">Politechnika
-                        Lubelska</span>
-                    </div>
-                    <h6 class="pub-card-title">
-                      Machine learning approach to detect GAI-disguised academic programming plagiarism
-                    </h6>
-                    <p class="pub-card-author"><i class="fa-solid fa-user-group me-1"></i> Co-Author</p>
-                  </div>
-                  <div class="d-flex gap-2 mt-3">
-                    <button class="btn btn-pub-details w-50" data-bs-toggle="modal"
-                      data-bs-target="#modalAppliedComputerScience2026">
-                      <i class="fa-solid fa-circle-info me-1"></i> Details
-                    </button>
-                    <a href="https://doi.org/10.35784/acs_8915" target="_blank" rel="noopener noreferrer"
-                      class="btn btn-pub-paper w-50">
-                      <i class="fa-solid fa-external-link me-1"></i> Read Paper
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- 2. Software Impact 2026 Card -->
-              <div class="item" id="pub-card-software-impact">
-                <div class="pub-card-mini">
-                  <div>
-                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
-                      <span class="sjr-badge bg-warning text-dark">Q3 &bull; SJR 0.37</span>
-                      <span class="badge bg-secondary text-white" style="font-size: 0.7rem;">Elsevier B.V.</span>
-                    </div>
-                    <h6 class="pub-card-title">
-                      E-STRANGE: A programming support platform in Academia for Code Ethics, Quality, and Efficiency
-                    </h6>
-                    <p class="pub-card-author"><i class="fa-solid fa-user-group me-1"></i> Co-Author</p>
-                  </div>
-                  <div class="d-flex gap-2 mt-3">
-                    <button class="btn btn-pub-details w-50" data-bs-toggle="modal"
-                      data-bs-target="#modalSoftwareImpact2026">
-                      <i class="fa-solid fa-circle-info me-1"></i> Details
-                    </button>
-                    <a href="https://doi.org/10.1016/j.simpa.2026.100814" target="_blank" rel="noopener noreferrer"
-                      class="btn btn-pub-paper w-50">
-                      <i class="fa-solid fa-external-link me-1"></i> Read Paper
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- 3. Springer Discover Computing Card -->
-              <div class="item" id="pub-card-springer">
-                <div class="pub-card-mini">
-                  <div>
-                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
-                      <span class="badge bg-success text-white fw-bold">Springer Nature</span>
-                      <span class="badge bg-secondary text-white" style="font-size: 0.7rem;">Netherlands</span>
-                    </div>
-                    <h6 class="pub-card-title">
-                      Detecting GenAI assistance in programming assessments with over-uniqueness and sample matching
-                    </h6>
-                    <p class="pub-card-author"><i class="fa-solid fa-user-group me-1"></i> Co-Author</p>
-                  </div>
-                  <div class="d-flex gap-2 mt-3">
-                    <button class="btn btn-pub-details w-50" data-bs-toggle="modal" data-bs-target="#modalSpringer2025">
-                      <i class="fa-solid fa-circle-info me-1"></i> Details
-                    </button>
-                    <a href="https://doi.org/10.1007/s10791-025-09884-9" target="_blank" rel="noopener noreferrer"
-                      class="btn btn-pub-paper w-50">
-                      <i class="fa-solid fa-external-link me-1"></i> Read Paper
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- 4. IEEE ICALT 2025 Card -->
-              <div class="item" id="pub-card-icalt">
-                <div class="pub-card-mini">
-                  <div>
-                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
-                      <span class="badge bg-primary text-white fw-bold">IEEE ICALT 2025</span>
-                      <span class="badge bg-secondary text-white" style="font-size: 0.7rem;">Taiwan</span>
-                    </div>
-                    <h6 class="pub-card-title">
-                      Web-Based Similarity Detector for Programming Plagiarism
-                    </h6>
-                    <p class="pub-card-author"><i class="fa-solid fa-user-group me-1"></i> Co-Author</p>
-                  </div>
-                  <div class="d-flex gap-2 mt-3">
-                    <button class="btn btn-pub-details w-50" data-bs-toggle="modal" data-bs-target="#modalICALT2025">
-                      <i class="fa-solid fa-circle-info me-1"></i> Details
-                    </button>
-                    <a href="https://doi.org/10.1109/ICALT64023.2025.00113" target="_blank" rel="noopener noreferrer"
-                      class="btn btn-pub-paper w-50">
-                      <i class="fa-solid fa-external-link me-1"></i> Read Paper
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- 5. IEEE TALE 2023 Card -->
-              <div class="item" id="pub-card-tale">
-                <div class="pub-card-mini">
-                  <div>
-                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
-                      <span class="badge bg-secondary text-white fw-bold">IEEE TALE 2023</span>
-                      <span class="badge bg-secondary text-white" style="font-size: 0.7rem;">New Zealand</span>
-                    </div>
-                    <h6 class="pub-card-title">
-                      Plagiarism and AI Assistance Misuse in Web Programming: Unfair Benefits and Characteristics
-                    </h6>
-                    <p class="pub-card-author"><i class="fa-solid fa-user-group me-1"></i> Co-Author</p>
-                  </div>
-                  <div class="d-flex gap-2 mt-3">
-                    <button class="btn btn-pub-details w-50" data-bs-toggle="modal" data-bs-target="#modalTALE2023">
-                      <i class="fa-solid fa-circle-info me-1"></i> Details
-                    </button>
-                    <a href="https://doi.org/10.1109/TALE56641.2023.10398397" target="_blank" rel="noopener noreferrer"
-                      class="btn btn-pub-paper w-50">
-                      <i class="fa-solid fa-external-link me-1"></i> Read Paper
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- 6. JAIC 2024 Card -->
-              <div class="item" id="pub-card-jaic">
-                <div class="pub-card-mini">
-                  <div>
-                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
-                      <span class="badge bg-success text-white fw-bold">JAIC 2024</span>
-                      <span class="badge bg-secondary text-white" style="font-size: 0.7rem;">Politeknik Batam</span>
-                    </div>
-                    <h6 class="pub-card-title">
-                      ChatGPT Impact Analysis on API Testing: A Controlled Experiment
-                    </h6>
-                    <p class="pub-card-author"><i class="fa-solid fa-user me-1"></i> First Author</p>
-                  </div>
-                  <div class="d-flex gap-2 mt-3">
-                    <button class="btn btn-pub-details w-50" data-bs-toggle="modal" data-bs-target="#modalJAIC2024">
-                      <i class="fa-solid fa-circle-info me-1"></i> Details
-                    </button>
-                    <a href="https://doi.org/10.30871/jaic.v8i2.8182" target="_blank" rel="noopener noreferrer"
-                      class="btn btn-pub-paper w-50">
-                      <i class="fa-solid fa-external-link me-1"></i> Read Paper
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- 7. KONSTELASI 2024 Card -->
-              <div class="item" id="pub-card-konstelasi">
-                <div class="pub-card-mini">
-                  <div>
-                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
-                      <span class="badge bg-danger text-white fw-bold">KONSTELASI 2024</span>
-                      <span class="badge bg-secondary text-white" style="font-size: 0.7rem;">Atma Jaya Yk</span>
-                    </div>
-                    <h6 class="pub-card-title">
-                      Transformasi Ekosistem Digital melalui Implementasi Super App Kantor
-                    </h6>
-                    <p class="pub-card-author"><i class="fa-solid fa-user me-1"></i> First Author</p>
-                  </div>
-                  <div class="d-flex gap-2 mt-3">
-                    <button class="btn btn-pub-details w-50" data-bs-toggle="modal"
-                      data-bs-target="#modalKONSTELASI2024">
-                      <i class="fa-solid fa-circle-info me-1"></i> Details
-                    </button>
-                    <a href="https://doi.org/10.24002/konstelasi.v4i1.9179" target="_blank" rel="noopener noreferrer"
-                      class="btn btn-pub-paper w-50">
-                      <i class="fa-solid fa-external-link me-1"></i> Read Paper
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- 8. IOCES 2026 Card -->
-              <div class="item" id="pub-card-ioces">
-                <div class="pub-card-mini">
-                  <div>
-                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
-                      <span class="badge bg-warning text-dark fw-bold">IOCES 2026</span>
-                      <span class="badge bg-secondary text-white" style="font-size: 0.7rem;">MDPI Switzerland</span>
-                    </div>
-                    <h6 class="pub-card-title">
-                      Promoting Sustainable Use of LLM Through Mindful Prompting and Gamification
-                    </h6>
-                    <p class="pub-card-author"><i class="fa-solid fa-user me-1"></i> First Author</p>
-                  </div>
-                  <div class="d-flex gap-2 mt-3">
-                    <button class="btn btn-pub-details w-50" data-bs-toggle="modal" data-bs-target="#modalIOCES2026">
-                      <i class="fa-solid fa-circle-info me-1"></i> Details
-                    </button>
-                    <a href="https://sciforum.net/event/IOCES2026?subscribe&section=#session4095" target="_blank"
-                      rel="noopener noreferrer" class="btn btn-pub-paper w-50">
-                      <i class="fa-solid fa-external-link me-1"></i> Abstract
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- 9. ICICL 2026 / Springer Paper Card -->
-              <div class="item" id="pub-card-icicl">
-                <div class="pub-card-mini">
-                  <div>
-                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
-                      <span class="badge bg-info text-white fw-bold">ICICL 2026</span>
-                      <span class="badge bg-secondary text-white" style="font-size: 0.7rem;">Springer Nature</span>
-                    </div>
-                    <h6 class="pub-card-title">
-                      How Unique and Accurate Is GenAI Generated Code in Introductory Programming?
-                    </h6>
-                    <p class="pub-card-author"><i class="fa-solid fa-user me-1"></i> First Author</p>
-                  </div>
-                  <div class="d-flex gap-2 mt-3">
-                    <button class="btn btn-pub-details w-50" data-bs-toggle="modal" data-bs-target="#modalICICL2024">
-                      <i class="fa-solid fa-circle-info me-1"></i> Details
-                    </button>
-                    <a href="https://doi.org/10.1007/978-3-032-20381-6_50" target="_blank" rel="noopener noreferrer"
-                      class="btn btn-pub-paper w-50">
-                      <i class="fa-solid fa-external-link me-1"></i> Read Paper
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- 10. ICSTHE 2024 Card -->
-              <div class="item" id="pub-card-icsthe">
-                <div class="pub-card-mini">
-                  <div>
-                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
-                      <span class="badge bg-warning text-dark fw-bold">ICSTHE 2024</span>
-                      <span class="badge bg-secondary text-white" style="font-size: 0.7rem;">Krida Wacana</span>
-                    </div>
-                    <h6 class="pub-card-title">
-                      ParkSphere: Smart Mobility Solution for Sustainable Urban Parking
-                    </h6>
-                    <p class="pub-card-author"><i class="fa-solid fa-user me-1"></i> First Author</p>
-                  </div>
-                  <div class="d-flex gap-2 mt-3">
-                    <button class="btn btn-pub-details w-50" data-bs-toggle="modal" data-bs-target="#modalICST2024">
-                      <i class="fa-solid fa-circle-info me-1"></i> Details
-                    </button>
-                    <a href="https://youtu.be/QeGgcQXul54" target="_blank" rel="noopener noreferrer"
-                      class="btn btn-pub-paper w-50">
-                      <i class="fa-solid fa-play me-1"></i> Video
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Peer Review & Editorial Service Section -->
-      <section id="peer-review" class="peer-review-section" aria-label="Peer review and editorial contribution">
-        <div class="container">
-
-          <!-- Dossier Section Header -->
-          <div class="mb-4" data-aos="fade-up">
-            <div class="pr-dossier-tag">
-              <i class="fa-solid fa-stamp"></i> Editorial & Scholarly Service Log
-            </div>
-            <h2 class="pr-section-title">
-              Peer Review & Scholarly Evaluation
-            </h2>
-            <p class="pr-section-desc">
-              Formal technical peer reviews conducted for high-impact journals published by <strong>Springer
-                Nature</strong>, <strong>Nature Portfolio</strong>, and <strong>Taylor & Francis</strong>.
-            </p>
-            <div class="d-flex gap-2 flex-wrap mt-2">
-              <a href="https://orcid.org/0009-0004-9840-7565" target="_blank" rel="noopener noreferrer" class="hero-badge-pill text-decoration-none" style="font-size: 0.8rem;">
-                <i class="fa-brands fa-orcid text-success me-1"></i> ORCID iD
-              </a>
-              <a href="https://scholar.google.com/citations?user=YehezkielDavid" target="_blank" rel="noopener noreferrer" class="hero-badge-pill text-decoration-none" style="font-size: 0.8rem;">
-                <i class="fa-solid fa-graduation-cap text-info me-1"></i> Google Scholar
-              </a>
-              <a href="https://www.webofscience.com/" target="_blank" rel="noopener noreferrer" class="hero-badge-pill text-decoration-none" style="font-size: 0.8rem;">
-                <i class="fa-solid fa-certificate text-warning me-1"></i> Web of Science Verified
-              </a>
-            </div>
-          </div>
-
-          <!-- Archival Metrics Bar -->
-          <div class="pr-metrics-bar" data-aos="fade-up" data-aos-delay="100">
-            <div class="pr-metric-cell">
-              <div class="pr-metric-val">3<span class="text-success" style="font-size: 1.3rem;">+</span></div>
-              <div class="pr-metric-sub"><i class="fa-solid fa-file-signature text-success me-1"></i> Verified Reviews
-              </div>
-            </div>
-            <div class="pr-metric-cell" style="border-left-color: #3b82f6;">
-              <div class="pr-metric-val">9.8</div>
-              <div class="pr-metric-sub"><i class="fa-solid fa-bolt text-info me-1"></i> Max Journal IF (Nature)</div>
-            </div>
-            <div class="pr-metric-cell" style="border-left-color: #f59e0b;">
-              <div class="pr-metric-val">Q1 / Q2</div>
-              <div class="pr-metric-sub"><i class="fa-solid fa-certificate text-warning me-1"></i> Scopus Quartiles
-              </div>
-            </div>
-            <div class="pr-metric-cell" style="border-left-color: #64748b;">
-              <div class="pr-metric-val">100<span style="font-size: 1.3rem;">%</span></div>
-              <div class="pr-metric-sub"><i class="fa-solid fa-clock-rotate-left text-light me-1"></i> Timely Turnaround
-              </div>
-            </div>
-          </div>
-
-          <!-- Review Highlights Dossier Grid (Click to open Popup Modal) -->
-          <div class="row g-4">
-
-            <!-- Dossier 1: Scientific Data (Nature Portfolio) -->
-            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
-              <div class="pr-card-dossier">
-                <div class="pr-dossier-topbar">
-                  <span class="pr-doc-code"><i class="fa-solid fa-fingerprint"></i> DOC: NATURE-SDATA-2026</span>
-                  <span class="pr-doc-date">27-Jul-2026</span>
-                </div>
-                <div class="pr-frame-box" data-bs-toggle="modal" data-bs-target="#modalScientificData">
-                  <img src="img/Reviewer Certificate 27 July 2026 (1)_page-0001.jpg"
-                    alt="Scientific Data Nature Portfolio Reviewer Certificate" loading="lazy" decoding="async" />
-                  <div class="pr-frame-overlay">
-                    <span class="pr-inspect-trigger"><i class="fa-solid fa-magnifying-glass-plus"></i> Inspect
-                      Certificate</span>
-                  </div>
-                </div>
-                <div class="pr-dossier-body">
-                  <div class="pr-publisher-stamp">
-                    <i class="fa-solid fa-building-columns text-danger"></i> Nature Portfolio &bull; Springer Nature
-                  </div>
-                  <h4 class="pr-journal-heading">Scientific Data</h4>
-
-                  <div class="pr-tag-grid">
-                    <span class="pr-tech-tag tag-q1">[Scopus Q1]</span>
-                    <span class="pr-tech-tag tag-metric">[IF: 9.8]</span>
-                    <span class="pr-tech-tag tag-publisher">Open Access</span>
-                  </div>
-
-                  <p class="pr-brief-text">
-                    Evaluated research dataset descriptions, experimental reproducibility, and computational integrity.
-                  </p>
-
-                  <div class="pr-kw-strip">
-                    <span class="pr-kw-item">Dataset Validation</span>
-                    <span class="pr-kw-item">Open Science</span>
-                    <span class="pr-kw-item">Reproducibility</span>
-                  </div>
-
-                  <button class="btn-dossier-inspect" data-bs-toggle="modal" data-bs-target="#modalScientificData">
-                    <i class="fa-solid fa-expand"></i> View Certificate & Record
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Dossier 2: Research Integrity and Peer Review (Springer Nature / BMC) -->
-            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
-              <div class="pr-card-dossier">
-                <div class="pr-dossier-topbar">
-                  <span class="pr-doc-code"><i class="fa-solid fa-fingerprint"></i> DOC: BMC-RIPR-2026</span>
-                  <span class="pr-doc-date">13-Sep-2026</span>
-                </div>
-                <div class="pr-frame-box" data-bs-toggle="modal" data-bs-target="#modalRIPR">
-                  <img src="img/RIPR_Springer.jpeg"
-                    alt="Research Integrity and Peer Review Springer Nature Certificate" loading="lazy" decoding="async" />
-                  <div class="pr-frame-overlay">
-                    <span class="pr-inspect-trigger"><i class="fa-solid fa-magnifying-glass-plus"></i> Inspect
-                      Certificate</span>
-                  </div>
-                </div>
-                <div class="pr-dossier-body">
-                  <div class="pr-publisher-stamp">
-                    <i class="fa-solid fa-building-columns text-primary"></i> BioMed Central (BMC) &bull; Springer
-                    Nature
-                  </div>
-                  <h4 class="pr-journal-heading">Research Integrity and Peer Review</h4>
-
-                  <div class="pr-tag-grid">
-                    <span class="pr-tech-tag tag-q1">[Scopus Q1/Q2]</span>
-                    <span class="pr-tech-tag tag-publisher">BioMed Central</span>
-                    <span class="pr-tech-tag tag-publisher">COPE Compliant</span>
-                  </div>
-
-                  <p class="pr-brief-text">
-                    Technical peer review evaluating publication ethics, peer review standards, and transparency in
-                    scholarly research.
-                  </p>
-
-                  <div class="pr-kw-strip">
-                    <span class="pr-kw-item">Research Ethics</span>
-                    <span class="pr-kw-item">Peer Standards</span>
-                    <span class="pr-kw-item">AI Transparency</span>
-                  </div>
-
-                  <button class="btn-dossier-inspect" data-bs-toggle="modal" data-bs-target="#modalRIPR">
-                    <i class="fa-solid fa-expand"></i> View Certificate & Record
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Dossier 3: Applied Artificial Intelligence (Taylor & Francis) -->
-            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
-              <div class="pr-card-dossier">
-                <div class="pr-dossier-topbar">
-                  <span class="pr-doc-code"><i class="fa-solid fa-fingerprint"></i> DOC: UAAI-S-2026-0865</span>
-                  <span class="pr-doc-date">13-Sep-2026</span>
-                </div>
-                <div class="pr-frame-box" data-bs-toggle="modal" data-bs-target="#modalTaylorFrancis">
-                  <img src="img/taylor fracis Applied Artificial Intelligence.jpeg"
-                    alt="Applied Artificial Intelligence Taylor and Francis Record" loading="lazy" decoding="async" />
-                  <div class="pr-frame-overlay">
-                    <span class="pr-inspect-trigger"><i class="fa-solid fa-magnifying-glass-plus"></i> Inspect Review
-                      Record</span>
-                  </div>
-                </div>
-                <div class="pr-dossier-body">
-                  <div class="pr-publisher-stamp">
-                    <i class="fa-solid fa-building-columns text-warning"></i> Taylor & Francis Group
-                  </div>
-                  <h4 class="pr-journal-heading">Applied Artificial Intelligence</h4>
-
-                  <div class="pr-tag-grid">
-                    <span class="pr-tech-tag tag-q2">[Scopus Q2]</span>
-                    <span class="pr-tech-tag tag-metric">[SCI-Expanded]</span>
-                    <span class="pr-tech-tag tag-publisher">Research Article</span>
-                  </div>
-
-                  <p class="pr-brief-text">
-                    Manuscript ID: <code class="text-success font-mono">UAAI-S-2026-0865</code> &bull; Blockchain
-                    Integration, Federated Learning, and ASVA Algorithm.
-                  </p>
-
-                  <div class="pr-kw-strip">
-                    <span class="pr-kw-item">Federated Learning</span>
-                    <span class="pr-kw-item">Blockchain</span>
-                    <span class="pr-kw-item">ASVA Algorithm</span>
-                  </div>
-
-                  <button class="btn-dossier-inspect" data-bs-toggle="modal" data-bs-target="#modalTaylorFrancis">
-                    <i class="fa-solid fa-expand"></i> View Review Record Modal
-                  </button>
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-          <!-- Review Domains & Standards Dossier Strip -->
-          <div class="pr-standards-dossier" data-aos="fade-up">
-            <div class="row g-4 align-items-center">
-              <div class="col-lg-4">
-                <div class="pr-standards-header">
-                  <i class="fa-solid fa-scale-balanced text-success"></i> Review Ethics & Standards
-                </div>
-                <p class="pr-standards-desc mb-0">
-                  Reviews comply with <strong>COPE (Committee on Publication Ethics)</strong> guidelines, prioritizing
-                  methodological rigor, reproducibility, and constructive editorial feedback.
-                </p>
-              </div>
-              <div class="col-lg-8">
-                <div class="row g-2">
-                  <div class="col-sm-6">
-                    <div class="pr-spec-card">
-                      <div class="pr-spec-title"><i class="fa-solid fa-brain"></i> LLMs & Prompt Systems</div>
-                      <p class="pr-spec-detail">Prompt efficiency, semantic retrieval, and GenAI detection algorithms.
-                      </p>
-                    </div>
-                  </div>
-                  <div class="col-sm-6">
-                    <div class="pr-spec-card">
-                      <div class="pr-spec-title"><i class="fa-solid fa-network-wired"></i> Federated Learning</div>
-                      <p class="pr-spec-detail">Decentralized protocols, privacy mechanisms, and verification
-                        algorithms.</p>
-                    </div>
-                  </div>
-                  <div class="col-sm-6">
-                    <div class="pr-spec-card">
-                      <div class="pr-spec-title"><i class="fa-solid fa-shield-virus"></i> Code Plagiarism & Integrity
-                      </div>
-                      <p class="pr-spec-detail">AST structural comparisons and disguised code classifiers.</p>
-                    </div>
-                  </div>
-                  <div class="col-sm-6">
-                    <div class="pr-spec-card">
-                      <div class="pr-spec-title"><i class="fa-solid fa-database"></i> Open Data & Reproducibility</div>
-                      <p class="pr-spec-detail">Dataset curation standards, benchmark validity, and FAIR data pipelines.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      <!-- Wave -->
-      <svg class="wave-top aaaa" viewBox="0 0 1200 250" style="background-color: white">
-        <path fill-rule="evenodd" clip-rule="evenodd"
-          d="M0 108.306L50 114.323C100 120.34 200 132.374 300 168.476C400 204.578 500 264.749 600 246.698C700 228.647 800 132.374 900 108.306C1000 84.2382 1100 132.374 1150 156.442L1200 180.51V-8.5451e-06H1150C1100 -8.5451e-06 1000 -8.5451e-06 900 -8.5451e-06C800 -8.5451e-06 700 -8.5451e-06 600 -8.5451e-06C500 -8.5451e-06 400 -8.5451e-06 300 -8.5451e-06C200 -8.5451e-06 100 -8.5451e-06 50 -8.5451e-06H0V108.306Z"
-          fill="#212529" />
-      </svg>
-      <!-- Wave -->
-
-      <!-- Portfolio Section -->
-      <section aria-label="Portfolio projects">
-        <div class="container" style="height: auto">
-          <div class="row d-flex justify-content-center align-items-center" style="min-height: auto" id="portfolio" data-aos="fade-up">
-            <h2 class="text-center mt-5 pt-5">Portfolio & System Builds</h2>
-            <p class="text-center fs-5 py-2">"Unlocking the realms of digital innovation and craftsmanship, featuring
-              flagship research systems and web product solutions."</p>
-
-            <h4 class="category-header" data-aos="fade-up" data-aos-delay="100">
-              <i class="fa-solid fa-brain text-success me-2"></i> Portfolio & Competitions
-            </h4>
-
-            <!-- Portfolio Owl Carousel -->
-            <div class="owl-carousel owl-theme portfolio-carousel py-4" style="padding-top: 15px;" data-aos="fade-up" data-aos-delay="150">
-
-              <!-- AIREA 2026 Card -->
-              <div class="item">
-                <div class="card border-0 shadow h-100" style="border-radius: 12px; overflow: hidden;">
-                  <div style="position: relative; height: 250px; overflow: hidden; background: #f5f5f5;">
-                    <img src="img/airea.jpeg"
-                      alt="2nd International Competition on AI in Education (AIREA 2026) Merit Award - S-SPARC"
-                      class="w-100 h-100" style="object-fit: cover;">
-                  </div>
-                  <div class="card-body d-flex flex-column" style="padding: 20px;">
-                    <span class="badge bg-warning text-dark mb-2" style="width: fit-content;"><i class="fa-solid fa-award me-1 text-warning"></i> Merit Award</span>
-                    <h5 class="card-title fw-bold mb-2">S-SPARC (AIREA 2026)</h5>
-                    <p class="text-muted mb-2" style="font-size: 0.9rem;"><i class="fa-solid fa-trophy"></i> 2nd AIREA
-                      2026 - Hong Kong</p>
-                    <p class="card-text flex-grow-1" style="font-size: 0.9rem; color: #666;">
-                      Eco-conscious AI learning system empowering sustainable habits through gamification and mindful
-                      prompting. Won Merit Award among 212 international teams.
-                    </p>
-                    <div class="mt-auto d-flex gap-2 flex-wrap">
-                      <button class="btn-sparc-solid btn-sparc-gold py-1 px-2" style="font-size: 0.82rem; width: auto;"
-                        data-bs-toggle="modal" data-bs-target="#modalAIREA2026">
-                        <i class="fa-solid fa-circle-info me-1"></i> Details
-                      </button>
-                      <button class="btn-sparc-solid btn-sparc-blue py-1 px-2" style="font-size: 0.82rem; width: auto;"
-                        data-bs-toggle="modal" data-bs-target="#modalPosterPdf" data-sparc-doc="airea-cert">
-                        <i class="fa-solid fa-award me-1"></i> Certificate
-                      </button>
-                      <a href="https://news.maranatha.edu/inovasi-ai-mahasiswa-informatika-maranatha-raih-penghargaan-internasional-di-hong-kong/"
-                        target="_blank" rel="noopener noreferrer" class="btn-sparc-solid btn-sparc-green py-1 px-2"
-                        style="font-size: 0.82rem; width: auto;">News <i class="fa-solid fa-arrow-right ms-1"></i></a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Impact-Edu 2026 Poster Competition Card -->
-              <div class="item">
-                <div class="card border-0 shadow h-100" style="border-radius: 12px; overflow: hidden;">
-                  <div style="position: relative; height: 250px; overflow: hidden; background: #0f172a;" class="d-flex align-items-center justify-content-center">
-                    <img src="img/SL Yehezkiel David Setiawan_page-0001.jpg"
-                      alt="Impact-Edu 2026 Most Favorite Poster Certificate - S-SPARC Telkom University"
-                      class="w-100 h-100" style="object-fit: cover;">
-                  </div>
-                  <div class="card-body d-flex flex-column" style="padding: 20px;">
-                    <span class="badge bg-warning text-dark mb-2" style="width: fit-content;"><i class="fa-solid fa-certificate me-1 text-warning"></i> Most Favorite Poster</span>
-                    <h5 class="card-title fw-bold mb-2">S-SPARC (Impact-Edu 2026)</h5>
-                    <p class="text-muted mb-2" style="font-size: 0.9rem;"><i class="fa-solid fa-building-columns text-primary"></i> Telkom University - Bandung</p>
-                    <p class="card-text flex-grow-1" style="font-size: 0.9rem; color: #666;">
-                      Awarded <strong>Most Favorite Poster</strong> in the Student Learning Innovation category at Impact-Edu 2026 for S-SPARC's semantic knowledge reuse and responsible AI prompting architecture.
-                    </p>
-                    <div class="mt-auto d-flex gap-2">
-                      <button class="btn-sparc-solid btn-sparc-gold py-1 px-2" style="font-size: 0.82rem;"
-                        data-bs-toggle="modal" data-bs-target="#modalImpactEdu2026">
-                        <i class="fa-solid fa-circle-info me-1"></i> Details
-                      </button>
-                      <button class="btn-sparc-solid btn-sparc-cyan py-1 px-2" style="font-size: 0.82rem;"
-                        data-bs-toggle="modal" data-bs-target="#modalPosterPdf" data-sparc-doc="cert">
-                        <i class="fa-solid fa-certificate me-1"></i> Certificate
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- BRICS 2026 Card -->
-              <div class="item">
-                <div class="card border-0 shadow h-100" style="border-radius: 12px; overflow: hidden;">
-                  <div style="position: relative; height: 250px; overflow: hidden; background: #f5f5f5;">
-                    <img src="img/brics.jpg"
-                      alt="BRICS Industrial Innovation Contest 2026 Indonesia Overseas Qualification - AI Cold Chain Monitoring"
-                      class="w-100 h-100" style="object-fit: cover;">
-                  </div>
-                  <div class="card-body d-flex flex-column" style="padding: 20px;">
-                    <span class="badge bg-primary text-white mb-2" style="width: fit-content;"><i class="fa-solid fa-globe me-1 text-primary"></i> BRICS
-                      Qualification</span>
-                    <h5 class="card-title fw-bold mb-2">AI Cold Chain Monitoring</h5>
-                    <p class="text-muted mb-2" style="font-size: 0.9rem;"><i class="fa-solid fa-earth-asia"></i> BRICS
-                      Contest 2026 - Jakarta</p>
-                    <p class="card-text flex-grow-1" style="font-size: 0.9rem; color: #666;">
-                      AI-based Cold Chain Monitoring & Spoilage Risk Prediction presented by Maranatha delegation at the
-                      BRICS Industrial Innovation Contest Indonesia Overseas Qualification.
-                    </p>
-                    <div class="mt-auto d-flex gap-2">
-                      <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal"
-                        data-bs-target="#modalBRICS2026">
-                        <i class="fa-solid fa-circle-info"></i> Details
-                      </button>
-                      <a href="https://news.maranatha.edu/inovasi-ai-dan-green-technology-mahasiswa-ftrc-tampil-di-brics-indonesia-overseas-qualification/"
-                        target="_blank" rel="noopener noreferrer" class="btn btn-outline-success btn-sm">Read News <i
-                          class="fa-solid fa-arrow-right ms-1"></i></a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Master's Thesis (S2) Card -->
-              <div class="item">
-                <div class="card border-0 shadow h-100" style="border-radius: 12px; overflow: hidden;">
-                  <div style="position: relative; height: 250px; overflow: hidden; background: #f5f5f5;">
-                    <iframe class="w-100 h-100" src="https://www.youtube.com/embed/s41cY0YNGBE"
-                      title="Postgraduate / Master's Thesis: Synthetic Data Generation & LLM Code Intelligence System"
-                      frameborder="0"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      allowfullscreen aria-label="Video demonstration of Postgraduate Master Thesis project"></iframe>
-                  </div>
-                  <div class="card-body d-flex flex-column" style="padding: 20px;">
-                    <span class="badge bg-primary text-white mb-2" style="width: fit-content;"><i class="fa-solid fa-graduation-cap me-1 text-info"></i> Postgraduate
-                      Thesis
-                      (S2)</span>
-                    <h5 class="card-title fw-bold mb-2">S-SPARC</h5>
-                    <p class="text-muted mb-2" style="font-size: 0.9rem;"><i class="fa-solid fa-graduation-cap"></i>
-                      Master's Final Research Project</p>
-                    <p class="card-text flex-grow-1" style="font-size: 0.9rem; color: #666;">
-                      Postgraduate research on Large Language Model synthetic data generation, automated evaluation, and
-                      ethical code intelligence systems.
-                    </p>
-                    <a href="https://youtu.be/s41cY0YNGBE" target="_blank" rel="noopener noreferrer"
-                      class="btn btn-outline-success btn-sm">Watch Video <i
-                        class="fa-solid fa-arrow-right ms-1"></i></a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- SSTRANGE Card (S1) -->
-              <div class="item">
-                <div class="card border-0 shadow h-100" style="border-radius: 12px; overflow: hidden;">
-                  <div style="position: relative; height: 250px; overflow: hidden; background: #f5f5f5;">
-                    <iframe class="w-100 h-100" src="https://www.youtube.com/embed/s1VIMZFjEK0?si=bitRfkkjFwZ3cvjs"
-                      title="SSTRANGE Web Application: Generative AI Integration for Code Plagiarism Detection - Project Demo Video"
-                      frameborder="0"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      allowfullscreen aria-label="Video demonstration of SSTRANGE final project"></iframe>
-                  </div>
-                  <div class="card-body d-flex flex-column" style="padding: 20px;">
-                    <span class="badge bg-warning text-dark mb-2" style="width: fit-content;"> Undergraduate
-                      Thesis (S1)</span>
-                    <h5 class="card-title fw-bold mb-2">SSTRANGE</h5>
-                    <p class="text-muted mb-2" style="font-size: 0.9rem;"><i class="fa-solid fa-award"></i> Bachelor
-                      Final Project</p>
-                    <p class="card-text flex-grow-1" style="font-size: 0.9rem; color: #666;">
-                      Web application integrating Generative AI for code plagiarism detection with 80.97% code
-                      correctness and 80% uniqueness.
-                    </p>
-                    <a href="https://youtu.be/s1VIMZFjEK0?si=bitRfkkjFwZ3cvjs" target="_blank" rel="noopener noreferrer"
-                      class="btn btn-outline-success btn-sm">View Project <i
-                        class="fa-solid fa-arrow-right ms-1"></i></a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Green Mobility Hub Card -->
-              <div class="item">
-                <div class="card border-0 shadow h-100" style="border-radius: 12px; overflow: hidden;">
-                  <div style="position: relative; height: 250px; overflow: hidden; background: #f5f5f5;">
-                    <img src="img/greenmobility.jpg" alt="Green Mobility Hub - Web Development Competition Project"
-                      class="w-100 h-100" style="object-fit: cover;">
-                  </div>
-                  <div class="card-body d-flex flex-column" style="padding: 20px;">
-                    <span class="badge bg-warning text-dark mb-2" style="width: fit-content;"><i class="fa-solid fa-trophy me-1 text-warning"></i> 1st Place</span>
-                    <h5 class="card-title fw-bold mb-2">Green Mobility Hub</h5>
-                    <p class="text-muted mb-2" style="font-size: 0.9rem;"><i class="fa-solid fa-calendar-days"></i> FIT
-                      Competition (12 hours)</p>
-                    <p class="card-text flex-grow-1" style="font-size: 0.9rem; color: #666;">
-                      Comprehensive solutions to enhance energy efficiency and urban planning for cleaner and greener
-                      urban lifestyle.
-                    </p>
-                    <a href="https://www.instagram.com/p/C-O2vzXzq5i/" target="_blank" rel="noopener noreferrer"
-                      class="btn btn-outline-success btn-sm">View Project <i
-                        class="fa-solid fa-arrow-right ms-1"></i></a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- AgriSense Card -->
-              <div class="item">
-                <div class="card border-0 shadow h-100" style="border-radius: 12px; overflow: hidden;">
-                  <div style="position: relative; height: 250px; overflow: hidden; background: #f5f5f5;">
-                    <img src="img/agrisense.jpg" alt="AgriSense - Satellite-based AI Agriculture Platform"
-                      class="w-100 h-100" style="object-fit: cover;">
-                  </div>
-                  <div class="card-body d-flex flex-column" style="padding: 20px;">
-                    <span class="badge bg-warning text-dark mb-2" style="width: fit-content;"><i class="fa-solid fa-trophy me-1 text-warning"></i> 3rd Place</span>
-                    <h5 class="card-title fw-bold mb-2">AgriSense</h5>
-                    <p class="text-muted mb-2" style="font-size: 0.9rem;"><i class="fa-solid fa-leaf"></i> Business Plan
-                      Competition</p>
-                    <p class="card-text flex-grow-1" style="font-size: 0.9rem; color: #666;">
-                      Satellite-based platform using AIoT to provide real-time data on crop health, growth patterns, and
-                      weather forecasts for sustainable farming.
-                    </p>
-                    <a href="https://untar.ac.id/2024/06/12/fti-untar-dorong-inovasi-dan-kreativitas-digital-untuk-masa-depan-indonesia/"
-                      target="_blank" rel="noopener noreferrer" class="btn btn-outline-success btn-sm">View Project <i
-                        class="fa-solid fa-arrow-right ms-1"></i></a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Office Inventory API Card -->
-              <div class="item">
-                <div class="card border-0 shadow h-100" style="border-radius: 12px; overflow: hidden;">
-                  <div
-                    style="position: relative; height: 250px; overflow: hidden; background: white; display: flex; align-items: center; justify-content: center;">
-                    <img src="img/golang.png" alt="Office Inventory API - Go Programming Language Project"
-                      class="img-fluid" style="max-height: 80%; object-fit: contain;">
-                  </div>
-                  <div class="card-body d-flex flex-column" style="padding: 20px;">
-                    <span class="badge bg-warning text-dark mb-2" style="width: fit-content;"><i class="fa-solid fa-star me-1 text-warning"></i> 94/100</span>
-                    <h5 class="card-title fw-bold mb-2">Office Inventory API</h5>
-                    <p class="text-muted mb-2" style="font-size: 0.9rem;"><i class="fa-solid fa-code"></i> Go
-                      Programming Internship</p>
-                    <p class="card-text flex-grow-1" style="font-size: 0.9rem; color: #666;">
-                      Complete Inventory API documentation implemented in Go programming language with seamless
-                      integration functionalities.
-                    </p>
-                    <a href="https://github.com/06202003/PublicAPIInventory" target="_blank" rel="noopener noreferrer"
-                      class="btn btn-outline-success btn-sm">View Project <i
-                        class="fa-solid fa-arrow-right ms-1"></i></a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- YZFlix Card -->
-              <div class="item">
-                <div class="card border-0 shadow h-100" style="border-radius: 12px; overflow: hidden;">
-                  <div
-                    style="position: relative; height: 250px; overflow: hidden; background: white; display: flex; align-items: center; justify-content: center;">
-                    <img src="img/react.png" alt="YZFlix - Movie Search Website with React and TMDB API"
-                      class="img-fluid" style="max-height: 80%; object-fit: contain;">
-                  </div>
-                  <div class="card-body d-flex flex-column" style="padding: 20px;">
-                    <span class="badge bg-info text-white mb-2" style="width: fit-content;">React</span>
-                    <h5 class="card-title fw-bold mb-2">YZFlix</h5>
-                    <p class="text-muted mb-2" style="font-size: 0.9rem;"><i class="fa-solid fa-film"></i> First React
-                      Project</p>
-                    <p class="card-text flex-grow-1" style="font-size: 0.9rem; color: #666;">
-                      Movie discovery platform using React JS with TMDB API integration for comprehensive film
-                      exploration.
-                    </p>
-                    <a href="https://yzflix.netlify.app/" target="_blank" rel="noopener noreferrer"
-                      class="btn btn-outline-success btn-sm">View Project <i
-                        class="fa-solid fa-arrow-right ms-1"></i></a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- CrediTion Card -->
-              <div class="item">
-                <div class="card border-0 shadow h-100" style="border-radius: 12px; overflow: hidden;">
-                  <div
-                    style="position: relative; height: 250px; overflow: hidden; background: white; display: flex; align-items: center; justify-content: center;">
-                    <img src="img/Cred.png" alt="CrediTion - Credible Information Search and Hoax Reporting Platform"
-                      class="img-fluid" style="max-height: 80%; object-fit: contain;">
-                  </div>
-                  <div class="card-body d-flex flex-column" style="padding: 20px;">
-                    <span class="badge bg-warning text-dark mb-2" style="width: fit-content;"><i class="fa-solid fa-trophy me-1 text-warning"></i> 3rd Place</span>
-                    <h5 class="card-title fw-bold mb-2">CrediTion</h5>
-                    <p class="text-muted mb-2" style="font-size: 0.9rem;"><i class="fa-solid fa-shield-check"></i>
-                      Design Competition</p>
-                    <p class="card-text flex-grow-1" style="font-size: 0.9rem; color: #666;">
-                      Credible information platform with hoax reporting services for enhancing media literacy and
-                      information verification.
-                    </p>
-                    <a href="https://creditionwdc.netlify.app/" target="_blank" rel="noopener noreferrer"
-                      class="btn btn-outline-success btn-sm">View Project <i
-                        class="fa-solid fa-arrow-right ms-1"></i></a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- UnivAssist Card -->
-              <div class="item">
-                <div class="card border-0 shadow h-100" style="border-radius: 12px; overflow: hidden;">
-                  <div
-                    style="position: relative; height: 250px; overflow: hidden; background: white; display: flex; align-items: center; justify-content: center;">
-                    <img src="img/UnivAssist.png" alt="UnivAssist - University Rental Services Web Application"
-                      class="img-fluid" style="max-height: 80%; object-fit: contain;">
-                  </div>
-                  <div class="card-body d-flex flex-column" style="padding: 20px;">
-                    <span class="badge bg-warning text-dark mb-2" style="width: fit-content;"><i class="fa-solid fa-trophy me-1 text-warning"></i> 4th Place</span>
-                    <h5 class="card-title fw-bold mb-2">UnivAssist</h5>
-                    <p class="text-muted mb-2" style="font-size: 0.9rem;"><i class="fa-solid fa-graduation-cap"></i> Web
-                      Competition (12 hours)</p>
-                    <p class="card-text flex-grow-1" style="font-size: 0.9rem; color: #666;">
-                      Student rental services platform for boarding, laptops, and academic materials to meet campus
-                      needs.
-                    </p>
-                    <a href="https://github.com/06202003/UnivAssist" target="_blank" rel="noopener noreferrer"
-                      class="btn btn-outline-success btn-sm">View Project <i
-                        class="fa-solid fa-arrow-right ms-1"></i></a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- KulitAbdi Card -->
-              <div class="item">
-                <div class="card border-0 shadow h-100" style="border-radius: 12px; overflow: hidden;">
-                  <div style="position: relative; height: 250px; overflow: hidden; background: #f5f5f5;">
-                    <img src="img/kulitabdi.png" alt="KulitAbdi.Co - Leather Fashion E-commerce Website with 3D Media"
-                      class="img-fluid" style="max-height: 90%; object-fit: contain;">
-                  </div>
-                  <div class="card-body d-flex flex-column" style="padding: 20px;">
-                    <span class="badge bg-secondary text-white mb-2" style="width: fit-content;">Top 5</span>
-                    <h5 class="card-title fw-bold mb-2">KulitAbdi.Co</h5>
-                    <p class="text-muted mb-2" style="font-size: 0.9rem;"><i class="fa-solid fa-cube"></i> 3D Fashion
-                      E-commerce</p>
-                    <p class="card-text flex-grow-1" style="font-size: 0.9rem; color: #666;">
-                      Leather fashion platform with 3D media showcase providing premium shopping experience with
-                      interactive elements.
-                    </p>
-                    <a href="https://creditionwdc.netlify.app/" target="_blank" rel="noopener noreferrer"
-                      class="btn btn-outline-success btn-sm">View Project <i
-                        class="fa-solid fa-arrow-right ms-1"></i></a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- SawitCo Card -->
-              <div class="item">
-                <div class="card border-0 shadow h-100" style="border-radius: 12px; overflow: hidden;">
-                  <div style="position: relative; height: 250px; overflow: hidden; background: #f5f5f5;">
-                    <img src="img/sawitco.png" alt="SawitCo - Palm-based Products E-commerce Platform" class="img-fluid"
-                      style="max-height: 90%; object-fit: contain;">
-                  </div>
-                  <div class="card-body d-flex flex-column" style="padding: 20px;">
-                    <span class="badge bg-success text-white mb-2" style="width: fit-content;">E-commerce</span>
-                    <h5 class="card-title fw-bold mb-2">SawitCo</h5>
-                    <p class="text-muted mb-2" style="font-size: 0.9rem;"><i class="fa-solid fa-leaf"></i> Palm Products
-                      Platform</p>
-                    <p class="card-text flex-grow-1" style="font-size: 0.9rem; color: #666;">
-                      Sustainable palm-based products e-commerce platform supporting local Indonesian producers and MSME
-                      development.
-                    </p>
-                    <a href="https://sawitco.netlify.app/" target="_blank" rel="noopener noreferrer"
-                      class="btn btn-outline-success btn-sm">View Project <i
-                        class="fa-solid fa-arrow-right ms-1"></i></a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- YukSehat Card -->
-              <div class="item">
-                <div class="card border-0 shadow h-100" style="border-radius: 12px; overflow: hidden;">
-                  <div
-                    style="position: relative; height: 250px; overflow: hidden; background: white; display: flex; align-items: center; justify-content: center;">
-                    <img src="img/yuksehat.png" alt="YukSehat - Health Care Information Services Website"
-                      class="w-100 h-100" style="object-fit: cover;">
-                  </div>
-                  <div class="card-body d-flex flex-column" style="padding: 20px;">
-                    <span class="badge bg-danger text-white mb-2" style="width: fit-content;">Health</span>
-                    <h5 class="card-title fw-bold mb-2">YukSehat</h5>
-                    <p class="text-muted mb-2" style="font-size: 0.9rem;"><i class="fa-solid fa-heartbeat"></i> Web
-                      Design Competition</p>
-                    <p class="card-text flex-grow-1" style="font-size: 0.9rem; color: #666;">
-                      Health Care prototype website created to meet community needs in accessing health service
-                      information efficiently.
-                    </p>
-                    <a href="https://yuksehat.netlify.app/" target="_blank" rel="noopener noreferrer"
-                      class="btn btn-outline-success btn-sm">View Project <i
-                        class="fa-solid fa-arrow-right ms-1"></i></a>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Perwalian Card -->
-              <div class="item">
-                <div class="card border-0 shadow h-100" style="border-radius: 12px; overflow: hidden;">
-                  <div style="position: relative; height: 250px; overflow: hidden; background: #f5f5f5;">
-                    <iframe class="w-100 h-100" src="https://www.youtube.com/embed/9__uz0xQnjc"
-                      title="Perwalian Academic Advisory System Demo Video" frameborder="0"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      allowfullscreen aria-label="Video demonstration of Perwalian academic system"></iframe>
-                  </div>
-                  <div class="card-body d-flex flex-column" style="padding: 20px;">
-                    <span class="badge bg-primary text-white mb-2" style="width: fit-content;"><i class="fa-solid fa-star me-1 text-warning"></i> 100/100</span>
-                    <h5 class="card-title fw-bold mb-2">Perwalian</h5>
-                    <p class="text-muted mb-2" style="font-size: 0.9rem;"><i class="fa-solid fa-users"></i> Academic
-                      Management System</p>
-                    <p class="card-text flex-grow-1" style="font-size: 0.9rem; color: #666;">
-                      Full-stack course registration platform connecting study programs with students for efficient
-                      academic advisory each semester.
-                    </p>
-                    <a href="https://youtu.be/9__uz0xQnjc" target="_blank" rel="noopener noreferrer"
-                      class="btn btn-outline-success btn-sm">View Project <i
-                        class="fa-solid fa-arrow-right ms-1"></i></a>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </div>
-      </section>
       <!-- Modal: Graduation Gallery (Wisuda S1 Cum Laude & S2 Master IPK 4.00) -->
       <div class="modal fade" id="modalWisudaGallery" tabindex="-1" aria-labelledby="modalWisudaGalleryLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-xl">
@@ -2996,538 +1895,141 @@
         </div>
       </div>
 
-    </section>
+    <!-- 8. CONTACT & FOOTER -->
+    <section id="reach" class="ns-section text-white" aria-label="Contact form and location">
+      <div class="container">
+        <div class="mb-5">
+          <span class="ns-eyebrow">Contact</span>
+          <h2 class="ns-section-title">Reach Me</h2>
+          <p class="ns-section-desc">Open to AI engineering collaborations, LLM research discussions, and consulting.</p>
+        </div>
 
-    <!-- End Publication Section -->
-
-    <!-- Wave Separator -->
-    <svg class="wave-top" viewBox="0 0 1200 250" style="background-color: #212529" aria-hidden="true"
-      role="presentation" title="Wave separator">
-      <path fill-rule="evenodd" clip-rule="evenodd"
-        d="M0 108.306L50 114.323C100 120.34 200 132.374 300 168.476C400 204.578 500 264.749 600 246.698C700 228.647 800 132.374 900 108.306C1000 84.2382 1100 132.374 1150 156.442L1200 180.51V-8.5451e-06H1150C1100 -8.5451e-06 1000 -8.5451e-06 900 -8.5451e-06C800 -8.5451e-06 700 -8.5451e-06 600 -8.5451e-06C500 -8.5451e-06 400 -8.5451e-06 300 -8.5451e-06C200 -8.5451e-06 100 -8.5451e-06 50 -8.5451e-06H0V108.306Z"
-        fill="white" />
-    </svg>
-    <!-- End Wave -->
-
-    <!-- Contact Section -->
-    <section class="bg-dark text-white" aria-label="Contact form and location">
-      <div class="container py-5">
-        <div class="row d-flex justify-content-center align-items-center" style="min-height: auto" id="reach" data-aos="fade-up">
-          <h1 class="text-center mt-5 pt-5">Reach Me!</h1>
-          <p class="text-center fs-5">"Feel free to reach out to me through the contact form provided on this website,
-            and I'll be delighted to connect with you!"</p>
-          <div class="row">
-            <div class="col-lg-6 align-self-center justify-content-md-center mb-4 mb-lg-0" data-aos="fade-right"
-              data-aos-duration="800">
-              <div class="map-wrapper shadow-lg rounded-4 overflow-hidden position-relative">
-                <iframe class="contact-maps w-100" title="Google Maps Location - Cimahi, West Java"
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31688.293133869793!2d107.52361194972042!3d-6.886214575303446!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e43e8ebf7617%3A0x501e8f1fc2974e0!2sCimahi%2C%20Cimahi%20Tengah%2C%20Cimahi%20City%2C%20West%20Java!5e0!3m2!1sen!2sid!4v1656043129828!5m2!1sen!2sid"
-                  style="border:0; width:100%; height:450px; min-height:380px; display:block;" allowfullscreen=""
-                  loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="row g-5 align-items-start">
+          <div class="col-lg-6">
+            <form id="myForm" name="NewPort" class="ns-contact-form" aria-label="Contact form">
+              <div class="mb-3">
+                <label for="contactEmail" class="form-label small fw-semibold">Email <span class="text-success">*</span></label>
+                <input type="email" class="form-control" id="contactEmail" placeholder="name@example.com" name="email" required aria-required="true" />
               </div>
+              <div class="mb-3">
+                <label for="contactName" class="form-label small fw-semibold">Full Name <span class="text-success">*</span></label>
+                <input type="text" class="form-control" id="contactName" name="name" placeholder="Your full name" required aria-required="true" />
+              </div>
+              <div class="mb-3">
+                <label for="contactCountry" class="form-label small fw-semibold">Country <span class="text-success">*</span></label>
+                <select id="contactCountry" class="form-select" name="country" required aria-required="true" aria-label="Select your country">
+                  <option value="">--- Select Country ---</option>
+                  <option value="Indonesia">Indonesia</option>
+                  <option value="Malaysia">Malaysia</option>
+                  <option value="Singapura">Singapura</option>
+                  <option value="Australia">Australia</option>
+                  <option value="Negara Lain">Other Country</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label for="contactMessage" class="form-label small fw-semibold">Message <span class="text-success">*</span></label>
+                <textarea class="form-control" id="contactMessage" rows="4" name="message" placeholder="Write your message..." required aria-required="true"></textarea>
+              </div>
+              <div id="contactFormStatus" class="small mb-3 d-none" role="status"></div>
+              <button type="submit" class="ns-btn-primary ns-magnetic" id="contact-button" aria-label="Send message">
+                <span>Send Message</span>
+                <i class="fa-regular fa-paper-plane" aria-hidden="true"></i>
+              </button>
+            </form>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="rounded-3 overflow-hidden border border-secondary border-opacity-25 mb-4">
+              <iframe class="w-100" title="Google Maps Location - Cimahi, West Java"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31688.293133869793!2d107.52361194972042!3d-6.886214575303446!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e43e8ebf7617%3A0x501e8f1fc2974e0!2sCimahi%2C%20Cimahi%20Tengah%2C%20Cimahi%20City%2C%20West%20Java!5e0!3m2!1sen!2sid!4v1656043129828!5m2!1sen!2sid"
+                style="border:0; height: 280px; display:block;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
             </div>
-            <div class="col-lg-6" data-aos="fade-left" data-aos-duration="800" data-aos-delay="100">
-              <form id="myForm" name="NewPort" aria-label="Contact form">
-                <div class="mb-3">
-                  <label for="contactEmail" class="form-label">Email <span aria-label="required">*</span></label>
-                  <input type="email" class="form-control" id="contactEmail" placeholder="Ex : admin@gmail.com"
-                    name="email" required aria-required="true" />
-                  <div id="emailHelp" class="form-text">I will not share your email</div>
-                </div>
-                <div class="mb-3">
-                  <label for="contactName" class="form-label">Fullname <span aria-label="required">*</span></label>
-                  <input type="text" class="form-control" id="contactName" name="name" placeholder="Ex : John Doe"
-                    required aria-required="true" />
-                </div>
-                <div class="mb-3">
-                  <label for="contactCountry" class="form-label">Country <span aria-label="required">*</span></label>
-                  <select id="contactCountry" class="form-select" name="country" required aria-required="true"
-                    aria-label="Select your country">
-                    <option value="">--- Select Country ---</option>
-                    <option value="Indonesia">Indonesia</option>
-                    <option value="Malaysia">Malaysia</option>
-                    <option value="Singapura">Singapura</option>
-                    <option value="Australia">Australia</option>
-                    <option value="Negara Lain">Other Country</option>
-                  </select>
-                </div>
-                <div class="mb-3">
-                  <label for="contactMessage" class="form-label">Message <span aria-label="required">*</span></label>
-                  <textarea class="form-control contact-textarea" id="contactMessage" rows="5" name="message"
-                    placeholder="Ex : Hello World" required aria-required="true"></textarea>
-                </div>
-                <button type="submit" class="btn btn-success btn-lg rounded-pill px-5 py-3 fw-bold shadow-sm" id="contact-button" aria-label="Send message">
-                  Send <i class="fa-regular fa-paper-plane ms-2" aria-hidden="true"></i>
-                </button>
-              </form>
+
+            <div class="d-flex flex-wrap gap-2" aria-label="Social media links">
+              <a class="ns-social-link" href="https://github.com/06202003/" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+              <a class="ns-social-link" href="https://www.linkedin.com/in/ydavids/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+              <a class="ns-social-link" href="https://scholar.google.com/citations?user=YehezkielDavid" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar"><i class="fa-solid fa-graduation-cap"></i></a>
+              <a class="ns-social-link" href="https://www.instagram.com/yz.jsx/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+              <a class="ns-social-link" href="https://discordapp.com/users/705312106488135681" target="_blank" rel="noopener noreferrer" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
             </div>
           </div>
         </div>
       </div>
     </section>
-    <!-- Reach Me -->
 
-    <!-- Quotes -->
-    <section>
-      <div class="hey" data-aos="zoom-in" data-aos-duration="800">
-        <div class="container" style="height: 100%">
-          <div class="row d-flex justify-content-center align-items-center awmeme">
-            <div class="col-md-12 bg-dark p-3">
-              <h1 class="content text-center" id="quotes"></h1>
-              <h2 class="content text-center" id="author"></h2>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- Quotes -->
-
-    <!-- Footer -->
-    <footer class="text-center text-white" style="background-color: rgba(0, 0, 0, 0.2)" aria-label="Site footer" data-aos="fade-up" data-aos-duration="800">
-      <!-- Grid container -->
-      <div class="container pt-1">
-        <!-- Section: Social media -->
-        <section class="mb-1" aria-label="Social media links">
-          <!-- Discord -->
-          <a class="btn btn-link btn-floating btn-lg text-dark m-1"
-            href="https://discordapp.com/users/705312106488135681" target="_blank" rel="noopener noreferrer"
-            aria-label="Connect on Discord"><i class="fab fa-discord" aria-hidden="true"></i></a>
-          <!-- Google -->
-          <a class="btn btn-link btn-floating btn-lg text-dark m-1"
-            href="https://mail.google.com/mail/u/1/?view=cm&fs=1&to=yehezkieldavid2006@gmail.com&tf=1" target="_blank"
-            rel="noopener noreferrer" aria-label="Contact via Gmail"><i class="fab fa-google"
-              aria-hidden="true"></i></a>
-          <!-- Instagram -->
-          <a class="btn btn-link btn-floating btn-lg text-dark m-1" href="https://www.instagram.com/yz.jsx/"
-            target="_blank" rel="noopener noreferrer" aria-label="Follow on Instagram"><i class="fab fa-instagram"
-              aria-hidden="true"></i></a>
-          <!-- Linkedin -->
-          <a class="btn btn-link btn-floating btn-lg text-dark m-1" href="https://www.linkedin.com/in/ydavids/"
-            target="_blank" rel="noopener noreferrer" aria-label="Connect on LinkedIn"><i class="fab fa-linkedin"
-              aria-hidden="true"></i></a>
-          <!-- Github -->
-          <a class="btn btn-link btn-floating btn-lg text-dark m-1" href="https://github.com/06202003/" target="_blank"
-            rel="noopener noreferrer" aria-label="View GitHub profile"><i class="fab fa-github"
-              aria-hidden="true"></i></a>
-        </section>
-        <!-- Section: Social media -->
-      </div>
-      <!-- Grid container -->
-
-      <!-- Copyright -->
-      <div class="text-center text-white py-2" style="background-color: #212529; font-size: 15px; line-height: 1.5">
-        <p class="mb-1"><em>Ad Maiora Natus Sum</em> &bull; &copy; 2026 Copyright: Yehezkiel David Setiawan</p>
-        <p class="small text-muted mb-0">
-          <a href="#peer-review" class="text-decoration-none text-success me-3"><i
-              class="fa-solid fa-shield-halved me-1"></i> Peer Review & Editorial Record</a>
-          <a href="#publications" class="text-decoration-none text-info me-3"><i
-              class="fa-solid fa-book-journal-whills me-1"></i> Publications</a>
-          <a href="#portfolio" class="text-decoration-none text-light me-3"><i class="fa-solid fa-laptop-code me-1"></i>
-            Portfolio</a>
-          <a href="blog.html" class="text-decoration-none text-emerald" style="color: #34d399;"><i class="fa-solid fa-newspaper me-1"></i>
-            Blog Hub</a>
+    <footer class="text-center text-white ns-footer" aria-label="Site footer">
+      <div class="container">
+        <p class="mb-2 small"><em>Ad Maiora Natus Sum</em> &bull; &copy; 2026 Yehezkiel David Setiawan</p>
+        <p class="small mb-0 d-flex justify-content-center flex-wrap gap-3 text-muted">
+          <a href="#sparc" class="text-decoration-none text-success">S-SPARC</a>
+          <a href="#publications" class="text-decoration-none text-light">Publications</a>
+          <a href="projects.html" class="text-decoration-none text-light">All Projects</a>
+          <a href="blog.html" class="text-decoration-none text-light">Blog</a>
         </p>
       </div>
-      <!-- Copyright -->
     </footer>
-    <!-- Footer -->
   </main>
 
-    <!-- Modal -->
-    <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
-      aria-labelledby="frontendLabel" aria-modal="true">
-      <div class="modal-dialog modal-dialog-centered" role="dialog">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h1 class="modal-title fs-5" id="frontendLabel">Front-End Development</h1>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-          </div>
-          <div class="modal-body">
-            <ul style="list-style-type: none">
-              <li class="my-3"><i class="fa-regular fa-circle-check fa-beat fa-xl me-2" aria-hidden="true"></i> Can
-              use HTML, CSS, JavaScript, etc</li>
-              <li class="my-3"><i class="fa-regular fa-circle-check fa-beat fa-xl me-2" aria-hidden="true"></i> Use
-              any JavaScript library/framework</li>
-              <li class="my-3"><i class="fa-regular fa-circle-check fa-beat fa-xl me-2" aria-hidden="true"></i>
-              Responsive Design of Websites or applications</li>
-            </ul>
-          </div>
+  <!-- Modal: Peer Review Certificates Gallery -->
+  <div class="modal fade" id="modalPeerReviewGallery" tabindex="-1" aria-labelledby="modalPeerReviewGalleryLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5 fw-bold" id="modalPeerReviewGalleryLabel">Verified Peer Review Certificates</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
-      </div>
-    </div>
-    <div class="modal fade" id="staticBackdrop2" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
-      aria-labelledby="backendLabel" aria-modal="true">
-      <div class="modal-dialog modal-dialog-centered" role="dialog">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h1 class="modal-title fs-5" id="backendLabel">Back-End Development</h1>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-          </div>
-          <div class="modal-body">
-            <div class="modal-body">
-              <ul style="list-style-type: none">
-                <li class="my-3"><i class="fa-regular fa-circle-check fa-beat fa-xl me-2" aria-hidden="true"></i> Can
-                use Node.JS, PHP, etc</li>
-                <li class="my-3"><i class="fa-regular fa-circle-check fa-beat fa-xl me-2" aria-hidden="true"></i>
-                Integration with RDBMS (MySQL)</li>
-                <li class="my-3"><i class="fa-regular fa-circle-check fa-beat fa-xl me-2" aria-hidden="true"></i> Use
-                Laravel Framework for MVC model</li>
-              </ul>
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-md-4">
+              <div class="border border-secondary border-opacity-25 rounded-3 p-2 text-center h-100">
+                <img src="img/Reviewer Certificate 27 July 2026 (1)_page-0001.jpg" alt="Scientific Data Certificate" class="img-fluid rounded mb-2" loading="lazy" />
+                <div class="small fw-bold text-white">Scientific Data</div>
+                <div class="small text-success">Nature Portfolio (IF 9.8)</div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="border border-secondary border-opacity-25 rounded-3 p-2 text-center h-100">
+                <img src="img/BMC_Reviewer_Certificate.jpg" alt="BMC Research Integrity Certificate" class="img-fluid rounded mb-2" loading="lazy" />
+                <div class="small fw-bold text-white">Research Integrity &amp; Peer Review</div>
+                <div class="small text-info">BMC / Springer Nature</div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="border border-secondary border-opacity-25 rounded-3 p-2 text-center h-100">
+                <img src="img/TF_Reviewer_Record.png" alt="Applied Artificial Intelligence Record" class="img-fluid rounded mb-2" loading="lazy" />
+                <div class="small fw-bold text-white">Applied Artificial Intelligence</div>
+                <div class="small text-warning">Taylor &amp; Francis</div>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </div>
-    <div class="modal fade" id="staticBackdrop3" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
-      aria-labelledby="designLabel" aria-modal="true">
-      <div class="modal-dialog modal-dialog-centered" role="dialog">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h1 class="modal-title fs-5" id="designLabel">Designing Interface</h1>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-          </div>
-          <div class="modal-body">
-            <ul style="list-style-type: none">
-              <li class="my-3"><i class="fa-regular fa-circle-check fa-beat fa-xl me-2" aria-hidden="true"></i> Create
-              design for website and mobile application</li>
-              <li class="my-3"><i class="fa-regular fa-circle-check fa-beat fa-xl me-2" aria-hidden="true"></i>
-              Responsive Mobile/Website design</li>
-              <li class="my-3"><i class="fa-regular fa-circle-check fa-beat fa-xl me-2" aria-hidden="true"></i> Using
-              Figma/Adobe XD/Whimsichal</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="modal fade" id="contact-thx" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
-      aria-labelledby="thankYouLabel" aria-modal="true">
-      <div class="modal-dialog" role="dialog">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title" id="thankYouLabel">Thank You</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-          </div>
-          <div class="modal-body">
-            <img class="contact-modal-thx" src="img/thx.gif" alt="Thank you confirmation animation" />
-            <h4 class="contact-modal-h4">Your message has been received by the system, the message will be replied to
-            as soon as possible.</h4>
-          </div>
-        </div>
-      </div>
-    </div>
-    <!-- Modal -->
+  </div>
 
-    <noscript>
-      <div role="alert"
-        style="background-color: #f8d7da; color: #721c24; padding: 20px; margin: 20px; border: 1px solid #f5c6cb; border-radius: 4px;">
-        <strong>JavaScript is required:</strong> This portfolio website requires JavaScript to be enabled for full
-        functionality. Please enable JavaScript in your browser settings to access all features including animations,
-        carousels, form submission, and dynamic content.
-      </div>
-    </noscript>
-
-    <!-- Core & Vendor Scripts (Deferred for Maximum Performance) -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
-      integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4"
-      crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="script/anime.min.js"></script>
-
-    <!-- Animation & Effects Libraries -->
-    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js"></script>
-
-    <!-- Three.js & Vanta.js -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.birds.min.js"></script>
-
-    <!-- Main Application Scripts -->
-    <script src="script/main.js"></script>
-
-    <!-- Visual Interactive Initialization Script -->
-    <script>
-      $(document).ready(function () {
-        // 3D Photo Follow Mouse Effect
-        const fotoHero = document.getElementById('fotoHero');
-        if (fotoHero) {
-          fotoHero.addEventListener('mousemove', function (e) {
-            const rect = fotoHero.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            const centerX = rect.width / 2;
-            const centerY = rect.height / 2;
-            const rotateY = ((x - centerX) / centerX) * 20;
-            const rotateX = ((centerY - y) / centerY) * 20;
-            const scale = 1.05;
-            fotoHero.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(${scale})`;
-          });
-
-          fotoHero.addEventListener('mouseleave', function () {
-            fotoHero.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)';
-          });
+    <!-- Import Map for Pinned Three.js 0.160.0 -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
         }
-
-        // Portfolio Carousel
-        if ($('.portfolio-carousel').length) {
-          $('.portfolio-carousel').owlCarousel({
-            items: 2,
-            loop: true,
-            margin: 30,
-            autoplay: true,
-            autoplayTimeout: 5000,
-            autoplayHoverPause: true,
-            nav: true,
-            dots: false,
-            mouseDrag: true,
-            touchDrag: true,
-            pullDrag: true,
-            freeDrag: false,
-            navText: ['<i class="fa-solid fa-chevron-left"></i>', '<i class="fa-solid fa-chevron-right"></i>'],
-            responsive: {
-              0: { items: 1, margin: 10 },
-              768: { items: 1, margin: 15 },
-              1024: { items: 2, margin: 30 }
-            }
-          });
-        }
-
-        // AOS Scroll Animation (Immediate initialization on DOM ready)
-        if (typeof AOS !== 'undefined') {
-          AOS.init({
-            duration: 800,
-            easing: 'ease-out-cubic',
-            once: false,
-            mirror: true,
-            offset: 60,
-            delay: 50,
-          });
-        }
-      });
-
-      // Deferred Effects Initialization
-      window.addEventListener('load', function () {
-        // Refresh AOS layout calculations after full asset load
-        if (typeof AOS !== 'undefined') {
-          AOS.refresh();
-        }
-
-        // Vanta Birds Background (3D Interactive Flying Birds)
-        if (window.VANTA && window.VANTA.BIRDS && document.getElementById('home')) {
-          try {
-            VANTA.BIRDS({
-              el: '#home',
-              mouseControls: true,
-              touchControls: true,
-              gyroControls: false,
-              minHeight: 200.0,
-              minWidth: 200.0,
-              scale: 0.5,
-              scaleMobile: 1.0,
-              color1: 0xfecca9,
-              color2: 0x00ff00,
-              backgroundColor: 0x212529,
-              birdSize: 1.5,
-              wingSpan: 30.0,
-              speedLimit: 3.0,
-              separation: 40.0,
-              alignment: 26.0,
-              cohesion: 33.0,
-              quantity: 3,
-            });
-          } catch (e) {
-            console.warn('Vanta Birds init:', e);
-          }
-        }
-
-        // Lazy-load Profile Video via IntersectionObserver (saves 20MB payload on load)
-        const profileVideo = document.getElementById('aboutProfileVideo');
-        if (profileVideo) {
-          if ('IntersectionObserver' in window) {
-            const videoObserver = new IntersectionObserver(function (entries, observer) {
-              entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                  const srcEl = profileVideo.querySelector('source[data-src]');
-                  if (srcEl && !srcEl.src) {
-                    srcEl.src = srcEl.getAttribute('data-src');
-                    profileVideo.load();
-                    profileVideo.play().catch(function () {});
-                  }
-                  observer.unobserve(profileVideo);
-                }
-              });
-            }, { rootMargin: '200px' });
-            videoObserver.observe(profileVideo);
-          } else {
-            const srcEl = profileVideo.querySelector('source[data-src]');
-            if (srcEl) {
-              srcEl.src = srcEl.getAttribute('data-src');
-              profileVideo.load();
-            }
-          }
-        }
-
-        // Page visibility title handler (clean, professional, zero emojis)
-        document.addEventListener('visibilitychange', function () {
-          if (document.hidden) {
-            document.title = 'Yehezkiel David Setiawan | AI Portfolio';
-          } else {
-            document.title = 'Yehezkiel David Setiawan | AI Engineer & LLM Researcher';
-          }
-        });
-      });
+      }
     </script>
 
-    <noscript>
-      <div role="alert"
-        style="background-color: #f8d7da; color: #721c24; padding: 20px; margin: 20px; border: 1px solid #f5c6cb; border-radius: 4px;">
-        <strong>JavaScript is required:</strong> This portfolio website requires JavaScript to be enabled for full
-        functionality. Please enable JavaScript in your browser settings to access all features including animations,
-        carousels, form submission, and dynamic content.
-      </div>
-    </noscript>
-    <!-- YZ.AI RAG Chatbot Widget -->
-    <button id="yehez-chatbot-launcher" aria-label="Open YZ.AI Assistant">
-      <span style="font-weight: 800; font-size: 20px; letter-spacing: 1px;">AI</span>
-    </button>
+    <!-- Core & Pinned Vendor Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4"
+      crossorigin="anonymous" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 
-    <div id="yehez-chatbot-window" role="dialog" aria-labelledby="chatbot-header-name">
-      <div class="chatbot-header">
-        <div class="chatbot-title">
-          <div class="chatbot-avatar">
-            <i class="fa-solid fa-brain"></i>
-          </div>
-          <div>
-            <p class="chatbot-name" id="chatbot-header-name">YZ.AI Assistant</p>
-            <span class="chatbot-status"><i class="fa-solid fa-circle text-success" style="font-size: 8px;"></i> RAG
-              Guardrailed • Online</span>
-          </div>
-        </div>
-        <button id="chatbot-close-btn" class="chatbot-close-btn" aria-label="Close Chatbot">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-
-      <div class="chatbot-body" id="chatbot-body">
-        <div class="chat-bubble bot">
-          Hi! I am <strong>YZ.AI</strong>, Yehezkiel David Setiawan's portfolio assistant. Ask me anything about
-          his AI research, S-SPARC project, BRICS award, publications, or background!
-        </div>
-      </div>
-
-      <div class="chatbot-chips" id="chatbot-chips">
-        <button class="chip-btn" data-prompt="What is S-SPARC (AIREA 2026)?">S-SPARC Award</button>
-        <button class="chip-btn" data-prompt="Tell me about BRICS 2026 competition"><i class="fa-solid fa-globe me-1 text-primary"></i> BRICS 2026</button>
-        <button class="chip-btn" data-prompt="What are Yehezkiel's academic publications?">Publications</button>
-        <button class="chip-btn" data-prompt="How can I contact Yehezkiel?">Contact Info</button>
-      </div>
-
-      <form class="chatbot-footer" id="chatbot-form">
-        <input type="text" class="chatbot-input" id="chatbot-input" placeholder="Ask about Yehezkiel..."
-          autocomplete="off" />
-        <button type="submit" class="chatbot-send-btn" aria-label="Send Message">
-          <i class="fa-solid fa-paper-plane"></i>
-        </button>
-      </form>
-    </div>
-
-    <!-- Chatbot Audio Element -->
-    <audio id="jokowi-audio" src="data/jokowi-saya-akan-lawan.mp3" preload="none"></audio>
-
+    <!-- Main Application & Lazy 3D Engine -->
+    <script src="script/main.js?v=3" defer></script>
+    <script type="module" src="script/three/scene.js?v=1"></script>
     <!-- Chatbot Scripts -->
     <script src="script/rag-knowledge.js"></script>
     <script src="script/chatbot-rag.js?v=4"></script>
     <script src="script/chatbot-ui.js"></script>
-
-    <!-- Beyond The Door 3D Overlay Elements -->
-    <div id="portal-overlay"></div>
-
-    <div id="three-canvas-container">
-      <!-- Static 3D WebGL Canvas -->
-      <canvas id="three-canvas"></canvas>
-
-      <!-- HUD Overlay -->
-      <div id="three-hud-overlay">
-        <div class="hud-top-bar">
-          <div style="display: flex; gap: 10px; align-items: center;">
-            <div class="hud-badge">
-              <span class="hud-badge-dot"></span>
-              <span>Kyoto Midnight Archive</span>
-            </div>
-            <div class="hud-weather-badge" id="hud-weather-badge">
-              <i class="fa-solid fa-cloud-rain me-1 text-info"></i> <span>Kyoto 24&deg;C &bull; Rain</span>
-            </div>
-          </div>
-          <div class="hud-actions">
-            <!-- Spotify-Style Glassmorphic Radio Player Widget -->
-            <div class="hud-spotify-player">
-              <div class="spotify-art" id="spotify-art-icon"><i class="fa-solid fa-headphones"></i></div>
-              <div class="spotify-track-info">
-                <span class="spotify-station-name" id="spotify-station-title">Kyoto Midnight</span>
-                <span class="spotify-song-title" id="spotify-song-subtitle">24/7 Lofi Beats • Live</span>
-              </div>
-              <div class="spotify-eq" id="spotify-eq">
-                <span></span><span></span><span></span><span></span>
-              </div>
-              <div class="spotify-controls">
-                <button id="btn-audio-prev" class="spotify-btn" title="Previous Station"><i
-                    class="fa-solid fa-backward-step"></i></button>
-                <button id="btn-audio-toggle" class="spotify-btn spotify-btn-play" title="Play/Pause"><i
-                    class="fa-solid fa-play" id="spotify-play-icon"></i></button>
-                <button id="btn-audio-next" class="spotify-btn" title="Next Station"><i
-                    class="fa-solid fa-forward-step"></i></button>
-              </div>
-              <div class="spotify-volume-wrap">
-                <i class="fa-solid fa-volume-high"></i>
-                <input type="range" id="spotify-volume" class="spotify-volume-slider" min="0" max="1" step="0.05"
-                  value="0.7" title="Volume">
-              </div>
-            </div>
-            <div class="hud-btn-group">
-              <button id="btn-credits-3d" class="hud-btn hud-btn-credits" title="3D Model Attribution"><i class="fa-solid fa-palette me-1"></i> Credits</button>
-              <button id="btn-exit-3d" class="hud-btn hud-btn-exit"><i class="fa-solid fa-arrow-right-from-bracket me-1"></i> Exit 3D</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Random Thought / Quote / Joke Pop-up Card -->
-        <div class="hud-thought-card" id="hud-thought-card">
-          <div class="thought-header">
-            <span class="thought-category-tag" id="thought-tag">Insight</span>
-            <button class="thought-close-btn" id="thought-close-btn"><i class="fa-solid fa-xmark"></i></button>
-          </div>
-          <div class="thought-body-text" id="thought-body-text">
-            Did you know? Code intelligence models process syntax trees like natural language grammar.
-          </div>
-        </div>
-
-        <div class="hud-interaction-hint" id="hud-interaction-hint" style="display: none;">
-          <span>Drag to Look Around &bull; Click Hotspots to Explore</span>
-        </div>
-
-        <div class="three-toast" id="three-toast"></div>
-      </div>
-
-      <!-- Interactive Content Glassmorphism Modal -->
-      <div class="three-modal-backdrop" id="three-modal-backdrop">
-        <div class="three-modal-card">
-          <div class="three-modal-header">
-            <div class="three-modal-title" id="three-modal-title">Title</div>
-            <button class="three-modal-close" id="three-modal-close">&times;</button>
-          </div>
-          <div class="three-modal-body" id="three-modal-body">
-            Content body
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 3D Engine JS Script -->
-    <script src="script/three-world.js?v=46"></script>
 </body>
 
 </html>
