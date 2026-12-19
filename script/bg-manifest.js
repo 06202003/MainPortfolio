@@ -10,7 +10,7 @@ export const BG_MANIFEST = [
     formats: ['mp4'],
     flip: true,
     overlay: 'left-dark',
-    brightness: 0.75,
+    brightness: 0.55,
     position: 'right bottom',
   },
   {
@@ -19,7 +19,7 @@ export const BG_MANIFEST = [
     file: 'sparc-cache',
     formats: ['mp4'],
     overlay: 'even',
-    brightness: 0.75,
+    brightness: 0.55,
   },
   {
     id: 'publications',
@@ -27,7 +27,7 @@ export const BG_MANIFEST = [
     file: 'publications',
     formats: ['mp4'],
     overlay: 'heavy',
-    brightness: 0.45,
+    brightness: 0.36,
   },
   {
     id: 'peer-review',
@@ -35,7 +35,7 @@ export const BG_MANIFEST = [
     file: 'peer-review',
     formats: ['mp4'],
     overlay: 'heavy',
-    brightness: 0.45,
+    brightness: 0.36,
   },
   {
     id: 'projects',
@@ -43,7 +43,7 @@ export const BG_MANIFEST = [
     file: 'projects',
     formats: ['mp4'],
     overlay: 'medium',
-    brightness: 0.55,
+    brightness: 0.42,
   },
   {
     id: 'profile',
@@ -51,7 +51,7 @@ export const BG_MANIFEST = [
     file: 'profile',
     formats: ['mp4'],
     overlay: 'heavy',
-    brightness: 0.45,
+    brightness: 0.36,
   },
   {
     id: 'contact',
@@ -59,6 +59,6 @@ export const BG_MANIFEST = [
     file: 'contact',
     formats: ['mp4'],
     overlay: 'medium',
-    brightness: 0.55,
+    brightness: 0.42,
   },
 ];

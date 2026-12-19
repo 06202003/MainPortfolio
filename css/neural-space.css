@@ -1102,6 +1102,7 @@ footer.ns-footer {
 #bg-videos {
   position: absolute;
   inset: 0;
+  opacity: 0.62;
 }
 
 .ns-bg-video {
@@ -1253,5 +1254,180 @@ html.ns-deck-mode #reach.is-active-slide {
 
   html.ns-deck-mode .ns-footer {
     padding: 1.25rem 0 0;
+  }
+}
+
+/* ==========================================================================
+   16. GLASSMORPHISM FOR MODALS & YZ.AI CHATBOT POPUP
+   ========================================================================== */
+.modal-content {
+  background: rgba(7, 16, 26, 0.72) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(45, 212, 160, 0.24) !important;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), inset 0 0 24px rgba(45, 212, 160, 0.06);
+}
+
+.modal-header,
+.modal-footer {
+  background: rgba(4, 10, 18, 0.45) !important;
+  border-color: rgba(45, 212, 160, 0.16) !important;
+}
+
+#yehez-chatbot-window {
+  background: rgba(7, 16, 26, 0.74) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(45, 212, 160, 0.28) !important;
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.58), inset 0 0 20px rgba(45, 212, 160, 0.06) !important;
+}
+
+#yehez-chatbot-window .chatbot-header {
+  background: linear-gradient(135deg, rgba(15, 42, 67, 0.72) 0%, rgba(16, 185, 129, 0.42) 100%) !important;
+  border-bottom: 1px solid rgba(45, 212, 160, 0.2);
+}
+
+#yehez-chatbot-window .chatbot-chips,
+#yehez-chatbot-window .chatbot-footer {
+  background: rgba(4, 10, 18, 0.45) !important;
+  border-top: 1px solid rgba(45, 212, 160, 0.15) !important;
+}
+
+/* ==========================================================================
+   17. SEISMIC EASTER EGG (Scroll-Shake Earthquake + Collapse)
+   ========================================================================== */
+@keyframes ns-quake {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  12% { transform: translate(-10px, -6px) rotate(-0.8deg); }
+  25% { transform: translate(11px, 7px) rotate(0.9deg); }
+  37% { transform: translate(-12px, 5px) rotate(-1.1deg); }
+  50% { transform: translate(10px, -8px) rotate(0.8deg); }
+  62% { transform: translate(-8px, 6px) rotate(-0.7deg); }
+  75% { transform: translate(9px, -5px) rotate(0.6deg); }
+  87% { transform: translate(-6px, 4px) rotate(-0.4deg); }
+}
+
+html.ns-earthquake body {
+  animation: ns-quake 0.16s infinite;
+}
+
+.ns-collapsed-item {
+  transition: transform 1.15s cubic-bezier(0.55, 0.055, 0.675, 0.19), opacity 1.05s ease !important;
+  pointer-events: none !important;
+}
+
+#ns-quake-banner {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  pointer-events: none;
+}
+
+.ns-quake-card {
+  pointer-events: auto;
+  max-width: 440px;
+  text-align: center;
+  padding: 2rem;
+  border-radius: 16px;
+  background: rgba(7, 16, 26, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
+}
+
+/* ==========================================================================
+   18. MOBILE POLISH (<= 767px): Compact Cards, Top Portrait, S-SPARC & Maps
+   ========================================================================== */
+@media (max-width: 767px) {
+  .ns-portrait-img {
+    max-width: 205px;
+    aspect-ratio: 1 / 1;
+  }
+
+  .ns-hero-title {
+    font-size: 2.05rem;
+    margin-bottom: 8px;
+  }
+
+  .ns-hero-summary {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    margin-bottom: 1rem;
+  }
+
+  .ns-stats-row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px 16px;
+  }
+
+  .ns-stat-val {
+    font-size: 1.35rem;
+  }
+
+  .ns-card-large {
+    padding: 1.15rem !important;
+  }
+
+  .ns-sparc-metrics {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 0.85rem 0;
+    padding: 0.75rem 0;
+  }
+
+  .ns-sparc-kpi-num {
+    font-size: 1.25rem;
+  }
+
+  .ns-sparc-kpi-lbl {
+    font-size: 0.62rem;
+  }
+
+  #sparc .row.g-5 {
+    --bs-gutter-y: 1.25rem;
+  }
+
+  .ns-sparc-viz-box {
+    padding: 0.85rem;
+  }
+
+  #sparc-3d-canvas {
+    height: 200px !important;
+  }
+
+  .ns-sparc-counter {
+    font-size: 0.75rem;
+    gap: 8px;
+  }
+
+  .ns-pub-logo-lg {
+    height: 82px;
+    padding: 8px;
+  }
+
+  .ns-pr-thumb {
+    height: 175px;
+  }
+
+  .ns-proj-thumb {
+    max-height: 160px;
+  }
+
+  #publications .ns-pub-showcase-card p.text-secondary {
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 0.86rem;
+    margin-bottom: 0.85rem !important;
+  }
+
+  #reach iframe {
+    height: 240px !important;
   }
 }

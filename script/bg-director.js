@@ -493,6 +493,84 @@ function initBgDirector() {
     }
     requestAnimationFrame(featherLoopSeams);
 
+    // Seismic Easter Egg: rapid up/down scroll shaking ("dikocok") triggers earthquake + collapse
+    let shakeLastDir = 0;
+    let shakeCount = 0;
+    let shakeLastAt = 0;
+    let quakeActive = false;
+
+    function triggerSeismicCollapse() {
+      if (quakeActive) return;
+      quakeActive = true;
+      document.documentElement.classList.add('ns-earthquake');
+
+      const collapseEls = Array.from(
+        document.querySelectorAll('.ns-navbar, .is-active-slide h1, .is-active-slide h2, .is-active-slide p, .is-active-slide .ns-portrait-wrap, .is-active-slide .ns-stats-strip, .is-active-slide .ns-card-large, .is-active-slide .ns-timeline-item, .is-active-slide .ns-contact-form, .is-active-slide iframe, .is-active-slide footer')
+      );
+
+      setTimeout(() => {
+        document.documentElement.classList.remove('ns-earthquake');
+        collapseEls.forEach((el, idx) => {
+          const rot = ((idx % 2 === 0 ? 1 : -1) * (10 + (idx * 7) % 28));
+          const dx = ((idx % 3) - 1) * 45;
+          el.classList.add('ns-collapsed-item');
+          el.style.transform = `translate(${dx}px, 105vh) rotate(${rot}deg)`;
+          el.style.opacity = '0.1';
+        });
+
+        const banner = document.createElement('div');
+        banner.id = 'ns-quake-banner';
+        banner.innerHTML = `
+          <div class="ns-quake-card">
+            <div class="font-mono small text-warning mb-2">&#9888; SEISMIC OVERLOAD DETECTED</div>
+            <h3 class="h4 text-white fw-bold mb-2">System Collapsed!</h3>
+            <p class="small text-muted mb-3">Too much vertical turbulence detected. S-SPARC structural integrity temporarily offline.</p>
+            <button type="button" id="ns-rebuild-btn" class="ns-btn-primary">
+              <i class="fa-solid fa-rotate-right"></i>
+              <span>Rebuild Portfolio</span>
+            </button>
+          </div>
+        `;
+        document.body.appendChild(banner);
+        document.getElementById('ns-rebuild-btn')?.addEventListener('click', () => {
+          banner.remove();
+          collapseEls.forEach((el) => {
+            el.style.transform = '';
+            el.style.opacity = '';
+          });
+          setTimeout(() => {
+            collapseEls.forEach((el) => el.classList.remove('ns-collapsed-item'));
+            quakeActive = false;
+            shakeCount = 0;
+          }, 950);
+        });
+      }, 850);
+    }
+    window.triggerSeismicCollapse = triggerSeismicCollapse;
+
+    function recordShakeDelta(dy) {
+      if (quakeActive || Math.abs(dy) < 10) return;
+      const dir = dy > 0 ? 1 : -1;
+      const now = performance.now();
+      if (now - shakeLastAt > 1800) shakeCount = 0;
+      if (shakeLastDir && dir !== shakeLastDir) {
+        shakeCount++;
+        shakeLastAt = now;
+        if (shakeCount >= 6) triggerSeismicCollapse();
+      }
+      shakeLastDir = dir;
+    }
+
+    window.addEventListener('wheel', (e) => recordShakeDelta(e.deltaY), { passive: true });
+    let lastTouchMoveY = 0;
+    window.addEventListener('touchstart', (e) => { if (e.touches[0]) lastTouchMoveY = e.touches[0].clientY; }, { passive: true });
+    window.addEventListener('touchmove', (e) => {
+      if (!e.touches[0]) return;
+      const dy = lastTouchMoveY - e.touches[0].clientY;
+      lastTouchMoveY = e.touches[0].clientY;
+      recordShakeDelta(dy);
+    }, { passive: true });
+
     renderDeck();
   }
 
