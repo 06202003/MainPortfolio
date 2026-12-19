@@ -129,7 +129,6 @@ document.addEventListener('DOMContentLoaded', () => {
       'img/wisuda/wisuda-s2-master-studio.webp',
       'img/wisuda/wisuda-s2-ceremony.webp',
       'img/wisuda/wisuda-s1-cumlaude.webp',
-      'img/wisuda/wisuda-s2-portrait.webp',
     ];
     let wIdx = 0;
     heroPhotoEl.style.transition = 'opacity 0.45s ease';
