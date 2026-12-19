@@ -122,6 +122,33 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { once: true });
   });
 
+  // 2a. Hero Graduation Photo Cycler
+  const heroPhotoEl = document.getElementById('fotoHero');
+  if (heroPhotoEl && !prefersReducedMotion) {
+    const wisudaPhotos = [
+      'img/wisuda/wisuda-s2-master-studio.webp',
+      'img/wisuda/wisuda-s2-ceremony.webp',
+      'img/wisuda/wisuda-s1-cumlaude.webp',
+      'img/wisuda/wisuda-s2-portrait.webp',
+    ];
+    let wIdx = 0;
+    heroPhotoEl.style.transition = 'opacity 0.45s ease';
+    setInterval(() => {
+      if (document.hidden) return;
+      wIdx = (wIdx + 1) % wisudaPhotos.length;
+      const nextSrc = wisudaPhotos[wIdx];
+      const pre = new Image();
+      pre.onload = () => {
+        heroPhotoEl.style.opacity = '0.25';
+        setTimeout(() => {
+          heroPhotoEl.src = nextSrc;
+          heroPhotoEl.style.opacity = '1';
+        }, 280);
+      };
+      pre.src = nextSrc;
+    }, 4500);
+  }
+
   // 2. Hero Typewriter
   const roleEl = document.getElementById('heroTypewriter');
   if (roleEl && !prefersReducedMotion) {
