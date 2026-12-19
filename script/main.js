@@ -27,6 +27,35 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // 1b. S-SPARC Media Tabs (3D Flow / Video / Chart / Poster)
+  const sparcTabBar = document.getElementById('sparcTabBar');
+  if (sparcTabBar) {
+    const tabBtns = sparcTabBar.querySelectorAll('[data-sparc-tab]');
+    const panes = document.querySelectorAll('#sparc-viz-anchor .sparc-pane');
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.getAttribute('data-sparc-tab');
+        panes.forEach((p) => p.classList.toggle('d-none', p.id !== `sparc-tab-${target}`));
+      });
+    });
+  }
+
+  // 1c. Global Image onerror Fallback (never show broken image icons)
+  document.querySelectorAll('img').forEach((img) => {
+    img.addEventListener('error', () => {
+      img.style.display = 'none';
+      const parent = img.parentElement;
+      if (parent && !parent.querySelector('.ns-img-fallback')) {
+        const span = document.createElement('span');
+        span.className = 'ns-img-fallback font-mono small fw-bold text-dark';
+        span.textContent = (img.alt || 'YZ').slice(0, 3).toUpperCase();
+        parent.appendChild(span);
+      }
+    }, { once: true });
+  });
+
   // 2. Hero Typewriter
   const roleEl = document.getElementById('heroTypewriter');
   if (roleEl && !prefersReducedMotion) {

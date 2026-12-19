@@ -347,6 +347,16 @@
     style="position: fixed; top: -40px; left: 0; z-index: 100; padding: 10px 20px;"
     onclick="document.getElementById('main-content').focus();">Skip to Main Content</a>
 
+  <div class="ns-scroll-progress" id="scrollProgressBar" aria-hidden="true"></div>
+  <nav class="ns-section-dots" aria-label="Section progress">
+    <a href="#home" class="ns-dot-link active" aria-label="Hero"></a>
+    <a href="#sparc" class="ns-dot-link" aria-label="S-SPARC"></a>
+    <a href="#publications" class="ns-dot-link" aria-label="Publications"></a>
+    <a href="#peer-review" class="ns-dot-link" aria-label="Peer Review"></a>
+    <a href="#portfolio" class="ns-dot-link" aria-label="Projects"></a>
+    <a href="#reach" class="ns-dot-link" aria-label="Contact"></a>
+  </nav>
+
   <!-- Navigation (6 items + Contact Me CTA) -->
   <nav class="navbar navbar-expand-lg navbar-dark sticky-top ns-navbar" aria-label="Main Navigation">
     <div class="container">
@@ -406,6 +416,10 @@
           </div>
         </div>
       </div>
+      <a href="#sparc" class="ns-scroll-cue text-decoration-none" id="heroScrollCue" aria-label="Scroll down">
+        <span>Scroll</span>
+        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+      </a>
     </section>
 
     <!-- 2. STATS STRIP (One horizontal line, no cards, count-up animation) -->
@@ -440,7 +454,8 @@
             <div class="col-lg-6">
               <span class="ns-eyebrow">Flagship Research &bull; AIREA 2026 Merit Award (Hong Kong)</span>
               <h2 class="ns-section-title mb-1">S-SPARC</h2>
-              <p class="text-success fw-semibold mb-3">Smart Personal Assistant for Responsible Consumption</p>
+              <p class="text-success fw-semibold mb-2">Smart Personal Assistant for Responsible Consumption</p>
+              <p class="small font-mono text-info mb-3" id="sparc-phase-text">Phase P1–P2: Initial student prompts route heavily to LLM inference.</p>
 
               <div class="ns-sparc-metrics">
                 <div>
@@ -488,31 +503,55 @@
               </div>
             </div>
 
-            <!-- Right: 3D Visualization Anchor + Legend + Live Scroll Counter + Static SVG Fallback -->
+            <!-- Right: 3D Visualization + Video / Chart / Poster Tabs -->
             <div class="col-lg-6">
               <div class="ns-sparc-viz-box" id="sparc-viz-anchor">
                 <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
                   <div class="ns-sparc-legend">
-                    <span><span class="ns-legend-dot" style="background: #10b981;"></span>Knowledge Base (Reuse)</span>
+                    <span><span class="ns-legend-dot" style="background: #2dd4a0;"></span>Knowledge Base (Reuse)</span>
                     <span><span class="ns-legend-dot" style="background: #f59e0b;"></span>LLM Inference</span>
                   </div>
                   <span class="font-mono small text-muted" id="sparc-session-label">Session P1 &rarr; P7</span>
                 </div>
 
-                <!-- Static SVG Fallback (shown if WebGL unavailable or reduced motion) -->
-                <div id="sparc-svg-fallback" class="my-3 text-center">
-                  <svg viewBox="0 0 420 150" class="w-100" style="max-height: 170px;" role="img" aria-label="S-SPARC retrieval vs LLM inference flow">
-                    <rect x="12" y="50" width="90" height="48" rx="8" fill="#0f2a43" stroke="#34d399" stroke-width="1.5"/>
-                    <text x="57" y="78" fill="#f8fafc" font-size="11" text-anchor="middle" font-family="Inter, sans-serif">Query</text>
-                    <path d="M102 65 L185 38" stroke="#10b981" stroke-width="2.5" stroke-dasharray="4 3"/>
-                    <path d="M102 82 L185 112" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="4 3"/>
-                    <rect x="185" y="14" width="220" height="46" rx="8" fill="#07131f" stroke="#10b981" stroke-width="1.5"/>
-                    <text x="295" y="35" fill="#34d399" font-size="11" font-weight="700" text-anchor="middle" font-family="Inter, sans-serif">Knowledge Base (83.94%)</text>
-                    <text x="295" y="50" fill="#94a3b8" font-size="9.5" text-anchor="middle" font-family="JetBrains Mono, monospace">1,781,845 retrieval tokens</text>
-                    <rect x="185" y="90" width="220" height="46" rx="8" fill="#07131f" stroke="#f59e0b" stroke-width="1.5"/>
-                    <text x="295" y="111" fill="#fbbf24" font-size="11" font-weight="700" text-anchor="middle" font-family="Inter, sans-serif">LLM Inference (16.06%)</text>
-                    <text x="295" y="126" fill="#94a3b8" font-size="9.5" text-anchor="middle" font-family="JetBrains Mono, monospace">341,028 inference tokens</text>
-                  </svg>
+                <!-- Segmented Media Switcher: 3D Live / Video / Chart / Poster -->
+                <div class="d-flex gap-2 my-2 flex-wrap" id="sparcTabBar">
+                  <button type="button" class="ns-filter-btn active" data-sparc-tab="live">3D Flow</button>
+                  <button type="button" class="ns-filter-btn" data-sparc-tab="video">Video</button>
+                  <button type="button" class="ns-filter-btn" data-sparc-tab="chart">Chart</button>
+                  <button type="button" class="ns-filter-btn" data-sparc-tab="poster">Poster</button>
+                </div>
+
+                <div id="sparc-tab-live" class="sparc-pane active" style="min-height: 170px;">
+                  <!-- Static SVG Fallback (hidden when 3D active; visible on reduced-motion/no-WebGL) -->
+                  <div id="sparc-svg-fallback" class="my-2 text-center">
+                    <svg viewBox="0 0 420 150" class="w-100" style="max-height: 165px;" role="img" aria-label="S-SPARC retrieval vs LLM inference flow">
+                      <rect x="12" y="50" width="90" height="48" rx="8" fill="#0f2a43" stroke="#34d399" stroke-width="1.5"/>
+                      <text x="57" y="78" fill="#f8fafc" font-size="11" text-anchor="middle" font-family="Inter, sans-serif">Query</text>
+                      <path d="M102 65 L185 38" stroke="#10b981" stroke-width="2.5" stroke-dasharray="4 3"/>
+                      <path d="M102 82 L185 112" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="4 3"/>
+                      <rect x="185" y="14" width="220" height="46" rx="8" fill="#07131f" stroke="#10b981" stroke-width="1.5"/>
+                      <text x="295" y="35" fill="#34d399" font-size="11" font-weight="700" text-anchor="middle" font-family="Inter, sans-serif">Knowledge Base (83.94%)</text>
+                      <text x="295" y="50" fill="#94a3b8" font-size="9.5" text-anchor="middle" font-family="JetBrains Mono, monospace">1,781,845 retrieval tokens</text>
+                      <rect x="185" y="90" width="220" height="46" rx="8" fill="#07131f" stroke="#f59e0b" stroke-width="1.5"/>
+                      <text x="295" y="111" fill="#fbbf24" font-size="11" font-weight="700" text-anchor="middle" font-family="Inter, sans-serif">LLM Inference (16.06%)</text>
+                      <text x="295" y="126" fill="#94a3b8" font-size="9.5" text-anchor="middle" font-family="JetBrains Mono, monospace">341,028 inference tokens</text>
+                    </svg>
+                  </div>
+                </div>
+
+                <div id="sparc-tab-video" class="sparc-pane d-none my-2">
+                  <video controls poster="img/airea.jpeg" preload="none" class="w-100 rounded-3" style="aspect-ratio: 16/9; max-height: 200px; background: #000;">
+                    <source src="media/Airea.mp4" type="video/mp4" />
+                  </video>
+                </div>
+
+                <div id="sparc-tab-chart" class="sparc-pane d-none my-2 text-center">
+                  <img src="img/token-usage-chart.jpg" alt="S-SPARC Token Usage per Practical Session Chart" class="img-fluid rounded-3" style="max-height: 200px; object-fit: contain;" loading="lazy" width="600" height="338" />
+                </div>
+
+                <div id="sparc-tab-poster" class="sparc-pane d-none my-2 text-center">
+                  <img src="img/S-SPARC_IMPACT_EDU_thumb.webp" alt="S-SPARC Impact-Edu Poster Thumbnail" class="img-fluid rounded-3" style="max-height: 200px; object-fit: contain; cursor: pointer;" data-bs-toggle="modal" data-bs-target="#modalPosterPdf" data-sparc-doc="poster" loading="lazy" width="400" height="560" />
                 </div>
 
                 <div class="ns-sparc-counter">
@@ -541,43 +580,54 @@
           <p class="ns-section-desc">Selected journal and conference papers on sustainable LLMs, code intelligence, and AI in education.</p>
         </div>
 
-        <!-- 3 Featured Cards: ACS, Springer Discover Computing, IEEE ICALT -->
-        <div class="ns-pub-featured-grid">
-          <article class="ns-card-large ns-pub-featured-card" id="pub-card-acs">
-            <div>
-              <div class="font-mono small text-success mb-2">Applied Computer Science &bull; 2026</div>
-              <h3 class="h5 text-white fw-bold mb-2">Machine learning approach to detect GAI-disguised academic programming plagiarism</h3>
-              <p class="small text-muted mb-3">Co-Author &bull; Politechnika Lubelska (Q2 &bull; SJR 0.3)</p>
-            </div>
-            <div class="d-flex gap-4 pt-3 border-top border-secondary border-opacity-25">
-              <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalAppliedComputerScience2026">Read More</button>
-              <a href="https://doi.org/10.35784/acs_8915" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Read Paper &rarr;</a>
-            </div>
-          </article>
+        <!-- 3 Featured Cards + Horizontal Track Wrapper on Desktop -->
+        <div id="pubHorizontalWrap" class="mb-5">
+          <div class="ns-pub-featured-grid" id="pubTrack">
+            <article class="ns-card-large ns-pub-featured-card ns-pub-slide" id="pub-card-acs">
+              <div>
+                <div class="d-flex align-items-center gap-3 mb-3">
+                  <div class="ns-logo-box"><img src="img/acs.png" alt="Applied Computer Science logo" width="44" height="44" loading="lazy" /></div>
+                  <div class="font-mono small text-success">Applied Computer Science &bull; 2026</div>
+                </div>
+                <h3 class="h5 text-white fw-bold mb-2">Machine learning approach to detect GAI-disguised academic programming plagiarism</h3>
+                <p class="small text-muted mb-3">Co-Author &bull; Politechnika Lubelska (Q2 &bull; SJR 0.3)</p>
+              </div>
+              <div class="d-flex gap-4 pt-3 border-top border-secondary border-opacity-25">
+                <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalAppliedComputerScience2026">Read More</button>
+                <a href="https://doi.org/10.35784/acs_8915" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Read Paper &rarr;</a>
+              </div>
+            </article>
 
-          <article class="ns-card-large ns-pub-featured-card" id="pub-card-springer">
-            <div>
-              <div class="font-mono small text-success mb-2">Discover Computing &bull; 2025</div>
-              <h3 class="h5 text-white fw-bold mb-2">Detecting GenAI assistance in programming assessments with over-uniqueness and sample matching</h3>
-              <p class="small text-muted mb-3">Co-Author &bull; Springer Nature Netherlands</p>
-            </div>
-            <div class="d-flex gap-4 pt-3 border-top border-secondary border-opacity-25">
-              <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalSpringer2025">Read More</button>
-              <a href="https://doi.org/10.1007/s10791-025-09884-9" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Read Paper &rarr;</a>
-            </div>
-          </article>
+            <article class="ns-card-large ns-pub-featured-card ns-pub-slide" id="pub-card-springer">
+              <div>
+                <div class="d-flex align-items-center gap-3 mb-3">
+                  <div class="ns-logo-box"><img src="img/springer.png" alt="Springer Nature logo" width="44" height="44" loading="lazy" /></div>
+                  <div class="font-mono small text-success">Discover Computing &bull; 2025</div>
+                </div>
+                <h3 class="h5 text-white fw-bold mb-2">Detecting GenAI assistance in programming assessments with over-uniqueness and sample matching</h3>
+                <p class="small text-muted mb-3">Co-Author &bull; Springer Nature Netherlands</p>
+              </div>
+              <div class="d-flex gap-4 pt-3 border-top border-secondary border-opacity-25">
+                <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalSpringer2025">Read More</button>
+                <a href="https://doi.org/10.1007/s10791-025-09884-9" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Read Paper &rarr;</a>
+              </div>
+            </article>
 
-          <article class="ns-card-large ns-pub-featured-card" id="pub-card-icalt">
-            <div>
-              <div class="font-mono small text-success mb-2">IEEE ICALT &bull; 2025</div>
-              <h3 class="h5 text-white fw-bold mb-2">Web-Based Similarity Detector for Programming Plagiarism</h3>
-              <p class="small text-muted mb-3">Co-Author &bull; IEEE Conference (Taiwan)</p>
-            </div>
-            <div class="d-flex gap-4 pt-3 border-top border-secondary border-opacity-25">
-              <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalICALT2025">Read More</button>
-              <a href="https://doi.org/10.1109/ICALT64023.2025.00113" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Read Paper &rarr;</a>
-            </div>
-          </article>
+            <article class="ns-card-large ns-pub-featured-card ns-pub-slide" id="pub-card-icalt">
+              <div>
+                <div class="d-flex align-items-center gap-3 mb-3">
+                  <div class="ns-logo-box"><img src="img/icalt.png" alt="IEEE ICALT logo" width="44" height="44" loading="lazy" /></div>
+                  <div class="font-mono small text-success">IEEE ICALT &bull; 2025</div>
+                </div>
+                <h3 class="h5 text-white fw-bold mb-2">Web-Based Similarity Detector for Programming Plagiarism</h3>
+                <p class="small text-muted mb-3">Co-Author &bull; IEEE Conference (Taiwan)</p>
+              </div>
+              <div class="d-flex gap-4 pt-3 border-top border-secondary border-opacity-25">
+                <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalICALT2025">Read More</button>
+                <a href="https://doi.org/10.1109/ICALT64023.2025.00113" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Read Paper &rarr;</a>
+              </div>
+            </article>
+          </div>
         </div>
 
         <!-- Plain Text List of Remaining 7 Publications + Filter on List Only -->
@@ -593,63 +643,84 @@
         <div class="ns-plain-list" id="pubPlainList">
           <div class="ns-plain-row" id="pub-card-software-impact" data-cat="journal">
             <span class="font-mono small text-muted">2026</span>
-            <div>
-              <span class="text-white fw-semibold">E-STRANGE: A programming support platform in Academia for Code Ethics, Quality, and Efficiency</span>
-              <span class="text-muted small d-block">Software Impacts (Elsevier B.V.) &bull; Co-Author</span>
+            <div class="d-flex align-items-center gap-3">
+              <div class="ns-logo-box"><img src="img/softwareimpact.png" alt="Software Impacts logo" width="40" height="40" loading="lazy" /></div>
+              <div>
+                <span class="text-white fw-semibold">E-STRANGE: A programming support platform in Academia for Code Ethics, Quality, and Efficiency</span>
+                <span class="text-muted small d-block">Software Impacts (Elsevier B.V.) &bull; Co-Author</span>
+              </div>
             </div>
             <a href="https://doi.org/10.1016/j.simpa.2026.100814" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Paper &rarr;</a>
           </div>
 
           <div class="ns-plain-row" id="pub-card-ioces" data-cat="conference">
             <span class="font-mono small text-muted">2026</span>
-            <div>
-              <span class="text-white fw-semibold">Promoting Sustainable Use of LLM Through Mindful Prompting and Gamification (S-SPARC)</span>
-              <span class="text-muted small d-block">IOCES 2026 (MDPI Switzerland) &bull; First Author</span>
+            <div class="d-flex align-items-center gap-3">
+              <div class="ns-logo-box"><img src="img/ioces.webp" alt="IOCES MDPI logo" width="40" height="40" loading="lazy" /></div>
+              <div>
+                <span class="text-white fw-semibold">Promoting Sustainable Use of LLM Through Mindful Prompting and Gamification (S-SPARC)</span>
+                <span class="text-muted small d-block">IOCES 2026 (MDPI Switzerland) &bull; First Author</span>
+              </div>
             </div>
             <a href="https://sciforum.net/event/IOCES2026?subscribe&section=#session4095" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Abstract &rarr;</a>
           </div>
 
           <div class="ns-plain-row" id="pub-card-icicl" data-cat="conference">
             <span class="font-mono small text-muted">2026</span>
-            <div>
-              <span class="text-white fw-semibold">How Unique and Accurate Is GenAI Generated Code in Introductory Programming?</span>
-              <span class="text-muted small d-block">ICICL (Springer Nature) &bull; First Author</span>
+            <div class="d-flex align-items-center gap-3">
+              <div class="ns-logo-box"><img src="img/icicl.png" alt="ICICL Springer logo" width="40" height="40" loading="lazy" /></div>
+              <div>
+                <span class="text-white fw-semibold">How Unique and Accurate Is GenAI Generated Code in Introductory Programming?</span>
+                <span class="text-muted small d-block">ICICL (Springer Nature) &bull; First Author</span>
+              </div>
             </div>
             <a href="https://doi.org/10.1007/978-3-032-20381-6_50" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Paper &rarr;</a>
           </div>
 
           <div class="ns-plain-row" id="pub-card-jaic" data-cat="journal">
             <span class="font-mono small text-muted">2024</span>
-            <div>
-              <span class="text-white fw-semibold">ChatGPT Impact Analysis on API Testing: A Controlled Experiment</span>
-              <span class="text-muted small d-block">JAIC (Politeknik Negeri Batam) &bull; First Author</span>
+            <div class="d-flex align-items-center gap-3">
+              <div class="ns-logo-box"><img src="img/jaic.jpg" alt="JAIC logo" width="40" height="40" loading="lazy" /></div>
+              <div>
+                <span class="text-white fw-semibold">ChatGPT Impact Analysis on API Testing: A Controlled Experiment</span>
+                <span class="text-muted small d-block">JAIC (Politeknik Negeri Batam) &bull; First Author</span>
+              </div>
             </div>
             <a href="https://doi.org/10.30871/jaic.v8i2.8182" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Paper &rarr;</a>
           </div>
 
           <div class="ns-plain-row" id="pub-card-konstelasi" data-cat="conference">
             <span class="font-mono small text-muted">2024</span>
-            <div>
-              <span class="text-white fw-semibold">Transformasi Ekosistem Digital melalui Implementasi Super App Kantor</span>
-              <span class="text-muted small d-block">KONSTELASI (Atma Jaya Yogyakarta) &bull; First Author</span>
+            <div class="d-flex align-items-center gap-3">
+              <div class="ns-logo-box"><img src="img/konstelasi.png" alt="KONSTELASI logo" width="40" height="40" loading="lazy" /></div>
+              <div>
+                <span class="text-white fw-semibold">Transformasi Ekosistem Digital melalui Implementasi Super App Kantor</span>
+                <span class="text-muted small d-block">KONSTELASI (Atma Jaya Yogyakarta) &bull; First Author</span>
+              </div>
             </div>
             <a href="https://doi.org/10.24002/konstelasi.v4i1.9179" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Paper &rarr;</a>
           </div>
 
           <div class="ns-plain-row" id="pub-card-icsthe" data-cat="conference">
             <span class="font-mono small text-muted">2024</span>
-            <div>
-              <span class="text-white fw-semibold">ParkSphere: Smart Mobility Solution for Sustainable Urban Parking</span>
-              <span class="text-muted small d-block">ICSTHE 2024 (Krida Wacana) &bull; First Author</span>
+            <div class="d-flex align-items-center gap-3">
+              <div class="ns-logo-box"><img src="img/icsthe.jpg" alt="ICSTHE logo" width="40" height="40" loading="lazy" /></div>
+              <div>
+                <span class="text-white fw-semibold">ParkSphere: Smart Mobility Solution for Sustainable Urban Parking</span>
+                <span class="text-muted small d-block">ICSTHE 2024 (Krida Wacana) &bull; First Author</span>
+              </div>
             </div>
             <a href="https://youtu.be/QeGgcQXul54" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Video &rarr;</a>
           </div>
 
           <div class="ns-plain-row" id="pub-card-tale" data-cat="conference">
             <span class="font-mono small text-muted">2023</span>
-            <div>
-              <span class="text-white fw-semibold">Plagiarism and AI Assistance Misuse in Web Programming: Unfair Benefits and Characteristics</span>
-              <span class="text-muted small d-block">IEEE TALE 2023 (New Zealand) &bull; Co-Author</span>
+            <div class="d-flex align-items-center gap-3">
+              <div class="ns-logo-box"><img src="img/tale.png" alt="IEEE TALE logo" width="40" height="40" loading="lazy" /></div>
+              <div>
+                <span class="text-white fw-semibold">Plagiarism and AI Assistance Misuse in Web Programming: Unfair Benefits and Characteristics</span>
+                <span class="text-muted small d-block">IEEE TALE 2023 (New Zealand) &bull; Co-Author</span>
+              </div>
             </div>
             <a href="https://doi.org/10.1109/TALE56641.2023.10398397" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Paper &rarr;</a>
           </div>
@@ -657,7 +728,7 @@
       </div>
     </section>
 
-    <!-- 5. PEER REVIEW (One single strip, no cards) -->
+    <!-- 5. PEER REVIEW (One single strip with 3 certificate thumbnails) -->
     <section id="peer-review" class="ns-peer-strip" aria-label="Peer review verification">
       <div class="container">
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-4">
@@ -668,10 +739,15 @@
               Technical peer reviews for <em>Scientific Data</em> (IF 9.8), <em>Research Integrity and Peer Review</em> (BMC), and <em>Applied Artificial Intelligence</em>.
             </p>
           </div>
-          <button type="button" class="ns-btn-ghost" data-bs-toggle="modal" data-bs-target="#modalPeerReviewGallery">
-            <i class="fa-solid fa-certificate text-success" aria-hidden="true"></i>
-            <span>View certificates</span>
-          </button>
+          <div class="d-flex align-items-center gap-2 flex-wrap">
+            <img src="img/Reviewer%20Certificate%2027%20July%202026%20(1)_page-0001.jpg" alt="Scientific Data Certificate" class="ns-cert-thumb" data-bs-toggle="modal" data-bs-target="#modalPeerReviewGallery" loading="lazy" width="76" height="54" />
+            <img src="img/RIPR_Springer.jpeg" alt="Research Integrity Certificate" class="ns-cert-thumb" data-bs-toggle="modal" data-bs-target="#modalPeerReviewGallery" loading="lazy" width="76" height="54" />
+            <img src="img/taylor%20fracis%20Applied%20Artificial%20Intelligence.jpeg" alt="Taylor & Francis Record" class="ns-cert-thumb" data-bs-toggle="modal" data-bs-target="#modalPeerReviewGallery" loading="lazy" width="76" height="54" />
+            <button type="button" class="ns-btn-ghost ms-2" data-bs-toggle="modal" data-bs-target="#modalPeerReviewGallery">
+              <i class="fa-solid fa-certificate text-success" aria-hidden="true"></i>
+              <span>View certificates</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -783,6 +859,7 @@
 
           <div class="col-lg-7">
             <div class="ns-timeline">
+              <div class="ns-timeline-progress" id="timelineProgress" aria-hidden="true"></div>
               <div class="ns-timeline-item">
                 <span class="ns-timeline-dot" aria-hidden="true"></span>
                 <div class="font-mono small text-success mb-1">2025 &ndash; 2026</div>
@@ -1982,21 +2059,21 @@
           <div class="row g-3">
             <div class="col-md-4">
               <div class="border border-secondary border-opacity-25 rounded-3 p-2 text-center h-100">
-                <img src="img/Reviewer Certificate 27 July 2026 (1)_page-0001.jpg" alt="Scientific Data Certificate" class="img-fluid rounded mb-2" loading="lazy" />
+                <img src="img/Reviewer%20Certificate%2027%20July%202026%20(1)_page-0001.jpg" alt="Scientific Data Certificate" class="img-fluid rounded mb-2" loading="lazy" />
                 <div class="small fw-bold text-white">Scientific Data</div>
                 <div class="small text-success">Nature Portfolio (IF 9.8)</div>
               </div>
             </div>
             <div class="col-md-4">
               <div class="border border-secondary border-opacity-25 rounded-3 p-2 text-center h-100">
-                <img src="img/BMC_Reviewer_Certificate.jpg" alt="BMC Research Integrity Certificate" class="img-fluid rounded mb-2" loading="lazy" />
+                <img src="img/RIPR_Springer.jpeg" alt="BMC Research Integrity Certificate" class="img-fluid rounded mb-2" loading="lazy" />
                 <div class="small fw-bold text-white">Research Integrity &amp; Peer Review</div>
                 <div class="small text-info">BMC / Springer Nature</div>
               </div>
             </div>
             <div class="col-md-4">
               <div class="border border-secondary border-opacity-25 rounded-3 p-2 text-center h-100">
-                <img src="img/TF_Reviewer_Record.png" alt="Applied Artificial Intelligence Record" class="img-fluid rounded mb-2" loading="lazy" />
+                <img src="img/taylor%20fracis%20Applied%20Artificial%20Intelligence.jpeg" alt="Applied Artificial Intelligence Record" class="img-fluid rounded mb-2" loading="lazy" />
                 <div class="small fw-bold text-white">Applied Artificial Intelligence</div>
                 <div class="small text-warning">Taylor &amp; Francis</div>
               </div>
@@ -2022,6 +2099,7 @@
       crossorigin="anonymous" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
 
     <!-- Main Application & Lazy 3D Engine -->
     <script src="script/main.js?v=3" defer></script>
