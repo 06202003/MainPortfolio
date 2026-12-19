@@ -1073,106 +1073,64 @@ footer.ns-footer {
 }
 
 /* ==========================================================================
-   14. DESKTOP 100VH DECK MODE (Viewport-Locked Presentation >= 1024px)
+   14. VIDEO BACKGROUND STAGE (#bg-stage)
    ========================================================================== */
-@media (min-width: 1024px) {
-  html.ns-deck-mode,
-  html.ns-deck-mode body {
-    height: 100vh;
-    overflow: hidden;
-  }
+#bg-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: linear-gradient(160deg, #04070a 0%, #07120f 100%);
+  --bg-overlay-left: 0.78;
+  --bg-overlay-mid: 0.35;
+  --bg-overlay-right: 0.15;
+  --bg-vignette: 0.38;
+  --bg-brightness: 0.75;
+}
 
-  html.ns-deck-mode main {
-    position: relative;
-    height: calc(100vh - 68px);
-    overflow: hidden;
-  }
+.ns-bg-aurora {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(62% 55% at 78% 22%, rgba(45, 212, 160, 0.18), transparent 70%),
+    radial-gradient(55% 50% at 22% 76%, rgba(11, 58, 74, 0.28), transparent 70%);
+}
 
-  html.ns-deck-mode #home,
-  html.ns-deck-mode #sparc,
-  html.ns-deck-mode #publications,
-  html.ns-deck-mode #peer-review,
-  html.ns-deck-mode #portfolio,
-  html.ns-deck-mode #qualification,
-  html.ns-deck-mode #reach {
-    position: absolute;
-    inset: 0;
-    height: 100%;
-    min-height: 0;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 1.5rem 0;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transform: translateY(18px) scale(0.99);
-    transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-      visibility 0.45s;
-    overflow-y: auto;
-    scrollbar-width: none;
-  }
+#bg-videos {
+  position: absolute;
+  inset: 0;
+}
 
-  html.ns-deck-mode #home::-webkit-scrollbar,
-  html.ns-deck-mode .ns-section::-webkit-scrollbar {
-    display: none;
-  }
+.ns-bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  will-change: opacity;
+  filter: brightness(var(--bg-brightness));
+  pointer-events: none;
+}
 
-  html.ns-deck-mode #home.is-active-slide,
-  html.ns-deck-mode #sparc.is-active-slide,
-  html.ns-deck-mode #publications.is-active-slide,
-  html.ns-deck-mode #peer-review.is-active-slide,
-  html.ns-deck-mode #portfolio.is-active-slide,
-  html.ns-deck-mode #qualification.is-active-slide,
-  html.ns-deck-mode #reach.is-active-slide {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transform: translateY(0) scale(1);
-    z-index: 2;
-  }
+.ns-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(4, 7, 10, var(--bg-overlay-left)) 0%,
+      rgba(4, 7, 10, var(--bg-overlay-mid)) 55%,
+      rgba(4, 7, 10, var(--bg-overlay-right)) 100%
+    ),
+    radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(4, 7, 10, var(--bg-vignette)) 100%);
+}
 
-  html.ns-deck-mode .ns-hero {
-    min-height: 0;
-    padding: 1rem 0;
-  }
-
-  html.ns-deck-mode .ns-stats-strip {
-    padding: 1.25rem 0 0;
-  }
-
-  html.ns-deck-mode #publications .ns-h-scroller,
-  html.ns-deck-mode #peer-review .ns-h-scroller,
-  html.ns-deck-mode #portfolio .ns-h-scroller {
-    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  html.ns-deck-mode #qualification .ns-timeline {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.1rem 2.25rem;
-    border-left: none;
-    padding-left: 0;
-  }
-
-  html.ns-deck-mode #qualification .ns-timeline-item {
-    margin-bottom: 0;
-    padding-left: 1rem;
-    border-left: 2px solid rgba(45, 212, 160, 0.3);
-  }
-
-  html.ns-deck-mode #qualification .ns-timeline-dot,
-  html.ns-deck-mode #qualification .ns-timeline-progress {
-    display: none;
-  }
-
-  html.ns-deck-mode #reach iframe {
-    height: 310px !important;
-  }
-
-  html.ns-deck-mode .ns-footer {
-    padding: 1.25rem 0 0;
-  }
+.ns-bg-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }

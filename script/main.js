@@ -40,6 +40,58 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   bindScroller('pubScroller', 'pubPrevBtn', 'pubNextBtn');
   bindScroller('prScroller', 'prPrevBtn', 'prNextBtn');
+  bindScroller('projScroller', 'projPrevBtn', 'projNextBtn');
+
+  // 1a-ii. Auto-Running T-Rex Brand Animation (chrome://dino inspired)
+  const trexCanvas = document.getElementById('trex-brand-canvas');
+  if (trexCanvas) {
+    const tctx = trexCanvas.getContext('2d');
+    let frame = 0;
+    let cactusX = 48;
+    let dinoY = 0;
+    let velY = 0;
+    let lastDraw = 0;
+
+    function drawTrex(now) {
+      if (!document.hidden && now - lastDraw > 55) {
+        lastDraw = now;
+        frame++;
+        tctx.clearRect(0, 0, 56, 30);
+        tctx.fillStyle = 'rgba(52, 211, 153, 0.35)';
+        tctx.fillRect(0, 26, 56, 1);
+        if (!prefersReducedMotion) {
+          cactusX -= 2.2;
+          if (cactusX < -6) cactusX = 56 + Math.random() * 14;
+          if (cactusX < 24 && cactusX > 10 && dinoY === 0) velY = -4.6;
+          dinoY += velY;
+          if (dinoY < 0) velY += 0.65;
+          if (dinoY >= 0) { dinoY = 0; velY = 0; }
+        }
+        tctx.fillStyle = '#10b981';
+        tctx.fillRect(Math.round(cactusX), 18, 3, 8);
+        tctx.fillRect(Math.round(cactusX) - 2, 20, 2, 3);
+        tctx.fillRect(Math.round(cactusX) + 3, 21, 2, 3);
+        const y = Math.round(12 + dinoY);
+        tctx.fillStyle = '#f8fafc';
+        tctx.fillRect(8, y, 7, 5);
+        tctx.fillStyle = '#07131f';
+        tctx.fillRect(10, y + 1, 1, 1);
+        tctx.fillStyle = '#f8fafc';
+        tctx.fillRect(6, y + 5, 6, 6);
+        tctx.fillRect(4, y + 7, 3, 3);
+        tctx.fillRect(12, y + 6, 2, 2);
+        if (dinoY < 0 || Math.floor(frame / 3) % 2 === 0) {
+          tctx.fillRect(7, y + 11, 2, 3);
+          tctx.fillRect(10, y + 11, 2, 2);
+        } else {
+          tctx.fillRect(7, y + 11, 2, 2);
+          tctx.fillRect(10, y + 11, 2, 3);
+        }
+      }
+      if (!prefersReducedMotion) requestAnimationFrame(drawTrex);
+    }
+    requestAnimationFrame(drawTrex);
+  }
 
   // 1b. S-SPARC Media Tabs (3D Flow / Video / Chart / Poster)
   const sparcTabBar = document.getElementById('sparcTabBar');
