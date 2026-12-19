@@ -353,8 +353,8 @@
   <nav class="navbar navbar-expand-lg navbar-dark sticky-top ns-navbar" aria-label="Main Navigation">
     <div class="container">
       <a class="ns-brand" href="#home" aria-label="Yehezkiel David Setiawan - Home">
+        <canvas id="trex-brand-canvas" width="56" height="30" aria-hidden="true"></canvas>
         <span>Yehezkiel David</span>
-        <span class="ns-brand-sub">// AI</span>
       </a>
       <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
         aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation menu">
@@ -495,66 +495,35 @@
               </div>
             </div>
 
-            <!-- Right: 3D Visualization + Video / Chart / Poster Tabs -->
+            <!-- Right: Chart & Video Showcase + Live Aggregate Scroll Counter -->
             <div class="col-lg-6">
               <div class="ns-sparc-viz-box" id="sparc-viz-anchor">
                 <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-                  <div class="ns-sparc-legend">
-                    <span><span class="ns-legend-dot" style="background: #2dd4a0;"></span>Knowledge Base (Reuse)</span>
-                    <span><span class="ns-legend-dot" style="background: #f59e0b;"></span>LLM Inference</span>
+                  <div class="d-flex gap-2" id="sparcTabBar">
+                    <button type="button" class="ns-filter-btn active" data-sparc-tab="chart">Token Chart</button>
+                    <button type="button" class="ns-filter-btn" data-sparc-tab="video">AIREA Video</button>
                   </div>
                   <span class="font-mono small text-muted" id="sparc-session-label">Session P1 &rarr; P7</span>
                 </div>
 
-                <!-- Segmented Media Switcher: 3D Live / Video / Chart / Poster -->
-                <div class="d-flex gap-2 my-2 flex-wrap" id="sparcTabBar">
-                  <button type="button" class="ns-filter-btn active" data-sparc-tab="live">3D Flow</button>
-                  <button type="button" class="ns-filter-btn" data-sparc-tab="video">Video</button>
-                  <button type="button" class="ns-filter-btn" data-sparc-tab="chart">Chart</button>
-                  <button type="button" class="ns-filter-btn" data-sparc-tab="poster">Poster</button>
+                <div id="sparc-tab-chart" class="sparc-pane my-3 text-center">
+                  <img src="img/token-usage-chart.jpg" alt="S-SPARC Token Usage per Practical Session Chart" class="img-fluid rounded-3" style="max-height: 230px; object-fit: contain;" loading="lazy" width="600" height="338" />
                 </div>
 
-                <div id="sparc-tab-live" class="sparc-pane active position-relative" style="min-height: 210px;">
-                  <canvas id="sparc-3d-canvas" aria-hidden="true" style="width: 100%; height: 210px; display: block; border-radius: 8px;"></canvas>
-                  <!-- Static SVG Fallback (hidden when 3D active; visible on reduced-motion/no-WebGL) -->
-                  <div id="sparc-svg-fallback" class="my-2 text-center">
-                    <svg viewBox="0 0 420 150" class="w-100" style="max-height: 165px;" role="img" aria-label="S-SPARC retrieval vs LLM inference flow">
-                      <rect x="12" y="50" width="90" height="48" rx="8" fill="#0f2a43" stroke="#34d399" stroke-width="1.5"/>
-                      <text x="57" y="78" fill="#f8fafc" font-size="11" text-anchor="middle" font-family="Inter, sans-serif">Query</text>
-                      <path d="M102 65 L185 38" stroke="#10b981" stroke-width="2.5" stroke-dasharray="4 3"/>
-                      <path d="M102 82 L185 112" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="4 3"/>
-                      <rect x="185" y="14" width="220" height="46" rx="8" fill="#07131f" stroke="#10b981" stroke-width="1.5"/>
-                      <text x="295" y="35" fill="#34d399" font-size="11" font-weight="700" text-anchor="middle" font-family="Inter, sans-serif">Knowledge Base (83.94%)</text>
-                      <text x="295" y="50" fill="#94a3b8" font-size="9.5" text-anchor="middle" font-family="JetBrains Mono, monospace">1,781,845 retrieval tokens</text>
-                      <rect x="185" y="90" width="220" height="46" rx="8" fill="#07131f" stroke="#f59e0b" stroke-width="1.5"/>
-                      <text x="295" y="111" fill="#fbbf24" font-size="11" font-weight="700" text-anchor="middle" font-family="Inter, sans-serif">LLM Inference (16.06%)</text>
-                      <text x="295" y="126" fill="#94a3b8" font-size="9.5" text-anchor="middle" font-family="JetBrains Mono, monospace">341,028 inference tokens</text>
-                    </svg>
-                  </div>
-                </div>
-
-                <div id="sparc-tab-video" class="sparc-pane d-none my-2">
-                  <video controls poster="img/airea.jpeg" preload="none" class="w-100 rounded-3" style="aspect-ratio: 16/9; max-height: 200px; background: #000;">
+                <div id="sparc-tab-video" class="sparc-pane d-none my-3">
+                  <video controls poster="img/airea.jpeg" preload="none" class="w-100 rounded-3" style="aspect-ratio: 16/9; max-height: 230px; background: #000;">
                     <source src="media/Airea.mp4" type="video/mp4" />
                   </video>
-                </div>
-
-                <div id="sparc-tab-chart" class="sparc-pane d-none my-2 text-center">
-                  <img src="img/token-usage-chart.jpg" alt="S-SPARC Token Usage per Practical Session Chart" class="img-fluid rounded-3" style="max-height: 200px; object-fit: contain;" loading="lazy" width="600" height="338" />
-                </div>
-
-                <div id="sparc-tab-poster" class="sparc-pane d-none my-2 text-center">
-                  <img src="img/S-SPARC_IMPACT_EDU_thumb.webp" alt="S-SPARC Impact-Edu Poster Thumbnail" class="img-fluid rounded-3" style="max-height: 200px; object-fit: contain; cursor: pointer;" data-bs-toggle="modal" data-bs-target="#modalPosterPdf" data-sparc-doc="poster" loading="lazy" width="400" height="560" />
                 </div>
 
                 <div class="ns-sparc-counter">
                   <div>
                     <div class="font-mono small text-muted">Retrieval Reuse</div>
-                    <div class="fw-bold text-success font-mono" id="sparc-retrieval-counter">1,781,845 tokens</div>
+                    <div class="fw-bold text-success font-mono" id="sparc-retrieval-counter">1,781,845 tokens (83.94%)</div>
                   </div>
                   <div class="text-end">
                     <div class="font-mono small text-muted">LLM Inference</div>
-                    <div class="fw-bold font-mono" style="color: #fbbf24;" id="sparc-llm-counter">341,028 tokens</div>
+                    <div class="fw-bold font-mono" style="color: #fbbf24;" id="sparc-llm-counter">341,028 tokens (16.06%)</div>
                   </div>
                 </div>
               </div>
@@ -819,7 +788,7 @@
       </div>
     </section>
 
-    <!-- 6. SELECTED PROJECTS (5-item asymmetric bento grid -> projects.html) -->
+    <!-- 6. SELECTED PROJECTS (3 Primary + 3 Secondary Highlights -> projects.html) -->
     <section id="portfolio" class="ns-section" aria-label="Selected projects">
       <div class="container">
         <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-5">
@@ -834,15 +803,31 @@
         </div>
 
         <div class="ns-bento-projects">
-          <!-- 1. S-SPARC Impact-Edu -->
-          <article class="ns-card-small ns-tilt-card">
+          <!-- Primary 1: S-SPARC AIREA 2026 (Hong Kong Merit Award) -->
+          <article class="ns-card-small ns-card-primary ns-tilt-card">
+            <div class="ns-proj-thumb">
+              <img src="img/airea.jpeg" class="cover" alt="S-SPARC AIREA 2026 Hong Kong Merit Award" loading="lazy" width="600" height="375" />
+            </div>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <span class="font-mono small text-warning mb-1">Primary Highlight &bull; Hong Kong Merit Award</span>
+              <h3 class="h5 text-white fw-bold mb-2">S-SPARC (AIREA 2026)</h3>
+              <p class="small text-muted flex-grow-1">Eco-conscious AI learning system ranked among 212 international teams at EdUHK Hong Kong.</p>
+              <div class="d-flex gap-3 mt-2">
+                <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalAIREA2026">Details</button>
+                <a href="https://news.maranatha.edu/inovasi-ai-mahasiswa-informatika-maranatha-raih-penghargaan-internasional-di-hong-kong/" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Read News &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Primary 2: S-SPARC Impact-Edu 2026 -->
+          <article class="ns-card-small ns-card-primary ns-tilt-card">
             <div class="ns-proj-thumb">
               <img src="img/SL Yehezkiel David Setiawan_page-0001.jpg" class="cover" alt="S-SPARC Impact-Edu 2026 Most Favorite Poster" loading="lazy" width="600" height="375" />
             </div>
             <div class="p-4 d-flex flex-column flex-grow-1">
-              <span class="font-mono small text-warning mb-1">Most Favorite Poster &bull; Impact-Edu 2026</span>
+              <span class="font-mono small text-warning mb-1">Primary Highlight &bull; Most Favorite Poster</span>
               <h3 class="h5 text-white fw-bold mb-2">S-SPARC (Impact-Edu 2026)</h3>
-              <p class="small text-muted flex-grow-1">Poster showcase of S-SPARC's semantic knowledge reuse and mindful prompting architecture at Telkom University.</p>
+              <p class="small text-muted flex-grow-1">Awarded Most Favorite Poster at Telkom University for semantic knowledge reuse architecture.</p>
               <div class="d-flex gap-3 mt-2">
                 <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalImpactEdu2026">Details</button>
                 <button class="ns-link-action ns-link-accent" data-bs-toggle="modal" data-bs-target="#modalPosterPdf" data-sparc-doc="cert">Certificate &rarr;</button>
@@ -850,15 +835,15 @@
             </div>
           </article>
 
-          <!-- 2. AI Cold Chain Monitoring -->
-          <article class="ns-card-small ns-tilt-card">
+          <!-- Primary 3: AI Cold Chain BRICS 2026 -->
+          <article class="ns-card-small ns-card-primary ns-tilt-card">
             <div class="ns-proj-thumb">
               <img src="img/brics.jpg" class="cover" alt="AI Cold Chain Monitoring BRICS 2026" loading="lazy" width="600" height="375" />
             </div>
             <div class="p-4 d-flex flex-column flex-grow-1">
-              <span class="font-mono small text-info mb-1">BRICS 2026 Qualification</span>
+              <span class="font-mono small text-info mb-1">Primary Highlight &bull; BRICS 2026</span>
               <h3 class="h5 text-white fw-bold mb-2">AI Cold Chain Monitoring</h3>
-              <p class="small text-muted flex-grow-1">AI-based spoilage risk prediction presented at the BRICS Industrial Innovation Contest Indonesia Qualification.</p>
+              <p class="small text-muted flex-grow-1">AI-based spoilage risk prediction presented at the BRICS Industrial Innovation Contest Qualification.</p>
               <div class="d-flex gap-3 mt-2">
                 <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalBRICS2026">Details</button>
                 <a href="https://news.maranatha.edu/inovasi-ai-dan-green-technology-mahasiswa-ftrc-tampil-di-brics-indonesia-overseas-qualification/" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Read News &rarr;</a>
@@ -866,42 +851,42 @@
             </div>
           </article>
 
-          <!-- 3. SSTRANGE -->
+          <!-- Secondary 1: SSTRANGE (Skripsi S1) -->
           <article class="ns-card-small ns-tilt-card">
             <div class="ns-proj-thumb">
               <img src="https://img.youtube.com/vi/s1VIMZFjEK0/hqdefault.jpg" class="cover" alt="SSTRANGE GenAI Code Plagiarism Detection" loading="lazy" width="480" height="300" />
             </div>
             <div class="p-4 d-flex flex-column flex-grow-1">
-              <span class="font-mono small text-success mb-1">Undergraduate Thesis (S1)</span>
+              <span class="font-mono small text-success mb-1">Secondary Highlight &bull; Skripsi (S1)</span>
               <h3 class="h5 text-white fw-bold mb-2">SSTRANGE</h3>
               <p class="small text-muted flex-grow-1">Generative AI code plagiarism detection system with 80.97% correctness and 80% uniqueness.</p>
               <a href="https://youtu.be/s1VIMZFjEK0?si=bitRfkkjFwZ3cvjs" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent mt-2">Watch Demo &rarr;</a>
             </div>
           </article>
 
-          <!-- 4. AgriSense -->
+          <!-- Secondary 2: Green Mobility Hub (Juara 1 FIT Competition Salatiga) -->
           <article class="ns-card-small ns-tilt-card">
             <div class="ns-proj-thumb">
-              <img src="img/agrisense.jpg" class="cover" alt="AgriSense AIoT Platform" loading="lazy" width="480" height="300" />
+              <img src="img/greenmobility.jpg" class="cover" alt="Green Mobility Hub 1st Place FIT Competition Salatiga" loading="lazy" width="480" height="300" />
             </div>
             <div class="p-4 d-flex flex-column flex-grow-1">
-              <span class="font-mono small text-warning mb-1">3rd Place &bull; UNTAR</span>
-              <h3 class="h5 text-white fw-bold mb-2">AgriSense</h3>
-              <p class="small text-muted flex-grow-1">Satellite-based AIoT platform for real-time crop health and sustainable farming insights.</p>
-              <a href="https://untar.ac.id/2024/06/12/fti-untar-dorong-inovasi-dan-kreativitas-digital-untuk-masa-depan-indonesia/" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent mt-2">Read News &rarr;</a>
+              <span class="font-mono small text-warning mb-1">Secondary Highlight &bull; 1st Place FIT Salatiga</span>
+              <h3 class="h5 text-white fw-bold mb-2">Green Mobility Hub</h3>
+              <p class="small text-muted flex-grow-1">Urban energy efficiency and smart mobility web solution built in 12 hours at FIT Competition UKSW Salatiga.</p>
+              <a href="https://www.instagram.com/p/C-O2vzXzq5i/" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent mt-2">View Project &rarr;</a>
             </div>
           </article>
 
-          <!-- 5. Perwalian -->
+          <!-- Secondary 3: AgriSense UNTAR -->
           <article class="ns-card-small ns-tilt-card">
             <div class="ns-proj-thumb">
-              <img src="https://img.youtube.com/vi/9__uz0xQnjc/hqdefault.jpg" class="cover" alt="Perwalian Academic Management System" loading="lazy" width="480" height="300" />
+              <img src="img/agrisense.jpg" class="cover" alt="AgriSense AIoT Platform UNTAR" loading="lazy" width="480" height="300" />
             </div>
             <div class="p-4 d-flex flex-column flex-grow-1">
-              <span class="font-mono small text-success mb-1">Full-Stack &bull; Score 100/100</span>
-              <h3 class="h5 text-white fw-bold mb-2">Perwalian</h3>
-              <p class="small text-muted flex-grow-1">Course registration and academic advisory system connecting study programs with students.</p>
-              <a href="https://youtu.be/9__uz0xQnjc" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent mt-2">Watch Demo &rarr;</a>
+              <span class="font-mono small text-warning mb-1">Secondary Highlight &bull; 3rd Place UNTAR</span>
+              <h3 class="h5 text-white fw-bold mb-2">AgriSense</h3>
+              <p class="small text-muted flex-grow-1">Satellite-based AIoT platform for real-time crop health and sustainable farming insights.</p>
+              <a href="https://untar.ac.id/2024/06/12/fti-untar-dorong-inovasi-dan-kreativitas-digital-untuk-masa-depan-indonesia/" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent mt-2">Read News &rarr;</a>
             </div>
           </article>
         </div>
@@ -918,10 +903,7 @@
             <p class="text-muted mb-4" style="line-height: 1.75;">
               Based in Bandung, Indonesia, I bridge theoretical AI research and production enterprise engineering. My work spans sustainable LLM inference caching, code plagiarism detection, and large-scale operational platforms.
             </p>
-            <a href="data/Yehezkiel.pdf" download="Yehezkiel_David_Setiawan_CV.pdf" class="ns-btn-ghost">
-              <i class="fa-solid fa-file-arrow-down text-success" aria-hidden="true"></i>
-              <span>Download Full CV (PDF)</span>
-            </a>
+
           </div>
 
           <div class="col-lg-7">
@@ -1007,7 +989,7 @@
             <div class="rounded-3 overflow-hidden border border-secondary border-opacity-25 mb-4">
               <iframe class="w-100" title="Google Maps Location - Cimahi, West Java"
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31688.293133869793!2d107.52361194972042!3d-6.886214575303446!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e43e8ebf7617%3A0x501e8f1fc2974e0!2sCimahi%2C%20Cimahi%20Tengah%2C%20Cimahi%20City%2C%20West%20Java!5e0!3m2!1sen!2sid!4v1656043129828!5m2!1sen!2sid"
-                style="border:0; height: 280px; display:block;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                style="border:0; height: 430px; display:block;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
             </div>
 
             <div class="d-flex flex-wrap gap-2" aria-label="Social media links">
@@ -2153,14 +2135,7 @@
     </div>
   </div>
 
-    <!-- Import Map for Pinned Three.js 0.160.0 -->
-    <script type="importmap">
-      {
-        "imports": {
-          "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
-        }
-      }
-    </script>
+
 
     <!-- Core & Pinned Vendor Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
@@ -2172,7 +2147,7 @@
 
     <!-- Main Application & Lazy 3D Engine -->
     <script src="script/main.js?v=3" defer></script>
-    <script type="module" src="script/three/scene.js?v=1"></script>
+    <script src="script/scroll-experience.js?v=1" defer></script>
 
     <!-- YZ.AI RAG Chatbot Widget -->
     <button id="yehez-chatbot-launcher" aria-label="Open YZ.AI Assistant">

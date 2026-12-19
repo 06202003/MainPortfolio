@@ -576,7 +576,7 @@ footer.ns-footer {
    ========================================================================== */
 .ns-bento-projects {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 20px;
 }
 
@@ -596,24 +596,13 @@ footer.ns-footer {
   border-color: var(--border-hover);
 }
 
-/* Asymmetric 5-item Bento: Top 2 span 3 cols each, Bottom 3 span 2 cols each */
-.ns-bento-projects .ns-card-small:nth-child(1),
-.ns-bento-projects .ns-card-small:nth-child(2) {
-  grid-column: span 3;
-}
-
-.ns-bento-projects .ns-card-small:nth-child(3),
-.ns-bento-projects .ns-card-small:nth-child(4),
-.ns-bento-projects .ns-card-small:nth-child(5) {
-  grid-column: span 2;
+.ns-card-primary {
+  border-color: rgba(45, 212, 160, 0.3);
 }
 
 @media (max-width: 991px) {
   .ns-bento-projects {
     grid-template-columns: repeat(2, 1fr);
-  }
-  .ns-bento-projects .ns-card-small:nth-child(n) {
-    grid-column: span 1;
   }
 }
 
@@ -717,9 +706,20 @@ footer.ns-footer {
 }
 
 .ns-footer {
-  background: rgba(4, 7, 10, 0.35);
+  background: rgba(4, 7, 10, 0.45);
   border-top: 1px solid var(--border-subtle);
   padding: 2.5rem 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.01em;
+}
+
+.ns-footer a {
+  font-weight: 500;
+  transition: color 0.15s ease;
+}
+
+.ns-footer a:hover {
+  color: var(--accent-bright) !important;
 }
 
 .modal-content {
@@ -771,6 +771,21 @@ footer.ns-footer {
 .ns-h-scroller::-webkit-scrollbar-thumb {
   background: rgba(45, 212, 160, 0.35);
   border-radius: 9999px;
+}
+
+#publications {
+  overflow: hidden;
+}
+
+@media (min-width: 1024px) {
+  #publications .ns-h-scroller {
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+  #publications .ns-pub-showcase-card {
+    flex: 0 0 min(860px, 78vw);
+    min-height: 360px;
+  }
 }
 
 .ns-pub-showcase-card {
