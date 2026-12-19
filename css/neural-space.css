@@ -788,17 +788,10 @@ footer.ns-footer {
 }
 
 @media (min-width: 992px) {
-  #pubHorizontalWrap {
-    overflow: hidden;
-  }
   #pubTrack {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
     gap: 20px;
-    width: max-content;
-  }
-  #pubTrack .ns-pub-slide {
-    width: 380px;
-    flex-shrink: 0;
   }
 }
 

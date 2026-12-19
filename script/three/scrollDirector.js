@@ -1,10 +1,9 @@
 /**
- * Scroll Director — Lenis + Master GSAP ScrollTrigger Timeline
- * Handles:
- * - Smooth Lenis scrolling (desktop/motion-enabled)
- * - Top scroll progress bar & right-side section dots
- * - Pinned Hero (150vh), Pinned S-SPARC (340vh scrub), Desktop Horizontal Publications track
- * - Project thumbnail parallax & Timeline vertical line draw
+ * Scroll Director — Clean, Bug-Free GSAP ScrollTrigger Timeline
+ * - Native browser scroll (zero wheel-hijack / pin-jitter)
+ * - Smooth 3D camera glide from Hero -> S-SPARC (P1->P7) -> Calm field
+ * - Single clean pin on S-SPARC (+90% desktop only) with anticipatePin: 1
+ * - Top progress bar, section dots, project parallax, & timeline draw
  */
 
 const SPARC_PHASES = [
@@ -13,7 +12,7 @@ const SPARC_PHASES = [
   'Phase P6–P7: Peak reuse — 83.94% of 2,122,873 tokens served without external LLM calls.',
 ];
 
-export function createScrollDirector(camera, neuralField, sparcViz) {
+export function createScrollDirector(camera) {
   const state = {
     sparcProgress: 0,
     heroOpacity: 1,
@@ -25,7 +24,6 @@ export function createScrollDirector(camera, neuralField, sparcViz) {
   const prefersReducedMotion =
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Scroll progress bar & section dots (works even without GSAP)
   const progressBar = document.getElementById('scrollProgressBar');
   const dotLinks = Array.from(document.querySelectorAll('.ns-dot-link'));
   const navLinks = Array.from(document.querySelectorAll('.ns-navbar .nav-link[href^="#"]'));
@@ -51,6 +49,19 @@ export function createScrollDirector(camera, neuralField, sparcViz) {
   window.addEventListener('scroll', syncNavAndProgress, { passive: true });
   syncNavAndProgress();
 
+  // Smooth anchor links
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', (e) => {
+      const href = anchor.getAttribute('href');
+      if (!href || href === '#') return;
+      const target = document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+      }
+    });
+  });
+
   if (prefersReducedMotion || typeof window.gsap === 'undefined' || typeof window.ScrollTrigger === 'undefined') {
     return state;
   }
@@ -59,65 +70,38 @@ export function createScrollDirector(camera, neuralField, sparcViz) {
   const ScrollTrigger = window.ScrollTrigger;
   gsap.registerPlugin(ScrollTrigger);
 
-  // Lenis Smooth Scroll
-  let lenis = null;
-  if (typeof window.Lenis !== 'undefined') {
-    lenis = new window.Lenis({
-      duration: 1.05,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-    });
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add((time) => lenis.raf(time * 1000));
-    gsap.ticker.lagSmoothing(0);
-
-    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-      anchor.addEventListener('click', (e) => {
-        const href = anchor.getAttribute('href');
-        if (!href || href === '#') return;
-        const target = document.querySelector(href);
-        if (target && lenis) {
-          e.preventDefault();
-          lenis.scrollTo(target, { offset: -72 });
-        }
-      });
-    });
-  }
-
   const phaseTextEl = document.getElementById('sparc-phase-text');
   const mm = gsap.matchMedia();
 
-  // Desktop (>= 992px): Pinned Hero, Pinned S-SPARC, Horizontal Publications
+  // Desktop (>= 992px): Smooth camera scrub + single clean S-SPARC pin
   mm.add('(min-width: 992px)', () => {
-    // 1. HERO PIN (~150vh) -> Camera flies forward INTO neural field
+    // 1. Hero -> S-SPARC camera fly-in (unpinned, buttery smooth)
     const heroSec = document.getElementById('home');
-    const heroTitle = document.getElementById('heroTitle');
     const heroCue = document.getElementById('heroScrollCue');
     if (heroSec) {
       const heroTl = gsap.timeline({
         scrollTrigger: {
           trigger: heroSec,
           start: 'top top',
-          end: '+=55%',
-          pin: true,
-          scrub: 0.7,
+          end: 'bottom top',
+          scrub: 0.5,
         },
       });
-      heroTl.to(camera.position, { z: 8.5, y: 0.5, ease: 'none' }, 0);
-      if (heroTitle) heroTl.to(heroTitle, { scale: 1.06, opacity: 0.25, ease: 'none' }, 0);
+      heroTl.to(camera.position, { z: 9.5, y: 0.4, ease: 'none' }, 0);
       if (heroCue) heroTl.to(heroCue, { opacity: 0, ease: 'none' }, 0);
     }
 
-    // 2. S-SPARC PINNED STAGE (~300vh scrub)
+    // 2. S-SPARC Pinned Stage (+90% viewport, anticipatePin: 1)
     const sparcSec = document.getElementById('sparc');
     if (sparcSec) {
       const sparcTl = gsap.timeline({
         scrollTrigger: {
           trigger: sparcSec,
-          start: 'top top',
-          end: '+=240%',
+          start: 'top top+=68',
+          end: '+=90%',
           pin: true,
-          scrub: 0.8,
+          anticipatePin: 1,
+          scrub: 0.5,
           onUpdate: (self) => {
             if (phaseTextEl) {
               const p = self.progress;
@@ -127,31 +111,12 @@ export function createScrollDirector(camera, neuralField, sparcViz) {
         },
       });
       sparcTl
-        .to(camera.position, { x: 22.0, y: 0.2, z: 7.5, duration: 0.2, ease: 'power1.inOut' }, 0)
-        .to(state, { lookTargetX: 22.2, lookTargetY: 0, lookTargetZ: -2, heroOpacity: 0.22, duration: 0.2, ease: 'power1.inOut' }, 0)
-        .to(state, { sparcProgress: 1, duration: 0.8, ease: 'none' }, 0.15);
+        .to(camera.position, { x: 22.0, y: 0.2, z: 7.5, duration: 0.25, ease: 'power1.inOut' }, 0)
+        .to(state, { lookTargetX: 22.2, lookTargetY: 0, lookTargetZ: -2, heroOpacity: 0.22, duration: 0.25, ease: 'power1.inOut' }, 0)
+        .to(state, { sparcProgress: 1, duration: 0.75, ease: 'none' }, 0.2);
     }
 
-    // 3. PUBLICATIONS HORIZONTAL TRACK
-    const pubWrap = document.getElementById('pubHorizontalWrap');
-    const pubTrack = document.getElementById('pubTrack');
-    if (pubWrap && pubTrack) {
-      const getScrollDist = () => Math.max(0, pubTrack.scrollWidth - pubWrap.clientWidth);
-      gsap.to(pubTrack, {
-        x: () => -getScrollDist(),
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '#publications',
-          start: 'top top+=72',
-          end: () => `+=${getScrollDist() + 200}`,
-          pin: true,
-          scrub: 0.8,
-          invalidateOnRefresh: true,
-        },
-      });
-    }
-
-    // Return camera to calm distant field as Publications enters
+    // 3. Return camera to calm distant field as Publications enters
     const pubSec = document.getElementById('publications');
     if (pubSec) {
       gsap.to(camera.position, {
@@ -180,13 +145,13 @@ export function createScrollDirector(camera, neuralField, sparcViz) {
     }
   });
 
-  // 4. PROJECT THUMBNAIL PARALLAX (±35px) & TIMELINE DRAW (All Viewports)
+  // 4. Project Thumbnail Parallax & Timeline Draw
   document.querySelectorAll('.ns-proj-thumb img').forEach((img) => {
     gsap.fromTo(
       img,
-      { y: -24 },
+      { y: -18 },
       {
-        y: 24,
+        y: 18,
         ease: 'none',
         scrollTrigger: {
           trigger: img.closest('.ns-card-small'),
@@ -211,6 +176,8 @@ export function createScrollDirector(camera, neuralField, sparcViz) {
       },
     });
   }
+
+  window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
 
   return state;
 }
