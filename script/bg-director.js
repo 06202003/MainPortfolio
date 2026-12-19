@@ -297,162 +297,199 @@ function initBgDirector() {
   }
 
   function setupChoreography() {
-    if (typeof window.gsap === 'undefined' || typeof window.ScrollTrigger === 'undefined') return;
-    const gsap = window.gsap;
-    const ScrollTrigger = window.ScrollTrigger;
-    gsap.registerPlugin(ScrollTrigger);
-
-    // Lenis smooth scroll synced with ScrollTrigger
-    let lenis = null;
-    if (!prefersReduced && typeof window.Lenis !== 'undefined') {
-      lenis = new window.Lenis({
-        duration: 1.05,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        smoothWheel: true,
-      });
-      lenis.on('scroll', ScrollTrigger.update);
-      gsap.ticker.add((time) => lenis.raf(time * 1000));
-      gsap.ticker.lagSmoothing(0);
-
-      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-        anchor.addEventListener('click', (e) => {
-          const href = anchor.getAttribute('href');
-          if (!href || href === '#') return;
-          const target = document.querySelector(href);
-          if (target && lenis) {
-            e.preventDefault();
-            lenis.scrollTo(target, { offset: -68 });
-          }
-        });
-      });
-    }
-
-    // IntersectionObserver for memory management (attach within 100% viewport, detach far away)
-    if (allowVideo && 'IntersectionObserver' in window) {
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((ioe) => {
-          const secId = `#${ioe.target.id}`;
-          layers.forEach((layer) => {
-            if (layer.entry.section === secId) {
-              if (ioe.isIntersecting) attachSource(layer);
-              else if (!activeIds.has(layer.entry.id)) detachSource(layer);
-            }
-          });
-        });
-      }, { rootMargin: '100% 0px' });
-
-      ['home', 'sparc', 'publications', 'peer-review', 'portfolio', 'qualification', 'reach']
-        .map((id) => document.getElementById(id))
-        .filter(Boolean)
-        .forEach((el) => io.observe(el));
-    }
-
-    // Non-SPARC Section ScrollTriggers (start 'top 60%', end 'bottom 40%')
-    if (!prefersReduced) {
-      BG_MANIFEST.filter((e) => e.section !== '#sparc').forEach((entry) => {
-        const el = document.querySelector(entry.section);
-        if (!el) return;
-        ScrollTrigger.create({
-          trigger: el,
-          start: 'top 60%',
-          end: 'bottom 40%',
-          onEnter: () => setActiveClips([entry.id], entry),
-          onEnterBack: () => setActiveClips([entry.id], entry),
-        });
-      });
-    }
-
-    // S-SPARC 3-Stage Scrub Crossfade (pinned ~300vh on desktop >= 1024px)
-    const sparcEl = document.getElementById('sparc');
-    const stepTextEl = document.getElementById('sparc-phase-text');
-    const retEl = document.getElementById('sparc-retrieval-counter');
-    const llmEl = document.getElementById('sparc-llm-counter');
-
-    if (sparcEl && isDesktop && !prefersReduced) {
-      const c1 = layers.get('sparc-costly');
-      const c2 = layers.get('sparc-cache');
-      const c3 = layers.get('sparc-efficient');
-
-      ScrollTrigger.create({
-        trigger: sparcEl,
-        start: 'top top+=68',
-        end: '+=200%',
-        pin: true,
-        anticipatePin: 1,
-        scrub: true,
-        onEnter: () => {
-          [c1, c2, c3].forEach((l) => l && attachSource(l));
-          applyVisualStyle({ overlay: 'even', brightness: 0.75 });
-        },
-        onEnterBack: () => {
-          [c1, c2, c3].forEach((l) => l && attachSource(l));
-          applyVisualStyle({ overlay: 'even', brightness: 0.75 });
-        },
-        onLeave: () => {
-          [c1, c2, c3].forEach((l) => {
-            if (!l) return;
-            window.gsap.to(l.video, { opacity: 0, duration: 0.9, ease: 'sine.inOut', onComplete: () => l.video.pause() });
-          });
-        },
-        onLeaveBack: () => {
-          [c1, c2, c3].forEach((l) => {
-            if (!l) return;
-            window.gsap.to(l.video, { opacity: 0, duration: 0.9, ease: 'sine.inOut', onComplete: () => l.video.pause() });
-          });
-        },
-        onUpdate: (self) => {
-          const p = self.progress;
-          // 10% overlap crossfades across 0-0.33 (costly), 0.33-0.66 (cache), 0.66-1 (efficient)
-          const w1 = p < 0.28 ? 1 : p < 0.38 ? clamp01(1 - (p - 0.28) / 0.1) : 0;
-          const w2 = p < 0.28 ? 0 : p < 0.38 ? clamp01((p - 0.28) / 0.1) : p < 0.61 ? 1 : p < 0.71 ? clamp01(1 - (p - 0.61) / 0.1) : 0;
-          const w3 = p < 0.61 ? 0 : p < 0.71 ? clamp01((p - 0.61) / 0.1) : 1;
-
-          if (allowVideo) {
-            layers.forEach((l, id) => {
-              if (!['sparc-costly', 'sparc-cache', 'sparc-efficient'].includes(id)) {
-                l.video.style.opacity = '0';
-                l.video.pause();
-              }
-            });
-            const weights = [
-              [c1, w1],
-              [c2, w2],
-              [c3, w3],
-            ];
-            weights.forEach(([l, w]) => {
-              if (!l) return;
-              l.video.style.opacity = String(w);
-              if (w > 0.02) safePlay(l.video);
-              else l.video.pause();
-            });
-          }
-
-          if (stepTextEl) {
-            stepTextEl.textContent = p < 0.33 ? SPARC_STEPS[0] : p < 0.66 ? SPARC_STEPS[1] : SPARC_STEPS[2];
-          }
-        },
-      });
-    }
-
-    // Top Scroll Progress Bar & Navbar Active State
     const progressBar = document.getElementById('scrollProgressBar');
     const navLinks = Array.from(document.querySelectorAll('.ns-navbar .nav-link[href^="#"]'));
-    const trackedSections = ['home', 'sparc', 'publications', 'peer-review', 'portfolio', 'qualification', 'reach']
-      .map((id) => document.getElementById(id))
-      .filter(Boolean);
+    const sectionIds = ['home', 'sparc', 'publications', 'peer-review', 'portfolio', 'qualification', 'reach'];
+    const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
+    const stepTextEl = document.getElementById('sparc-phase-text');
 
-    window.addEventListener('scroll', () => {
-      const maxScroll = Math.max(1, document.body.scrollHeight - window.innerHeight);
-      if (progressBar) progressBar.style.width = `${clamp01(window.scrollY / maxScroll) * 100}%`;
-      let cur = 'home';
-      const triggerY = window.scrollY + window.innerHeight * 0.35;
-      for (const sec of trackedSections) {
-        if (sec.offsetTop <= triggerY) cur = sec.id;
+    if (prefersReduced) return;
+
+    document.documentElement.classList.add('ns-deck-mode');
+    window.scrollTo(0, 0);
+
+    const trackConfigs = {
+      publications: { trackId: 'pubScroller', cardSel: '.ns-pub-showcase-card', indId: 'pubPageIndicator', prevId: 'pubPrevBtn', nextId: 'pubNextBtn', idx: 0 },
+      'peer-review': { trackId: 'prScroller', cardSel: '.ns-pr-showcase-card', indId: 'prPageIndicator', prevId: 'prPrevBtn', nextId: 'prNextBtn', idx: 0 },
+      portfolio: { trackId: 'projScroller', cardSel: '.ns-proj-showcase-card', indId: 'projPageIndicator', prevId: 'projPrevBtn', nextId: 'projNextBtn', idx: 0 },
+    };
+
+    const SPARC_CLIPS = ['sparc-costly', 'sparc-cache', 'sparc-efficient'];
+    let curSecIdx = 0;
+    let sparcStage = 0;
+
+    function getVisibleCards(cfg) {
+      const track = document.getElementById(cfg.trackId);
+      return track ? Array.from(track.querySelectorAll(`${cfg.cardSel}:not(.is-hidden)`)) : [];
+    }
+
+    function renderTrack(secId) {
+      const cfg = trackConfigs[secId];
+      if (!cfg) return;
+      const track = document.getElementById(cfg.trackId);
+      const ind = document.getElementById(cfg.indId);
+      if (!track) return;
+      const total = Math.max(1, getVisibleCards(cfg).length);
+      cfg.idx = Math.min(total - 1, Math.max(0, cfg.idx));
+      if (window.innerWidth >= 1024) {
+        track.style.transform = `translateX(-${cfg.idx * (track.clientWidth + 24)}px)`;
+      } else {
+        track.style.transform = '';
+        const card = getVisibleCards(cfg)[cfg.idx];
+        if (card) card.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
       }
-      navLinks.forEach((n) => n.classList.toggle('active', n.getAttribute('href') === `#${cur}`));
+      if (ind) ind.textContent = `${String(cfg.idx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+    }
+
+    function syncBackgroundForSlide(secId) {
+      if (secId === 'sparc') {
+        const clipId = SPARC_CLIPS[sparcStage] || 'sparc-cache';
+        const entry = BG_MANIFEST.find((e) => e.id === clipId) || { overlay: 'even', brightness: 0.75 };
+        setActiveClips([clipId], entry);
+        if (stepTextEl) stepTextEl.textContent = SPARC_STEPS[sparcStage] || SPARC_STEPS[0];
+        return;
+      }
+      const entry = BG_MANIFEST.find((e) => e.section === `#${secId}`);
+      if (entry) setActiveClips([entry.id], entry);
+      else setActiveClips([], { overlay: 'heavy', brightness: 0.45 });
+    }
+
+    function renderDeck() {
+      const activeId = sections[curSecIdx]?.id || 'home';
+      sections.forEach((sec, i) => {
+        const active = i === curSecIdx;
+        sec.classList.toggle('is-active-slide', active);
+        if (active) sec.scrollTop = 0;
+      });
+      navLinks.forEach((n) => n.classList.toggle('active', n.getAttribute('href') === `#${activeId}`));
+      if (progressBar) {
+        const pct = sections.length > 1 ? (curSecIdx / (sections.length - 1)) * 100 : 0;
+        progressBar.style.width = `${pct}%`;
+      }
+      syncBackgroundForSlide(activeId);
+      if (trackConfigs[activeId]) requestAnimationFrame(() => renderTrack(activeId));
+    }
+
+    function goToSection(id, resetSub = true) {
+      const idx = sections.findIndex((s) => s.id === id);
+      if (idx === -1) return;
+      curSecIdx = idx;
+      if (resetSub && id === 'sparc') sparcStage = 0;
+      if (resetSub && trackConfigs[id]) trackConfigs[id].idx = 0;
+      renderDeck();
+    }
+
+    function stepDeck(dir) {
+      const activeId = sections[curSecIdx]?.id;
+      if (activeId === 'sparc') {
+        const nextStage = sparcStage + dir;
+        if (nextStage >= 0 && nextStage <= 2) {
+          sparcStage = nextStage;
+          syncBackgroundForSlide('sparc');
+          return;
+        }
+      }
+      const cfg = trackConfigs[activeId];
+      if (cfg && window.innerWidth >= 1024) {
+        const total = getVisibleCards(cfg).length;
+        const nextSub = cfg.idx + dir;
+        if (nextSub >= 0 && nextSub < total) {
+          cfg.idx = nextSub;
+          renderTrack(activeId);
+          return;
+        }
+      }
+      const nextSec = curSecIdx + dir;
+      if (nextSec >= 0 && nextSec < sections.length) {
+        curSecIdx = nextSec;
+        const nextId = sections[curSecIdx].id;
+        if (nextId === 'sparc') sparcStage = dir > 0 ? 0 : 2;
+        if (trackConfigs[nextId]) {
+          const total = getVisibleCards(trackConfigs[nextId]).length;
+          trackConfigs[nextId].idx = dir > 0 ? 0 : Math.max(0, total - 1);
+        }
+        renderDeck();
+      }
+    }
+
+    // Wire Prev/Next & Filter buttons
+    Object.entries(trackConfigs).forEach(([secId, cfg]) => {
+      const prev = document.getElementById(cfg.prevId);
+      const next = document.getElementById(cfg.nextId);
+      if (prev) prev.addEventListener('click', (e) => { e.stopImmediatePropagation(); cfg.idx = Math.max(0, cfg.idx - 1); renderTrack(secId); }, true);
+      if (next) next.addEventListener('click', (e) => { e.stopImmediatePropagation(); cfg.idx = Math.min(getVisibleCards(cfg).length - 1, cfg.idx + 1); renderTrack(secId); }, true);
+    });
+    const pubFilter = document.getElementById('pubListFilter');
+    if (pubFilter) pubFilter.addEventListener('click', () => { trackConfigs.publications.idx = 0; setTimeout(() => renderTrack('publications'), 30); });
+
+    // Anchor clicks -> direct 100dvh slide switch
+    document.querySelectorAll('a[href^="#"]').forEach((a) => {
+      a.addEventListener('click', (e) => {
+        const id = (a.getAttribute('href') || '').slice(1);
+        if (sections.some((s) => s.id === id)) {
+          e.preventDefault();
+          goToSection(id, true);
+        }
+      });
+    });
+
+    // Mouse Wheel
+    let locked = false;
+    window.addEventListener('wheel', (e) => {
+      if (document.body.classList.contains('modal-open')) return;
+      if (e.target.closest('#sparc-3d-canvas, #yehez-chatbot-window, iframe, .modal')) return;
+      if (Math.abs(e.deltaY) < 8) return;
+      e.preventDefault();
+      if (locked) return;
+      locked = true;
+      stepDeck(e.deltaY > 0 ? 1 : -1);
+      setTimeout(() => { locked = false; }, 440);
+    }, { passive: false });
+
+    // Touchscreen Swipe (respects internal scroll on smaller screens, advances at top/bottom edges)
+    let touchStartY = 0;
+    let touchStartX = 0;
+    window.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) return;
+      touchStartY = e.touches[0].clientY;
+      touchStartX = e.touches[0].clientX;
     }, { passive: true });
 
-    window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
+    window.addEventListener('touchend', (e) => {
+      if (document.body.classList.contains('modal-open')) return;
+      if (e.target.closest('#sparc-3d-canvas, #yehez-chatbot-window, iframe, .modal, .ns-h-scroller')) return;
+      if (e.changedTouches.length !== 1) return;
+      const dy = touchStartY - e.changedTouches[0].clientY;
+      const dx = touchStartX - e.changedTouches[0].clientX;
+      if (Math.abs(dy) < 42 || Math.abs(dy) < Math.abs(dx)) return;
+
+      const activeSec = sections[curSecIdx];
+      if (activeSec) {
+        const atTop = activeSec.scrollTop <= 4;
+        const atBottom = activeSec.scrollTop + activeSec.clientHeight >= activeSec.scrollHeight - 4;
+        if (dy > 0 && !atBottom) return;
+        if (dy < 0 && !atTop) return;
+      }
+      if (locked) return;
+      locked = true;
+      stepDeck(dy > 0 ? 1 : -1);
+      setTimeout(() => { locked = false; }, 440);
+    }, { passive: true });
+
+    // Keyboard Arrows / PageUp / PageDown
+    window.addEventListener('keydown', (e) => {
+      if (document.body.classList.contains('modal-open')) return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+      if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); stepDeck(1); }
+      else if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); stepDeck(-1); }
+    });
+
+    window.addEventListener('resize', () => {
+      const activeId = sections[curSecIdx]?.id;
+      if (trackConfigs[activeId]) renderTrack(activeId);
+    }, { passive: true });
+
+    renderDeck();
   }
 
   document.addEventListener('visibilitychange', () => {
