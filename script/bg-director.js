@@ -175,16 +175,24 @@ function initBgDirector() {
         layer.lastUsed = performance.now();
         safePlay(layer.video);
         if (typeof window.gsap !== 'undefined' && !prefersReduced) {
-          window.gsap.to(layer.video, { opacity: 1, duration: 0.8, ease: 'power2.inOut', overwrite: 'auto' });
+          window.gsap.to(layer.video, { opacity: 1, duration: 1.1, ease: 'sine.inOut', overwrite: 'auto' });
         } else {
           layer.video.style.opacity = '1';
         }
       } else {
-        layer.video.pause();
         if (typeof window.gsap !== 'undefined' && !prefersReduced) {
-          window.gsap.to(layer.video, { opacity: 0, duration: 0.8, ease: 'power2.inOut', overwrite: 'auto' });
+          window.gsap.to(layer.video, {
+            opacity: 0,
+            duration: 1.1,
+            ease: 'sine.inOut',
+            overwrite: 'auto',
+            onComplete: () => {
+              if (!activeIds.has(id)) layer.video.pause();
+            },
+          });
         } else {
           layer.video.style.opacity = '0';
+          layer.video.pause();
         }
       }
     });
@@ -196,23 +204,27 @@ function initBgDirector() {
   // Probe manifest entries & mount available video layers
   async function setupLayers() {
     for (const entry of BG_MANIFEST) {
+      const fmts = Array.isArray(entry.formats) ? entry.formats : [];
+      if (!fmts.length) {
+        missingIds.push(entry.id);
+        console.info(`[bg-director] Clip "${entry.id}" not provided; using CSS aurora fallback.`);
+        continue;
+      }
+      if (!allowVideo) {
+        loadedIds.push(entry.id);
+        continue;
+      }
+
       const base = `media/bg/${entry.file}`;
       const desktopMp4 = `${base}.mp4`;
       const mobileMp4 = `${base}-mobile.mp4`;
       const webmUrl = `${base}.webm`;
       const posterUrl = `${base}-poster.webp`;
 
-      const mp4ToUse = isTablet && (await headExists(mobileMp4)) ? mobileMp4 : desktopMp4;
-      const hasMp4 = await headExists(mp4ToUse);
-      if (!hasMp4) {
-        missingIds.push(entry.id);
-        console.info(`[bg-director] Clip "${entry.id}" (${mp4ToUse}) not found; using CSS fallback.`);
-        continue;
-      }
-
+      const mp4ToUse = isTablet && fmts.includes('mobile') ? mobileMp4 : desktopMp4;
+      const hasWebm = isDesktop && fmts.includes('webm');
+      const hasPoster = fmts.includes('poster');
       loadedIds.push(entry.id);
-      const hasWebm = isDesktop && (await headExists(webmUrl));
-      const hasPoster = await headExists(posterUrl);
 
       const video = document.createElement('video');
       video.className = 'ns-bg-video';
@@ -376,6 +388,18 @@ function initBgDirector() {
           [c1, c2, c3].forEach((l) => l && attachSource(l));
           applyVisualStyle({ overlay: 'even', brightness: 0.75 });
         },
+        onLeave: () => {
+          [c1, c2, c3].forEach((l) => {
+            if (!l) return;
+            window.gsap.to(l.video, { opacity: 0, duration: 0.9, ease: 'sine.inOut', onComplete: () => l.video.pause() });
+          });
+        },
+        onLeaveBack: () => {
+          [c1, c2, c3].forEach((l) => {
+            if (!l) return;
+            window.gsap.to(l.video, { opacity: 0, duration: 0.9, ease: 'sine.inOut', onComplete: () => l.video.pause() });
+          });
+        },
         onUpdate: (self) => {
           const p = self.progress;
           // 10% overlap crossfades across 0-0.33 (costly), 0.33-0.66 (cache), 0.66-1 (efficient)
@@ -406,9 +430,6 @@ function initBgDirector() {
           if (stepTextEl) {
             stepTextEl.textContent = p < 0.33 ? SPARC_STEPS[0] : p < 0.66 ? SPARC_STEPS[1] : SPARC_STEPS[2];
           }
-          const easeP = 0.15 + 0.85 * p;
-          if (retEl) retEl.textContent = `${Math.round(1781845 * easeP).toLocaleString()} tokens (83.94%)`;
-          if (llmEl) llmEl.textContent = `${Math.round(341028 * easeP).toLocaleString()} tokens (16.06%)`;
         },
       });
     }

@@ -283,9 +283,20 @@ footer.ns-footer {
 .ns-hero {
   min-height: calc(100vh - 64px);
   display: flex;
-  align-items: center;
-  padding: 4rem 0;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3.5rem 0 2rem;
   background: radial-gradient(circle at 22% 50%, rgba(4, 7, 10, 0.45) 0%, transparent 65%);
+}
+
+@media (max-width: 991px) {
+  .ns-hero {
+    min-height: auto;
+    padding: 2.5rem 0 1.75rem;
+  }
+  .ns-stats-strip {
+    width: 100%;
+  }
 }
 
 .ns-hero-role {
@@ -837,31 +848,22 @@ footer.ns-footer {
 
 @media (max-width: 991px) {
   .ns-showcase-split,
-  .ns-pr-thumb {
-  width: 100%;
-  height: 320px;
-  border-radius: 12px;
-  background: #f8fafc;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px;
-  overflow: hidden;
-}
-
-.ns-pr-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.ns-pub-split {
+  .ns-pub-split {
     grid-template-columns: 1fr;
     gap: 1.25rem;
   }
   .ns-pub-logo-lg {
     height: 110px;
+  }
+  .ns-pr-thumb {
+    height: 240px;
+  }
+}
+
+@media (max-width: 767px) {
+  .ns-hero-summary,
+  .ns-section p[style*="justify"] {
+    text-align: left !important;
   }
 }
 

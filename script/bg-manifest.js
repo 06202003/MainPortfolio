@@ -1,12 +1,14 @@
 /**
  * Single Source of Truth for AI-Generated Background Video Clips.
- * Missing files are detected at runtime and silently skipped (CSS aurora fallback).
+ * `formats` lists generated files in media/bg/ ('mp4', 'webm', 'mobile', 'poster')
+ * so the browser never fires 404 requests for unbuilt variants.
  */
 export const BG_MANIFEST = [
   {
     id: 'hero',
     section: '#home',
     file: 'hero',
+    formats: ['mp4'],
     flip: true,
     overlay: 'left-dark',
     brightness: 0.75,
@@ -16,6 +18,7 @@ export const BG_MANIFEST = [
     id: 'sparc-costly',
     section: '#sparc',
     file: 'sparc-costly',
+    formats: ['mp4'],
     stage: 1,
     overlay: 'even',
     brightness: 0.75,
@@ -25,6 +28,7 @@ export const BG_MANIFEST = [
     id: 'sparc-cache',
     section: '#sparc',
     file: 'sparc-cache',
+    formats: ['mp4'],
     stage: 2,
     overlay: 'even',
     brightness: 0.75,
@@ -33,6 +37,7 @@ export const BG_MANIFEST = [
     id: 'sparc-efficient',
     section: '#sparc',
     file: 'sparc-efficient',
+    formats: ['mp4'],
     stage: 3,
     overlay: 'even',
     brightness: 0.75,
@@ -41,6 +46,7 @@ export const BG_MANIFEST = [
     id: 'publications',
     section: '#publications',
     file: 'publications',
+    formats: ['mp4'],
     overlay: 'heavy',
     brightness: 0.45,
   },
@@ -48,6 +54,7 @@ export const BG_MANIFEST = [
     id: 'projects',
     section: '#portfolio',
     file: 'projects',
+    formats: ['mp4'],
     overlay: 'medium',
     brightness: 0.55,
   },
@@ -55,6 +62,7 @@ export const BG_MANIFEST = [
     id: 'profile',
     section: '#qualification',
     file: 'profile',
+    formats: ['mp4'],
     overlay: 'heavy',
     brightness: 0.45,
   },
@@ -62,6 +70,7 @@ export const BG_MANIFEST = [
     id: 'contact',
     section: '#reach',
     file: 'contact',
+    formats: ['mp4'],
     overlay: 'medium',
     brightness: 0.55,
   },
@@ -69,6 +78,7 @@ export const BG_MANIFEST = [
     id: 'dim',
     section: '#peer-review',
     file: 'dim',
+    formats: [],
     overlay: 'heavy',
     brightness: 0.4,
     fallbackFor: ['publications', 'profile', 'projects', 'contact'],
