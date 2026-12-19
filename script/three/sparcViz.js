@@ -1,5 +1,5 @@
 /**
- * S-SPARC 3D Visualization (Knowledge Base Reuse vs LLM Inference)
+ * S-SPARC 3D Visualization (Crisp 3D Geometry — Zero Blur)
  * Uses exact verified P1-P7 token data from the research poster:
  * - Retrieval: [218692, 144054, 266641, 230285, 121327, 257685, 542581] (Total 1,781,845 / 83.94%)
  * - LLM Inference: [39163, 21458, 44010, 40558, 23761, 46278, 125800] (Total 341,028 / 16.06%)
@@ -17,87 +17,92 @@ const SESSIONS = [
 
 export function createSparcViz(THREE) {
   const group = new THREE.Group();
-  group.position.set(24, 0, -2); // Isolated from Hero view, centered in S-SPARC right pane
+  group.position.set(24, 0, -2);
 
-  const kbCenter = new THREE.Vector3(-0.8, 0.9, 0);
-  const llmCenter = new THREE.Vector3(3.2, -0.3, -0.4);
-  const queryOrigin = new THREE.Vector3(-3.8, -0.5, 0.8);
+  const queryOrigin = new THREE.Vector3(-2.6, 0.0, 0.6);
+  const kbCenter = new THREE.Vector3(0.4, 0.85, 0.0);
+  const llmCenter = new THREE.Vector3(1.8, -0.75, -0.3);
 
-  // 1. Knowledge Base Cluster (Green nodes — grows from P1 to P7)
-  const KB_MAX = 120;
-  const kbPositions = new Float32Array(KB_MAX * 3);
+  // 1. Query Origin Beacon (Cyan)
+  const originGeo = new THREE.OctahedronGeometry(0.24, 0);
+  const originMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true });
+  const originMesh = new THREE.Mesh(originGeo, originMat);
+  originMesh.position.copy(queryOrigin);
+  group.add(originMesh);
+
+  // 2. Knowledge Base Cluster (Crisp Green Icosahedron Nodes + Orbital Ring)
+  const KB_MAX = 48;
+  const kbNodeGeo = new THREE.IcosahedronGeometry(0.11, 0);
+  const kbNodeMat = new THREE.MeshBasicMaterial({ color: 0x2dd4a0 });
+  const kbNodes = [];
+  const kbCluster = new THREE.Group();
+  kbCluster.position.copy(kbCenter);
+
   for (let i = 0; i < KB_MAX; i++) {
     const a = i * 2.39996;
-    const r = 0.35 + Math.sqrt(i / KB_MAX) * 1.95;
-    kbPositions[i * 3] = kbCenter.x + Math.cos(a) * r;
-    kbPositions[i * 3 + 1] = kbCenter.y + Math.sin(a * 0.7) * r * 0.75;
-    kbPositions[i * 3 + 2] = kbCenter.z + Math.sin(a) * r * 0.65;
+    const r = 0.25 + Math.sqrt(i / KB_MAX) * 1.15;
+    const mesh = new THREE.Mesh(kbNodeGeo, kbNodeMat);
+    mesh.position.set(Math.cos(a) * r, Math.sin(a * 0.8) * r * 0.65, Math.sin(a) * r * 0.6);
+    mesh.visible = i < 12;
+    kbCluster.add(mesh);
+    kbNodes.push(mesh);
   }
-  const kbGeo = new THREE.BufferGeometry();
-  kbGeo.setAttribute('position', new THREE.BufferAttribute(kbPositions, 3));
-  kbGeo.setDrawRange(0, 20);
+  const kbRingGeo = new THREE.TorusGeometry(1.25, 0.015, 8, 48);
+  const kbRingMat = new THREE.MeshBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.45 });
+  const kbRing = new THREE.Mesh(kbRingGeo, kbRingMat);
+  kbRing.rotation.x = Math.PI * 0.35;
+  kbCluster.add(kbRing);
+  group.add(kbCluster);
 
-  const kbMat = new THREE.PointsMaterial({
-    color: 0x2dd4a0,
-    size: 0.32,
-    transparent: true,
-    opacity: 0.95,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false,
-  });
-  const kbPoints = new THREE.Points(kbGeo, kbMat);
-  group.add(kbPoints);
+  // 3. LLM Inference Cluster (Crisp Amber Wireframe Cubes)
+  const LLM_COUNT = 10;
+  const llmGeo = new THREE.BoxGeometry(0.18, 0.18, 0.18);
+  const llmMat = new THREE.MeshBasicMaterial({ color: 0xf59e0b, wireframe: true });
+  const llmCluster = new THREE.Group();
+  llmCluster.position.copy(llmCenter);
 
-  // 2. LLM Inference Cluster (Amber/Orange — sparse and expensive)
-  const LLM_COUNT = 24;
-  const llmPositions = new Float32Array(LLM_COUNT * 3);
   for (let i = 0; i < LLM_COUNT; i++) {
-    const angle = (i / LLM_COUNT) * Math.PI * 2;
-    const rad = 0.45 + (i % 3) * 0.42;
-    llmPositions[i * 3] = llmCenter.x + Math.cos(angle) * rad;
-    llmPositions[i * 3 + 1] = llmCenter.y + Math.sin(angle * 1.3) * rad * 0.8;
-    llmPositions[i * 3 + 2] = llmCenter.z + Math.sin(angle) * rad * 0.5;
+    const a = (i / LLM_COUNT) * Math.PI * 2;
+    const r = 0.35 + (i % 2) * 0.32;
+    const m = new THREE.Mesh(llmGeo, llmMat);
+    m.position.set(Math.cos(a) * r, Math.sin(a * 1.3) * r * 0.65, Math.sin(a) * r * 0.5);
+    llmCluster.add(m);
   }
-  const llmGeo = new THREE.BufferGeometry();
-  llmGeo.setAttribute('position', new THREE.BufferAttribute(llmPositions, 3));
-  const llmMat = new THREE.PointsMaterial({
-    color: 0xf59e0b,
-    size: 0.38,
-    transparent: true,
-    opacity: 0.9,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false,
-  });
-  const llmPoints = new THREE.Points(llmGeo, llmMat);
-  group.add(llmPoints);
+  group.add(llmCluster);
 
-  // 3. Streaming Query Particles (Green Reuse vs Amber LLM)
-  const QUERY_COUNT = 36;
-  const qPositions = new Float32Array(QUERY_COUNT * 3);
-  const qColors = new Float32Array(QUERY_COUNT * 3);
-  const qOffsets = new Float32Array(QUERY_COUNT);
+  // 4. Crisp Path Curves (Green Reuse Path vs Amber LLM Path)
+  const greenCurve = new THREE.QuadraticBezierCurve3(
+    queryOrigin,
+    new THREE.Vector3(-1.0, 1.25, 0.4),
+    kbCenter
+  );
+  const amberCurve = new THREE.QuadraticBezierCurve3(
+    queryOrigin,
+    new THREE.Vector3(-0.3, -1.0, 0.3),
+    llmCenter
+  );
+
+  const greenLineGeo = new THREE.BufferGeometry().setFromPoints(greenCurve.getPoints(32));
+  const greenLineMat = new THREE.LineBasicMaterial({ color: 0x2dd4a0, transparent: true, opacity: 0.6 });
+  group.add(new THREE.Line(greenLineGeo, greenLineMat));
+
+  const amberLineGeo = new THREE.BufferGeometry().setFromPoints(amberCurve.getPoints(32));
+  const amberLineMat = new THREE.LineBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.5 });
+  group.add(new THREE.Line(amberLineGeo, amberLineMat));
+
+  // 5. Crisp Traveling Query Spheres
+  const QUERY_COUNT = 22;
+  const qGeo = new THREE.SphereGeometry(0.065, 8, 8);
+  const qGreenMat = new THREE.MeshBasicMaterial({ color: 0x6ee7b7 });
+  const qAmberMat = new THREE.MeshBasicMaterial({ color: 0xfbbf24 });
+  const qMeshes = [];
   for (let i = 0; i < QUERY_COUNT; i++) {
-    qOffsets[i] = i / QUERY_COUNT;
+    const isGreen = i / QUERY_COUNT < 0.84;
+    const m = new THREE.Mesh(qGeo, isGreen ? qGreenMat : qAmberMat);
+    group.add(m);
+    qMeshes.push({ mesh: m, offset: i / QUERY_COUNT, idxRatio: i / QUERY_COUNT });
   }
-  const qGeo = new THREE.BufferGeometry();
-  qGeo.setAttribute('position', new THREE.BufferAttribute(qPositions, 3));
-  qGeo.setAttribute('color', new THREE.BufferAttribute(qColors, 3));
 
-  const qMat = new THREE.PointsMaterial({
-    size: 0.28,
-    vertexColors: true,
-    transparent: true,
-    opacity: 1.0,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false,
-  });
-  const queryPoints = new THREE.Points(qGeo, qMat);
-  group.add(queryPoints);
-
-  const greenCol = new THREE.Color('#34d399');
-  const amberCol = new THREE.Color('#f59e0b');
-
-  // HTML overlay references
   const sessionEl = document.getElementById('sparc-session-label');
   const retEl = document.getElementById('sparc-retrieval-counter');
   const llmEl = document.getElementById('sparc-llm-counter');
@@ -107,38 +112,25 @@ export function createSparcViz(THREE) {
     group,
     update(elapsed, sparcProgress = 0) {
       const clamped = Math.max(0, Math.min(1, sparcProgress));
-      // Grow Knowledge Base from 24 nodes (P1) up to 120 nodes (P7)
-      const activeNodes = Math.round(24 + clamped * (KB_MAX - 24));
-      kbGeo.setDrawRange(0, activeNodes);
-
-      // Visual ratio climbs from ~0.55 early to 0.8394 (83.94% reuse)
-      const reuseRatio = 0.55 + clamped * (0.8394 - 0.55);
-
-      const posAttr = qGeo.attributes.position;
-      const colAttr = qGeo.attributes.color;
-
-      for (let i = 0; i < QUERY_COUNT; i++) {
-        const t = (elapsed * 0.45 + qOffsets[i]) % 1.0;
-        const isReuse = (i / QUERY_COUNT) < reuseRatio;
-        const target = isReuse ? kbCenter : llmCenter;
-        const col = isReuse ? greenCol : amberCol;
-
-        const arcY = Math.sin(t * Math.PI) * (isReuse ? 0.6 : 1.1);
-        posAttr.array[i * 3] = THREE.MathUtils.lerp(queryOrigin.x, target.x, t);
-        posAttr.array[i * 3 + 1] = THREE.MathUtils.lerp(queryOrigin.y, target.y, t) + arcY;
-        posAttr.array[i * 3 + 2] = THREE.MathUtils.lerp(queryOrigin.z, target.z, t);
-
-        colAttr.array[i * 3] = col.r;
-        colAttr.array[i * 3 + 1] = col.g;
-        colAttr.array[i * 3 + 2] = col.b;
+      const activeCount = Math.round(12 + clamped * (KB_MAX - 12));
+      for (let i = 0; i < KB_MAX; i++) {
+        kbNodes[i].visible = i < activeCount;
       }
-      posAttr.needsUpdate = true;
-      colAttr.needsUpdate = true;
 
-      kbPoints.rotation.y = elapsed * 0.12;
-      llmPoints.rotation.y = -elapsed * 0.15;
+      const reuseRatio = 0.55 + clamped * (0.8394 - 0.55);
+      for (const q of qMeshes) {
+        const t = (elapsed * 0.42 + q.offset) % 1.0;
+        const isReuse = q.idxRatio < reuseRatio;
+        q.mesh.material = isReuse ? qGreenMat : qAmberMat;
+        const pt = isReuse ? greenCurve.getPoint(t) : amberCurve.getPoint(t);
+        q.mesh.position.copy(pt);
+      }
 
-      // Update live HTML session & token counters synced to scroll
+      originMesh.rotation.y = elapsed * 0.8;
+      originMesh.rotation.x = elapsed * 0.4;
+      kbCluster.rotation.y = elapsed * 0.25;
+      llmCluster.rotation.y = -elapsed * 0.3;
+
       const idx = Math.min(SESSIONS.length - 1, Math.floor(clamped * SESSIONS.length));
       if (idx !== lastSessionIdx) {
         lastSessionIdx = idx;
@@ -148,12 +140,13 @@ export function createSparcViz(THREE) {
       }
     },
     dispose() {
-      kbGeo.dispose();
-      kbMat.dispose();
-      llmGeo.dispose();
-      llmMat.dispose();
-      qGeo.dispose();
-      qMat.dispose();
+      originGeo.dispose(); originMat.dispose();
+      kbNodeGeo.dispose(); kbNodeMat.dispose();
+      kbRingGeo.dispose(); kbRingMat.dispose();
+      llmGeo.dispose(); llmMat.dispose();
+      greenLineGeo.dispose(); greenLineMat.dispose();
+      amberLineGeo.dispose(); amberLineMat.dispose();
+      qGeo.dispose(); qGreenMat.dispose(); qAmberMat.dispose();
     },
   };
 }

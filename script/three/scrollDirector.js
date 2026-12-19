@@ -1,9 +1,8 @@
 /**
- * Scroll Director — Clean, Bug-Free GSAP ScrollTrigger Timeline
- * - Native browser scroll (zero wheel-hijack / pin-jitter)
- * - Smooth 3D camera glide from Hero -> S-SPARC (P1->P7) -> Calm field
- * - Single clean pin on S-SPARC (+90% desktop only) with anticipatePin: 1
- * - Top progress bar, section dots, project parallax, & timeline draw
+ * Scroll Director — Responsive 3D Camera Flight Across Entire Page
+ * - Continuous, smooth 3D camera journey across all sections (0% -> 100%)
+ * - Single clean S-SPARC pin (+65% desktop) with anticipatePin: 1
+ * - Zero scroll lockups, zero blur over 3D
  */
 
 const SPARC_PHASES = [
@@ -49,7 +48,6 @@ export function createScrollDirector(camera) {
   window.addEventListener('scroll', syncNavAndProgress, { passive: true });
   syncNavAndProgress();
 
-  // Smooth anchor links
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener('click', (e) => {
       const href = anchor.getAttribute('href');
@@ -73,9 +71,9 @@ export function createScrollDirector(camera) {
   const phaseTextEl = document.getElementById('sparc-phase-text');
   const mm = gsap.matchMedia();
 
-  // Desktop (>= 992px): Smooth camera scrub + single clean S-SPARC pin
+  // Desktop (>= 992px): Full 3D Scroll Flight
   mm.add('(min-width: 992px)', () => {
-    // 1. Hero -> S-SPARC camera fly-in (unpinned, buttery smooth)
+    // 1. Hero -> Fly INTO Neural Universe
     const heroSec = document.getElementById('home');
     const heroCue = document.getElementById('heroScrollCue');
     if (heroSec) {
@@ -87,18 +85,18 @@ export function createScrollDirector(camera) {
           scrub: 0.5,
         },
       });
-      heroTl.to(camera.position, { z: 9.5, y: 0.4, ease: 'none' }, 0);
+      heroTl.to(camera.position, { z: 8.0, y: 0.8, ease: 'none' }, 0);
       if (heroCue) heroTl.to(heroCue, { opacity: 0, ease: 'none' }, 0);
     }
 
-    // 2. S-SPARC Pinned Stage (+90% viewport, anticipatePin: 1)
+    // 2. S-SPARC Stage (Pin +65% with anticipatePin: 1)
     const sparcSec = document.getElementById('sparc');
     if (sparcSec) {
       const sparcTl = gsap.timeline({
         scrollTrigger: {
           trigger: sparcSec,
           start: 'top top+=68',
-          end: '+=90%',
+          end: '+=65%',
           pin: true,
           anticipatePin: 1,
           scrub: 0.5,
@@ -111,30 +109,30 @@ export function createScrollDirector(camera) {
         },
       });
       sparcTl
-        .to(camera.position, { x: 22.0, y: 0.2, z: 7.5, duration: 0.25, ease: 'power1.inOut' }, 0)
-        .to(state, { lookTargetX: 22.2, lookTargetY: 0, lookTargetZ: -2, heroOpacity: 0.22, duration: 0.25, ease: 'power1.inOut' }, 0)
+        .to(camera.position, { x: 22.8, y: 0.1, z: 5.5, duration: 0.25, ease: 'power1.inOut' }, 0)
+        .to(state, { lookTargetX: 23.2, lookTargetY: 0.1, lookTargetZ: -2, heroOpacity: 0.2, duration: 0.25, ease: 'power1.inOut' }, 0)
         .to(state, { sparcProgress: 1, duration: 0.75, ease: 'none' }, 0.2);
     }
 
-    // 3. Return camera to calm distant field as Publications enters
+    // 3. Publications -> Projects -> Contact: Continuous 3D Camera Sweep
     const pubSec = document.getElementById('publications');
     if (pubSec) {
       gsap.to(camera.position, {
-        x: 0,
-        y: 1.5,
-        z: 20,
+        x: -3.5,
+        y: 2.2,
+        z: 14,
         scrollTrigger: {
           trigger: pubSec,
           start: 'top 90%',
-          end: 'top 35%',
-          scrub: 0.6,
+          end: 'bottom top',
+          scrub: 0.7,
         },
       });
       gsap.to(state, {
         lookTargetX: 0,
         lookTargetY: 0,
         lookTargetZ: 0,
-        heroOpacity: 0.45,
+        heroOpacity: 0.6,
         scrollTrigger: {
           trigger: pubSec,
           start: 'top 90%',
@@ -143,15 +141,30 @@ export function createScrollDirector(camera) {
         },
       });
     }
+
+    const reachSec = document.getElementById('reach');
+    if (reachSec) {
+      gsap.to(camera.position, {
+        x: 2.5,
+        y: -1.0,
+        z: 18,
+        scrollTrigger: {
+          trigger: '#portfolio',
+          start: 'top bottom',
+          end: 'bottom bottom',
+          scrub: 0.7,
+        },
+      });
+    }
   });
 
-  // 4. Project Thumbnail Parallax & Timeline Draw
+  // Project Thumbnail Parallax & Timeline Draw
   document.querySelectorAll('.ns-proj-thumb img').forEach((img) => {
     gsap.fromTo(
       img,
-      { y: -18 },
+      { y: -16 },
       {
-        y: 18,
+        y: 16,
         ease: 'none',
         scrollTrigger: {
           trigger: img.closest('.ns-card-small'),
