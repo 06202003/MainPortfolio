@@ -55,6 +55,15 @@ function initScene(THREE, canvas, quality) {
   }
 
   const scrollState = createScrollDirector(camera, neuralField, sparcViz);
+  const debugMode = window.location.search.includes('debug3d');
+  let debugHud = null;
+  if (debugMode) {
+    canvas.style.outline = '2px solid #2dd4a0';
+    debugHud = document.createElement('div');
+    debugHud.id = 'debug3d-hud';
+    debugHud.style.cssText = 'position:fixed;top:72px;left:12px;z-index:99999;background:rgba(4,7,10,0.88);border:1px solid #2dd4a0;color:#2dd4a0;font:12px/1.4 monospace;padding:8px 12px;border-radius:8px;pointer-events:none;';
+    document.body.appendChild(debugHud);
+  }
 
   // Damped mouse parallax
   const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
@@ -89,9 +98,21 @@ function initScene(THREE, canvas, quality) {
   });
 
   const clock = new THREE.Clock();
+  let frames = 0;
+  let lastFpsTime = performance.now();
+  let fps = 60;
+
   function animate() {
     requestAnimationFrame(animate);
     if (isPaused) return;
+
+    const now = performance.now();
+    frames++;
+    if (now - lastFpsTime >= 500) {
+      fps = Math.round((frames * 1000) / (now - lastFpsTime));
+      frames = 0;
+      lastFpsTime = now;
+    }
 
     const elapsed = clock.getElapsedTime();
     mouse.x += (mouse.tx - mouse.x) * 0.04;
@@ -106,6 +127,13 @@ function initScene(THREE, canvas, quality) {
       scrollState.lookTargetZ
     );
     renderer.render(scene, camera);
+
+    if (debugHud) {
+      const maxScroll = Math.max(1, document.body.scrollHeight - window.innerHeight);
+      const scrollPct = Math.round((window.scrollY / maxScroll) * 100);
+      const stage = scrollState.sparcProgress > 0.01 && scrollState.sparcProgress < 0.99 ? 'S-SPARC' : (scrollPct < 18 ? 'HERO' : 'CALM');
+      debugHud.textContent = `3D:ON | ${fps} FPS | Scroll:${scrollPct}% | Stage:${stage} | Canvas:${canvas.width}x${canvas.height}`;
+    }
   }
   animate();
 }
