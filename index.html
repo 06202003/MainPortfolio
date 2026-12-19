@@ -510,7 +510,8 @@
                 </div>
 
                 <div id="sparc-tab-3d" class="sparc-pane my-2 position-relative">
-                  <canvas id="sparc-3d-canvas" style="width: 100%; height: 250px; display: block;" aria-label="S-SPARC 3D Knowledge Base vs LLM Inference routing visualization"></canvas>
+                  <canvas id="sparc-3d-canvas" style="width: 100%; height: 260px; display: block; cursor: grab;" aria-label="S-SPARC 3D Knowledge Base vs LLM Inference routing visualization"></canvas>
+                  <span class="position-absolute bottom-0 end-0 m-2 px-2 py-1 rounded-pill font-mono text-muted" style="font-size: 0.68rem; background: rgba(4, 7, 10, 0.65); border: 1px solid rgba(45, 212, 160, 0.2); pointer-events: none;">Drag to rotate &bull; Scroll to zoom</span>
                 </div>
 
                 <div id="sparc-tab-chart" class="sparc-pane d-none my-3 text-center">
@@ -2189,8 +2190,15 @@
 
     <!-- Main Application & Lazy 3D Engine -->
     <script src="script/main.js?v=3" defer></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+        }
+      }
+    </script>
     <script src="script/scroll-experience.js?v=2" defer></script>
-    <script type="module" src="script/sparc-3d.js?v=1"></script>
+    <script type="module" src="script/sparc-3d.js?v=2"></script>
 
     <!-- YZ.AI RAG Chatbot Widget -->
     <button id="yehez-chatbot-launcher" aria-label="Open YZ.AI Assistant">
