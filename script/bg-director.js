@@ -358,6 +358,13 @@ function initBgDirector() {
       }
       syncBackgroundForSlide(activeId);
       if (trackConfigs[activeId]) requestAnimationFrame(() => renderTrack(activeId));
+      if (activeId === 'reach') {
+        const mapEl = document.getElementById('reachMapIframe');
+        if (mapEl && !mapEl.dataset.sized) {
+          mapEl.dataset.sized = '1';
+          mapEl.src = mapEl.src;
+        }
+      }
     }
 
     function goToSection(id, resetSub = true) {
