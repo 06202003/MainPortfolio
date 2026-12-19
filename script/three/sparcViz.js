@@ -19,9 +19,9 @@ export function createSparcViz(THREE) {
   const group = new THREE.Group();
   group.position.set(24, 0, -2); // Isolated from Hero view, centered in S-SPARC right pane
 
-  const kbCenter = new THREE.Vector3(-2.4, 0.8, 0);
-  const llmCenter = new THREE.Vector3(2.8, -1.1, -0.8);
-  const queryOrigin = new THREE.Vector3(-5.5, -1.6, 1.2);
+  const kbCenter = new THREE.Vector3(-0.8, 0.9, 0);
+  const llmCenter = new THREE.Vector3(3.2, -0.3, -0.4);
+  const queryOrigin = new THREE.Vector3(-3.8, -0.5, 0.8);
 
   // 1. Knowledge Base Cluster (Green nodes — grows from P1 to P7)
   const KB_MAX = 120;

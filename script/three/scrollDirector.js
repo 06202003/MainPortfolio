@@ -151,18 +151,18 @@ export function createScrollDirector(camera, neuralField, sparcViz) {
       });
     }
 
-    // Return camera to calm distant field after S-SPARC
-    const portfolioSec = document.getElementById('portfolio');
-    if (portfolioSec) {
+    // Return camera to calm distant field as Publications enters
+    const pubSec = document.getElementById('publications');
+    if (pubSec) {
       gsap.to(camera.position, {
         x: 0,
         y: 1.5,
         z: 20,
         scrollTrigger: {
-          trigger: portfolioSec,
-          start: 'top bottom',
-          end: 'top center',
-          scrub: 0.8,
+          trigger: pubSec,
+          start: 'top 90%',
+          end: 'top 35%',
+          scrub: 0.6,
         },
       });
       gsap.to(state, {
@@ -171,10 +171,10 @@ export function createScrollDirector(camera, neuralField, sparcViz) {
         lookTargetZ: 0,
         heroOpacity: 0.45,
         scrollTrigger: {
-          trigger: portfolioSec,
-          start: 'top bottom',
-          end: 'top center',
-          scrub: 0.8,
+          trigger: pubSec,
+          start: 'top 90%',
+          end: 'top 35%',
+          scrub: 0.6,
         },
       });
     }
