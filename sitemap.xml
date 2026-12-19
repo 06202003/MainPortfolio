@@ -18,6 +18,14 @@
     </image:image>
   </url>
 
+  <!-- Projects Archive -->
+  <url>
+    <loc>https://yehezkiel.netlify.app/projects.html</loc>
+    <lastmod>2026-12-19T11:00:00+07:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
   <!-- Blog Index -->
   <url>
     <loc>https://yehezkiel.netlify.app/blog.html</loc>
