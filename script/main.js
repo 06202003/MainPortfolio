@@ -8,12 +8,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const prefersReducedMotion =
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 1. Publications Plain List Filter (All / Journals / Conferences)
+  // 1. Publications Horizontal Showcase Filter (All / Journals / Conferences)
   const pubFilterBar = document.getElementById('pubListFilter');
-  const pubList = document.getElementById('pubPlainList');
+  const pubList = document.getElementById('pubScroller');
   if (pubFilterBar && pubList) {
     const btns = pubFilterBar.querySelectorAll('.ns-filter-btn');
-    const rows = pubList.querySelectorAll('.ns-plain-row');
+    const rows = pubList.querySelectorAll('.ns-pub-showcase-card');
     btns.forEach((btn) => {
       btn.addEventListener('click', () => {
         btns.forEach((b) => b.classList.remove('active'));
@@ -23,9 +23,23 @@ document.addEventListener('DOMContentLoaded', () => {
           const cats = (row.getAttribute('data-cat') || '').split(/\s+/);
           row.classList.toggle('is-hidden', filter !== 'all' && !cats.includes(filter));
         });
+        pubList.scrollTo({ left: 0, behavior: 'smooth' });
       });
     });
   }
+
+  // 1a. Horizontal Scroller Prev/Next Buttons
+  function bindScroller(scrollerId, prevId, nextId) {
+    const scroller = document.getElementById(scrollerId);
+    const prevBtn = document.getElementById(prevId);
+    const nextBtn = document.getElementById(nextId);
+    if (!scroller) return;
+    const step = () => Math.min(scroller.clientWidth * 0.82, 740);
+    if (prevBtn) prevBtn.addEventListener('click', () => scroller.scrollBy({ left: -step(), behavior: 'smooth' }));
+    if (nextBtn) nextBtn.addEventListener('click', () => scroller.scrollBy({ left: step(), behavior: 'smooth' }));
+  }
+  bindScroller('pubScroller', 'pubPrevBtn', 'pubNextBtn');
+  bindScroller('prScroller', 'prPrevBtn', 'prNextBtn');
 
   // 1b. S-SPARC Media Tabs (3D Flow / Video / Chart / Poster)
   const sparcTabBar = document.getElementById('sparcTabBar');
@@ -174,26 +188,54 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 6. Lazy-Load Poster / Certificate PDF inside #modalPosterPdf
+  // 6. Lazy-Load & Switch Documents inside #modalPosterPdf
+  window.switchSparcDoc = function (docType) {
+    const pdfFrame = document.getElementById('posterPdfFrame');
+    const certWrap = document.getElementById('posterCertFrame');
+    const certImg = document.getElementById('sparcCertImg');
+    const titleEl = document.getElementById('sparcModalTitle');
+    const switcher = document.getElementById('sparcDocSwitcher');
+
+    if (switcher) {
+      switcher.querySelectorAll('button').forEach((b) => b.classList.remove('active'));
+    }
+
+    if (docType === 'airea-cert' || docType === 'impact-cert' || docType === 'cert') {
+      if (pdfFrame) pdfFrame.classList.add('d-none');
+      if (certWrap) certWrap.classList.remove('d-none');
+      const isImpact = docType === 'impact-cert' || docType === 'cert';
+      if (certImg) {
+        certImg.src = isImpact
+          ? 'img/SL Yehezkiel David Setiawan_page-0001.jpg'
+          : 'img/S2-4130-e-cert-2nd_AIREA_Competition_2026 (1)_page-0001.jpg';
+      }
+      if (titleEl) titleEl.textContent = isImpact ? 'Impact-Edu 2026 Certificate' : 'AIREA 2026 Merit Award Certificate';
+    } else {
+      if (certWrap) certWrap.classList.add('d-none');
+      if (pdfFrame) {
+        pdfFrame.classList.remove('d-none');
+        pdfFrame.src = docType === 'deck' || docType === 'pitch'
+          ? 'data/S-SPARC Pitch Deck.pdf'
+          : 'data/S-SPARC_IMPACT_EDU.pdf';
+      }
+      if (titleEl) {
+        titleEl.textContent = docType === 'deck' || docType === 'pitch'
+          ? 'S-SPARC Pitch Deck'
+          : 'S-SPARC Research Poster';
+      }
+    }
+  };
+
   const posterModal = document.getElementById('modalPosterPdf');
   if (posterModal) {
     posterModal.addEventListener('show.bs.modal', (event) => {
       const trigger = event.relatedTarget;
       const docType = trigger ? trigger.getAttribute('data-sparc-doc') : 'poster';
-      const frame = posterModal.querySelector('iframe, embed');
-      const dlLink = posterModal.querySelector('a[download]');
-      const titleEl = document.getElementById('modalPosterPdfLabel');
-
-      let src = 'data/S-SPARC_IMPACT_EDU.pdf';
-      let title = 'S-SPARC Research Poster (Impact-Edu 2026)';
-      if (docType === 'pitch') {
-        src = 'data/S-SPARC Pitch Deck.pdf';
-        title = 'S-SPARC Pitch Deck';
-      }
-
-      if (titleEl) titleEl.textContent = title;
-      if (frame) frame.setAttribute('src', src);
-      if (dlLink) dlLink.setAttribute('href', src);
+      window.switchSparcDoc(docType || 'poster');
+    });
+    posterModal.addEventListener('hidden.bs.modal', () => {
+      const pdfFrame = document.getElementById('posterPdfFrame');
+      if (pdfFrame) pdfFrame.src = '';
     });
   }
 

@@ -1,8 +1,7 @@
 /**
- * S-SPARC 3D Visualization (Crisp 3D Geometry — Zero Blur)
- * Uses exact verified P1-P7 token data from the research poster:
- * - Retrieval: [218692, 144054, 266641, 230285, 121327, 257685, 542581] (Total 1,781,845 / 83.94%)
- * - LLM Inference: [39163, 21458, 44010, 40558, 23761, 46278, 125800] (Total 341,028 / 16.06%)
+ * S-SPARC 3D Neural Core & Token Flow Visualization
+ * Studio-grade Phong-lit 3D geometry: concentric orbital rings, glowing Knowledge Base
+ * core spheres, amber LLM inference cluster, and curved particle streams.
  */
 
 const SESSIONS = [
@@ -17,88 +16,119 @@ const SESSIONS = [
 
 export function createSparcViz(THREE) {
   const group = new THREE.Group();
-  group.position.set(0, 0, 0);
 
-  const queryOrigin = new THREE.Vector3(-2.6, 0.0, 0.6);
-  const kbCenter = new THREE.Vector3(0.4, 0.85, 0.0);
-  const llmCenter = new THREE.Vector3(1.8, -0.75, -0.3);
+  // Studio Lighting
+  const ambient = new THREE.AmbientLight(0xd4e8e0, 0.7);
+  const keyLight = new THREE.PointLight(0x2dd4a0, 3.2, 18);
+  keyLight.position.set(1.2, 2.2, 3.5);
+  const rimLight = new THREE.PointLight(0xf59e0b, 2.4, 15);
+  rimLight.position.set(-2.5, -1.8, 2.5);
+  group.add(ambient, keyLight, rimLight);
 
-  // 1. Query Origin Beacon (Cyan)
-  const originGeo = new THREE.OctahedronGeometry(0.24, 0);
-  const originMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true });
+  const queryOrigin = new THREE.Vector3(-2.35, 0.0, 0.35);
+  const kbCenter = new THREE.Vector3(0.55, 0.5, 0.0);
+  const llmCenter = new THREE.Vector3(1.55, -0.85, -0.2);
+
+  // 1. Query Source Core (Metallic Cyan Icosahedron + Ring)
+  const originGeo = new THREE.IcosahedronGeometry(0.24, 1);
+  const originMat = new THREE.MeshStandardMaterial({
+    color: 0x38bdf8,
+    emissive: 0x0284c7,
+    emissiveIntensity: 0.7,
+    roughness: 0.2,
+    metalness: 0.65,
+  });
   const originMesh = new THREE.Mesh(originGeo, originMat);
   originMesh.position.copy(queryOrigin);
   group.add(originMesh);
 
-  // 2. Knowledge Base Cluster (Crisp Green Icosahedron Nodes + Orbital Ring)
-  const KB_MAX = 48;
-  const kbNodeGeo = new THREE.IcosahedronGeometry(0.11, 0);
-  const kbNodeMat = new THREE.MeshBasicMaterial({ color: 0x2dd4a0 });
-  const kbNodes = [];
+  // 2. Knowledge Base Core (Glowing Emerald Sphere + Concentric Orbital Rings + Nodes)
   const kbCluster = new THREE.Group();
   kbCluster.position.copy(kbCenter);
 
+  const coreGeo = new THREE.SphereGeometry(0.42, 24, 24);
+  const coreMat = new THREE.MeshStandardMaterial({
+    color: 0x2dd4a0,
+    emissive: 0x059669,
+    emissiveIntensity: 0.9,
+    roughness: 0.15,
+    metalness: 0.5,
+  });
+  kbCluster.add(new THREE.Mesh(coreGeo, coreMat));
+
+  const ring1Geo = new THREE.TorusGeometry(0.85, 0.018, 12, 64);
+  const ring2Geo = new THREE.TorusGeometry(1.18, 0.014, 12, 64);
+  const ringMat1 = new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x10b981, emissiveIntensity: 0.5, roughness: 0.2, metalness: 0.8 });
+  const ringMat2 = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0ea5e9, emissiveIntensity: 0.4, roughness: 0.2, metalness: 0.8 });
+
+  const ring1 = new THREE.Mesh(ring1Geo, ringMat1);
+  ring1.rotation.set(Math.PI * 0.35, 0.2, 0);
+  const ring2 = new THREE.Mesh(ring2Geo, ringMat2);
+  ring2.rotation.set(-Math.PI * 0.28, 0.4, 0.2);
+  kbCluster.add(ring1, ring2);
+
+  const KB_MAX = 36;
+  const kbNodeGeo = new THREE.SphereGeometry(0.065, 12, 12);
+  const kbNodeMat = new THREE.MeshStandardMaterial({ color: 0x6ee7b7, emissive: 0x10b981, emissiveIntensity: 0.8 });
+  const kbNodes = [];
   for (let i = 0; i < KB_MAX; i++) {
     const a = i * 2.39996;
-    const r = 0.25 + Math.sqrt(i / KB_MAX) * 1.15;
-    const mesh = new THREE.Mesh(kbNodeGeo, kbNodeMat);
-    mesh.position.set(Math.cos(a) * r, Math.sin(a * 0.8) * r * 0.65, Math.sin(a) * r * 0.6);
-    mesh.visible = i < 12;
-    kbCluster.add(mesh);
-    kbNodes.push(mesh);
+    const r = 0.55 + Math.sqrt(i / KB_MAX) * 0.72;
+    const m = new THREE.Mesh(kbNodeGeo, kbNodeMat);
+    m.position.set(Math.cos(a) * r, Math.sin(a * 0.8) * r * 0.55, Math.sin(a) * r * 0.55);
+    m.visible = i < 10;
+    kbCluster.add(m);
+    kbNodes.push(m);
   }
-  const kbRingGeo = new THREE.TorusGeometry(1.25, 0.015, 8, 48);
-  const kbRingMat = new THREE.MeshBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.45 });
-  const kbRing = new THREE.Mesh(kbRingGeo, kbRingMat);
-  kbRing.rotation.x = Math.PI * 0.35;
-  kbCluster.add(kbRing);
   group.add(kbCluster);
 
-  // 3. LLM Inference Cluster (Crisp Amber Wireframe Cubes)
-  const LLM_COUNT = 10;
-  const llmGeo = new THREE.BoxGeometry(0.18, 0.18, 0.18);
-  const llmMat = new THREE.MeshBasicMaterial({ color: 0xf59e0b, wireframe: true });
+  // 3. LLM Inference Cluster (Amber Polyhedrons)
   const llmCluster = new THREE.Group();
   llmCluster.position.copy(llmCenter);
-
-  for (let i = 0; i < LLM_COUNT; i++) {
-    const a = (i / LLM_COUNT) * Math.PI * 2;
-    const r = 0.35 + (i % 2) * 0.32;
+  const llmGeo = new THREE.OctahedronGeometry(0.14, 0);
+  const llmMat = new THREE.MeshStandardMaterial({
+    color: 0xfbbf24,
+    emissive: 0xd97706,
+    emissiveIntensity: 0.75,
+    roughness: 0.25,
+    metalness: 0.6,
+  });
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2;
     const m = new THREE.Mesh(llmGeo, llmMat);
-    m.position.set(Math.cos(a) * r, Math.sin(a * 1.3) * r * 0.65, Math.sin(a) * r * 0.5);
+    m.position.set(Math.cos(a) * 0.36, Math.sin(a * 1.4) * 0.22, Math.sin(a) * 0.28);
     llmCluster.add(m);
   }
   group.add(llmCluster);
 
-  // 4. Crisp Path Curves (Green Reuse Path vs Amber LLM Path)
+  // 4. Smooth Curved Path Tubes
   const greenCurve = new THREE.QuadraticBezierCurve3(
     queryOrigin,
-    new THREE.Vector3(-1.0, 1.25, 0.4),
+    new THREE.Vector3(-0.9, 1.05, 0.35),
     kbCenter
   );
   const amberCurve = new THREE.QuadraticBezierCurve3(
     queryOrigin,
-    new THREE.Vector3(-0.3, -1.0, 0.3),
+    new THREE.Vector3(-0.35, -0.95, 0.2),
     llmCenter
   );
 
-  const greenLineGeo = new THREE.BufferGeometry().setFromPoints(greenCurve.getPoints(32));
-  const greenLineMat = new THREE.LineBasicMaterial({ color: 0x2dd4a0, transparent: true, opacity: 0.6 });
-  group.add(new THREE.Line(greenLineGeo, greenLineMat));
+  const greenTubeGeo = new THREE.TubeGeometry(greenCurve, 32, 0.014, 8, false);
+  const greenTubeMat = new THREE.MeshBasicMaterial({ color: 0x2dd4a0, transparent: true, opacity: 0.55 });
+  group.add(new THREE.Mesh(greenTubeGeo, greenTubeMat));
 
-  const amberLineGeo = new THREE.BufferGeometry().setFromPoints(amberCurve.getPoints(32));
-  const amberLineMat = new THREE.LineBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.5 });
-  group.add(new THREE.Line(amberLineGeo, amberLineMat));
+  const amberTubeGeo = new THREE.TubeGeometry(amberCurve, 32, 0.011, 8, false);
+  const amberTubeMat = new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.45 });
+  group.add(new THREE.Mesh(amberTubeGeo, amberTubeMat));
 
-  // 5. Crisp Traveling Query Spheres
-  const QUERY_COUNT = 22;
-  const qGeo = new THREE.SphereGeometry(0.065, 8, 8);
-  const qGreenMat = new THREE.MeshBasicMaterial({ color: 0x6ee7b7 });
-  const qAmberMat = new THREE.MeshBasicMaterial({ color: 0xfbbf24 });
+  // 5. Traveling Query Spheres
+  const QUERY_COUNT = 20;
+  const qGeo = new THREE.SphereGeometry(0.055, 10, 10);
+  const qGreenMat = new THREE.MeshBasicMaterial({ color: 0xa7f3d0 });
+  const qAmberMat = new THREE.MeshBasicMaterial({ color: 0xfde68a });
   const qMeshes = [];
   for (let i = 0; i < QUERY_COUNT; i++) {
-    const isGreen = i / QUERY_COUNT < 0.84;
-    const m = new THREE.Mesh(qGeo, isGreen ? qGreenMat : qAmberMat);
+    const m = new THREE.Mesh(qGeo, qGreenMat);
     group.add(m);
     qMeshes.push({ mesh: m, offset: i / QUERY_COUNT, idxRatio: i / QUERY_COUNT });
   }
@@ -112,26 +142,25 @@ export function createSparcViz(THREE) {
     group,
     update(elapsed, sparcProgress = 0) {
       const clamped = Math.max(0, Math.min(1, sparcProgress));
-      const activeCount = Math.round(12 + clamped * (KB_MAX - 12));
+      const activeCount = Math.round(10 + clamped * (KB_MAX - 10));
       for (let i = 0; i < KB_MAX; i++) {
         kbNodes[i].visible = i < activeCount;
       }
 
       const reuseRatio = 0.55 + clamped * (0.8394 - 0.55);
       for (const q of qMeshes) {
-        const t = (elapsed * 0.42 + q.offset) % 1.0;
+        const t = (elapsed * 0.45 + q.offset) % 1.0;
         const isReuse = q.idxRatio < reuseRatio;
         q.mesh.material = isReuse ? qGreenMat : qAmberMat;
-        const pt = isReuse ? greenCurve.getPoint(t) : amberCurve.getPoint(t);
-        q.mesh.position.copy(pt);
+        q.mesh.position.copy(isReuse ? greenCurve.getPoint(t) : amberCurve.getPoint(t));
       }
 
-      originMesh.rotation.y = elapsed * 0.8;
-      originMesh.rotation.x = elapsed * 0.4;
-      kbCluster.rotation.y = elapsed * 0.25;
-      llmCluster.rotation.y = -elapsed * 0.3;
-      group.rotation.y = -0.35 + clamped * 0.7;
-      group.rotation.x = (clamped - 0.5) * 0.18;
+      originMesh.rotation.y = elapsed * 0.7;
+      ring1.rotation.z = elapsed * 0.45;
+      ring2.rotation.z = -elapsed * 0.35;
+      kbCluster.rotation.y = elapsed * 0.22;
+      llmCluster.rotation.y = -elapsed * 0.35;
+      group.rotation.y = -0.25 + clamped * 0.55;
 
       const idx = Math.min(SESSIONS.length - 1, Math.floor(clamped * SESSIONS.length));
       if (idx !== lastSessionIdx) {
@@ -143,11 +172,13 @@ export function createSparcViz(THREE) {
     },
     dispose() {
       originGeo.dispose(); originMat.dispose();
+      coreGeo.dispose(); coreMat.dispose();
+      ring1Geo.dispose(); ring2Geo.dispose();
+      ringMat1.dispose(); ringMat2.dispose();
       kbNodeGeo.dispose(); kbNodeMat.dispose();
-      kbRingGeo.dispose(); kbRingMat.dispose();
       llmGeo.dispose(); llmMat.dispose();
-      greenLineGeo.dispose(); greenLineMat.dispose();
-      amberLineGeo.dispose(); amberLineMat.dispose();
+      greenTubeGeo.dispose(); greenTubeMat.dispose();
+      amberTubeGeo.dispose(); amberTubeMat.dispose();
       qGeo.dispose(); qGreenMat.dispose(); qAmberMat.dispose();
     },
   };

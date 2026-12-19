@@ -349,21 +349,12 @@
     onclick="document.getElementById('main-content').focus();">Skip to Main Content</a>
 
   <div class="ns-scroll-progress" id="scrollProgressBar" aria-hidden="true"></div>
-  <nav class="ns-section-dots" aria-label="Section progress">
-    <a href="#home" class="ns-dot-link active" aria-label="Hero"></a>
-    <a href="#sparc" class="ns-dot-link" aria-label="S-SPARC"></a>
-    <a href="#publications" class="ns-dot-link" aria-label="Publications"></a>
-    <a href="#peer-review" class="ns-dot-link" aria-label="Peer Review"></a>
-    <a href="#portfolio" class="ns-dot-link" aria-label="Projects"></a>
-    <a href="#reach" class="ns-dot-link" aria-label="Contact"></a>
-  </nav>
-
   <!-- Navigation (6 items + Contact Me CTA) -->
   <nav class="navbar navbar-expand-lg navbar-dark sticky-top ns-navbar" aria-label="Main Navigation">
     <div class="container">
       <a class="ns-brand" href="#home" aria-label="Yehezkiel David Setiawan - Home">
-        <span class="ns-brand-mark">YZ</span>
-        <span>Yehezkiel D.</span>
+        <span>Yehezkiel David</span>
+        <span class="ns-brand-sub">// AI</span>
       </a>
       <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
         aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation menu">
@@ -391,7 +382,7 @@
     <!-- 1. HERO (No cards, 3D neural field behind) -->
     <section id="home" class="ns-hero" aria-label="Hero section">
       <div class="container">
-        <div class="row align-items-center justify-content-between g-5">
+        <div class="row align-items-center justify-content-center g-4">
           <div class="col-lg-7">
             <div class="ns-hero-role" id="heroTypewriter">AI Engineer &amp; LLM Researcher</div>
             <h1 class="ns-hero-title" id="heroTitle">Yehezkiel David Setiawan</h1>
@@ -409,7 +400,7 @@
               </a>
             </div>
           </div>
-          <div class="col-lg-4 text-center text-lg-end">
+          <div class="col-lg-5 text-center">
             <div class="ns-portrait-wrap">
               <img id="fotoHero" src="img/david_hero.webp" class="ns-portrait-img"
                 alt="Yehezkiel David Setiawan - AI Engineer & LLM Researcher" width="360" height="360" fetchpriority="high" decoding="async" />
@@ -573,183 +564,257 @@
       </div>
     </section>
 
-    <!-- 4. PUBLICATIONS (3 Featured Cards + Plain Text List Below) -->
+    <!-- 4. PUBLICATIONS (Scrollable 1-Large-Card-Per-Paper Showcase) -->
     <section id="publications" class="ns-section" aria-label="Academic publications">
       <div class="container">
-        <div class="mb-5">
-          <span class="ns-eyebrow">Scholarly Output</span>
-          <h2 class="ns-section-title">Publications</h2>
-          <p class="ns-section-desc">Selected journal and conference papers on sustainable LLMs, code intelligence, and AI in education.</p>
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+          <div>
+            <span class="ns-eyebrow">Scholarly Output</span>
+            <h2 class="ns-section-title mb-1">Publications</h2>
+            <p class="ns-section-desc mb-0">Scroll horizontally to explore each peer-reviewed journal &amp; conference paper.</p>
+          </div>
+          <div class="d-flex align-items-center gap-3 flex-wrap">
+            <div class="ns-filter-bar" id="pubListFilter">
+              <button class="ns-filter-btn active" data-filter="all">All (10)</button>
+              <button class="ns-filter-btn" data-filter="journal">Journals (4)</button>
+              <button class="ns-filter-btn" data-filter="conference">Conferences (6)</button>
+            </div>
+            <div class="ns-scroller-nav">
+              <button type="button" class="ns-scroller-btn" id="pubPrevBtn" aria-label="Previous publication"><i class="fa-solid fa-chevron-left"></i></button>
+              <button type="button" class="ns-scroller-btn" id="pubNextBtn" aria-label="Next publication"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+          </div>
         </div>
 
-        <!-- 3 Featured Cards + Horizontal Track Wrapper on Desktop -->
-        <div id="pubHorizontalWrap" class="mb-5">
-          <div class="ns-pub-featured-grid" id="pubTrack">
-            <article class="ns-card-large ns-pub-featured-card ns-pub-slide" id="pub-card-acs">
-              <div>
-                <div class="d-flex align-items-center gap-3 mb-3">
-                  <div class="ns-logo-box"><img src="img/acs.png" alt="Applied Computer Science logo" width="44" height="44" loading="lazy" /></div>
-                  <div class="font-mono small text-success">Applied Computer Science &bull; 2026</div>
+        <div class="ns-h-scroller" id="pubScroller">
+          <article class="ns-card-large ns-pub-showcase-card" id="pub-card-acs" data-cat="journal">
+            <div>
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="ns-logo-box"><img src="img/acs.png" alt="Applied Computer Science logo" width="66" height="44" loading="lazy" /></div>
+                <div>
+                  <div class="font-mono small text-success">Applied Computer Science &bull; 2026 &bull; Scopus Q2 (SJR 0.3)</div>
+                  <div class="small text-muted">Co-Author &bull; Politechnika Lubelska</div>
                 </div>
-                <h3 class="h5 text-white fw-bold mb-2">Machine learning approach to detect GAI-disguised academic programming plagiarism</h3>
-                <p class="small text-muted mb-3">Co-Author &bull; Politechnika Lubelska (Q2 &bull; SJR 0.3)</p>
               </div>
-              <div class="d-flex gap-4 pt-3 border-top border-secondary border-opacity-25">
-                <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalAppliedComputerScience2026">Read More</button>
-                <a href="https://doi.org/10.35784/acs_8915" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Read Paper &rarr;</a>
-              </div>
-            </article>
+              <h3 class="h4 text-white fw-bold mb-3">Machine learning approach to detect GAI-disguised academic programming plagiarism</h3>
+              <p class="text-secondary mb-4" style="text-align: justify;">Investigates supervised machine learning classifiers trained on structural and stylistic code features to detect programming submissions disguised using Generative AI in academic assessments.</p>
+            </div>
+            <div class="d-flex gap-4 pt-3 border-top border-secondary border-opacity-25">
+              <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalAppliedComputerScience2026">Read Abstract</button>
+              <a href="https://doi.org/10.35784/acs_8915" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Read Paper &rarr;</a>
+            </div>
+          </article>
 
-            <article class="ns-card-large ns-pub-featured-card ns-pub-slide" id="pub-card-springer">
-              <div>
-                <div class="d-flex align-items-center gap-3 mb-3">
-                  <div class="ns-logo-box"><img src="img/springer.png" alt="Springer Nature logo" width="44" height="44" loading="lazy" /></div>
+          <article class="ns-card-large ns-pub-showcase-card" id="pub-card-software-impact" data-cat="journal">
+            <div>
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="ns-logo-box"><img src="img/softwareimpact.png" alt="Software Impacts logo" width="66" height="44" loading="lazy" /></div>
+                <div>
+                  <div class="font-mono small text-warning">Software Impacts &bull; 2026 &bull; Elsevier Q3 (SJR 0.37)</div>
+                  <div class="small text-muted">Co-Author &bull; Elsevier B.V.</div>
+                </div>
+              </div>
+              <h3 class="h4 text-white fw-bold mb-3">E-STRANGE: A programming support platform in Academia for Code Ethics, Quality, and Efficiency</h3>
+              <p class="text-secondary mb-4" style="text-align: justify;">Open-source academic programming support platform combining similarity detection, code quality feedback, and educational interventions for ethical coding habits.</p>
+            </div>
+            <div class="d-flex gap-4 pt-3 border-top border-secondary border-opacity-25">
+              <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalSoftwareImpact2026">Read Abstract</button>
+              <a href="https://doi.org/10.1016/j.simpa.2026.100814" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Read Paper &rarr;</a>
+            </div>
+          </article>
+
+          <article class="ns-card-large ns-pub-showcase-card" id="pub-card-springer" data-cat="journal">
+            <div>
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="ns-logo-box"><img src="img/springer.png" alt="Springer Nature logo" width="66" height="44" loading="lazy" /></div>
+                <div>
                   <div class="font-mono small text-success">Discover Computing &bull; 2025</div>
+                  <div class="small text-muted">Co-Author &bull; Springer Nature Netherlands</div>
                 </div>
-                <h3 class="h5 text-white fw-bold mb-2">Detecting GenAI assistance in programming assessments with over-uniqueness and sample matching</h3>
-                <p class="small text-muted mb-3">Co-Author &bull; Springer Nature Netherlands</p>
               </div>
-              <div class="d-flex gap-4 pt-3 border-top border-secondary border-opacity-25">
-                <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalSpringer2025">Read More</button>
-                <a href="https://doi.org/10.1007/s10791-025-09884-9" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Read Paper &rarr;</a>
-              </div>
-            </article>
+              <h3 class="h4 text-white fw-bold mb-3">Detecting GenAI assistance in programming assessments with over-uniqueness and sample matching</h3>
+              <p class="text-secondary mb-4" style="text-align: justify;">Proposes over-uniqueness metrics and reference sample matching to distinguish student-written solutions from LLM-generated code in introductory programming courses.</p>
+            </div>
+            <div class="d-flex gap-4 pt-3 border-top border-secondary border-opacity-25">
+              <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalSpringer2025">Read Abstract</button>
+              <a href="https://doi.org/10.1007/s10791-025-09884-9" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Read Paper &rarr;</a>
+            </div>
+          </article>
 
-            <article class="ns-card-large ns-pub-featured-card ns-pub-slide" id="pub-card-icalt">
-              <div>
-                <div class="d-flex align-items-center gap-3 mb-3">
-                  <div class="ns-logo-box"><img src="img/icalt.png" alt="IEEE ICALT logo" width="44" height="44" loading="lazy" /></div>
-                  <div class="font-mono small text-success">IEEE ICALT &bull; 2025</div>
+          <article class="ns-card-large ns-pub-showcase-card" id="pub-card-ioces" data-cat="conference">
+            <div>
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="ns-logo-box"><img src="img/ioces.webp" alt="IOCES MDPI logo" width="66" height="44" loading="lazy" /></div>
+                <div>
+                  <div class="font-mono small text-warning">IOCES 2026 &bull; MDPI Switzerland</div>
+                  <div class="small text-muted">First Author &bull; S-SPARC</div>
                 </div>
-                <h3 class="h5 text-white fw-bold mb-2">Web-Based Similarity Detector for Programming Plagiarism</h3>
-                <p class="small text-muted mb-3">Co-Author &bull; IEEE Conference (Taiwan)</p>
               </div>
-              <div class="d-flex gap-4 pt-3 border-top border-secondary border-opacity-25">
-                <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalICALT2025">Read More</button>
-                <a href="https://doi.org/10.1109/ICALT64023.2025.00113" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Read Paper &rarr;</a>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <!-- Plain Text List of Remaining 7 Publications + Filter on List Only -->
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
-          <h3 class="h5 text-white fw-bold mb-0">Additional Publications</h3>
-          <div class="ns-filter-bar" id="pubListFilter">
-            <button class="ns-filter-btn active" data-filter="all">All</button>
-            <button class="ns-filter-btn" data-filter="journal">Journals</button>
-            <button class="ns-filter-btn" data-filter="conference">Conferences</button>
-          </div>
-        </div>
-
-        <div class="ns-plain-list" id="pubPlainList">
-          <div class="ns-plain-row" id="pub-card-software-impact" data-cat="journal">
-            <span class="font-mono small text-muted">2026</span>
-            <div class="d-flex align-items-center gap-3">
-              <div class="ns-logo-box"><img src="img/softwareimpact.png" alt="Software Impacts logo" width="40" height="40" loading="lazy" /></div>
-              <div>
-                <span class="text-white fw-semibold">E-STRANGE: A programming support platform in Academia for Code Ethics, Quality, and Efficiency</span>
-                <span class="text-muted small d-block">Software Impacts (Elsevier B.V.) &bull; Co-Author</span>
-              </div>
+              <h3 class="h4 text-white fw-bold mb-3">Promoting Sustainable Use of LLM Through Mindful Prompting and Gamification (S-SPARC)</h3>
+              <p class="text-secondary mb-4" style="text-align: justify;">Presents S-SPARC, achieving an 83.94% token reduction across 2,122,873 tokens in controlled trials with 60 students via FAISS semantic caching and diagnostic gating.</p>
             </div>
-            <a href="https://doi.org/10.1016/j.simpa.2026.100814" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Paper &rarr;</a>
-          </div>
-
-          <div class="ns-plain-row" id="pub-card-ioces" data-cat="conference">
-            <span class="font-mono small text-muted">2026</span>
-            <div class="d-flex align-items-center gap-3">
-              <div class="ns-logo-box"><img src="img/ioces.webp" alt="IOCES MDPI logo" width="40" height="40" loading="lazy" /></div>
-              <div>
-                <span class="text-white fw-semibold">Promoting Sustainable Use of LLM Through Mindful Prompting and Gamification (S-SPARC)</span>
-                <span class="text-muted small d-block">IOCES 2026 (MDPI Switzerland) &bull; First Author</span>
-              </div>
+            <div class="d-flex gap-4 pt-3 border-top border-secondary border-opacity-25">
+              <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalIOCES2026">Read Abstract</button>
+              <a href="https://sciforum.net/event/IOCES2026?subscribe&section=#session4095" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">View Abstract &rarr;</a>
             </div>
-            <a href="https://sciforum.net/event/IOCES2026?subscribe&section=#session4095" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Abstract &rarr;</a>
-          </div>
+          </article>
 
-          <div class="ns-plain-row" id="pub-card-icicl" data-cat="conference">
-            <span class="font-mono small text-muted">2026</span>
-            <div class="d-flex align-items-center gap-3">
-              <div class="ns-logo-box"><img src="img/icicl.png" alt="ICICL Springer logo" width="40" height="40" loading="lazy" /></div>
-              <div>
-                <span class="text-white fw-semibold">How Unique and Accurate Is GenAI Generated Code in Introductory Programming?</span>
-                <span class="text-muted small d-block">ICICL (Springer Nature) &bull; First Author</span>
+          <article class="ns-card-large ns-pub-showcase-card" id="pub-card-icicl" data-cat="conference">
+            <div>
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="ns-logo-box"><img src="img/icicl.png" alt="ICICL Springer logo" width="66" height="44" loading="lazy" /></div>
+                <div>
+                  <div class="font-mono small text-info">ICICL 2026 &bull; Springer Nature</div>
+                  <div class="small text-muted">First Author &bull; Lecture Notes</div>
+                </div>
               </div>
+              <h3 class="h4 text-white fw-bold mb-3">How Unique and Accurate Is GenAI Generated Code in Introductory Programming?</h3>
+              <p class="text-secondary mb-4" style="text-align: justify;">Empirical evaluation showing GenAI-generated introductory programs reached 80% uniqueness and 81% accuracy, highlighting urgent needs for automated GenAI detectors.</p>
             </div>
-            <a href="https://doi.org/10.1007/978-3-032-20381-6_50" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Paper &rarr;</a>
-          </div>
+            <div class="d-flex gap-4 pt-3 border-top border-secondary border-opacity-25">
+              <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalICICL2024">Read Abstract</button>
+              <a href="https://doi.org/10.1007/978-3-032-20381-6_50" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Read Paper &rarr;</a>
+            </div>
+          </article>
 
-          <div class="ns-plain-row" id="pub-card-jaic" data-cat="journal">
-            <span class="font-mono small text-muted">2024</span>
-            <div class="d-flex align-items-center gap-3">
-              <div class="ns-logo-box"><img src="img/jaic.jpg" alt="JAIC logo" width="40" height="40" loading="lazy" /></div>
-              <div>
-                <span class="text-white fw-semibold">ChatGPT Impact Analysis on API Testing: A Controlled Experiment</span>
-                <span class="text-muted small d-block">JAIC (Politeknik Negeri Batam) &bull; First Author</span>
+          <article class="ns-card-large ns-pub-showcase-card" id="pub-card-icalt" data-cat="conference">
+            <div>
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="ns-logo-box"><img src="img/icalt.png" alt="IEEE ICALT logo" width="66" height="44" loading="lazy" /></div>
+                <div>
+                  <div class="font-mono small text-info">IEEE ICALT &bull; 2025</div>
+                  <div class="small text-muted">Co-Author &bull; IEEE Conference (Taiwan)</div>
+                </div>
               </div>
+              <h3 class="h4 text-white fw-bold mb-3">Web-Based Similarity Detector for Programming Plagiarism</h3>
+              <p class="text-secondary mb-4" style="text-align: justify;">Web-based code similarity detection architecture enabling accessible programming integrity checks for instructors and students.</p>
             </div>
-            <a href="https://doi.org/10.30871/jaic.v8i2.8182" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Paper &rarr;</a>
-          </div>
+            <div class="d-flex gap-4 pt-3 border-top border-secondary border-opacity-25">
+              <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalICALT2025">Read Abstract</button>
+              <a href="https://doi.org/10.1109/ICALT64023.2025.00113" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Read Paper &rarr;</a>
+            </div>
+          </article>
 
-          <div class="ns-plain-row" id="pub-card-konstelasi" data-cat="conference">
-            <span class="font-mono small text-muted">2024</span>
-            <div class="d-flex align-items-center gap-3">
-              <div class="ns-logo-box"><img src="img/konstelasi.png" alt="KONSTELASI logo" width="40" height="40" loading="lazy" /></div>
-              <div>
-                <span class="text-white fw-semibold">Transformasi Ekosistem Digital melalui Implementasi Super App Kantor</span>
-                <span class="text-muted small d-block">KONSTELASI (Atma Jaya Yogyakarta) &bull; First Author</span>
+          <article class="ns-card-large ns-pub-showcase-card" id="pub-card-jaic" data-cat="journal">
+            <div>
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="ns-logo-box"><img src="img/jaic.jpg" alt="JAIC logo" width="66" height="44" loading="lazy" /></div>
+                <div>
+                  <div class="font-mono small text-success">JAIC Journal &bull; 2024</div>
+                  <div class="small text-muted">First Author &bull; Politeknik Negeri Batam</div>
+                </div>
               </div>
+              <h3 class="h4 text-white fw-bold mb-3">ChatGPT Impact Analysis on API Testing: A Controlled Experiment</h3>
+              <p class="text-secondary mb-4" style="text-align: justify;">Controlled experiment evaluating how ChatGPT affects student API testing scores, completion speed, and conceptual understanding.</p>
             </div>
-            <a href="https://doi.org/10.24002/konstelasi.v4i1.9179" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Paper &rarr;</a>
-          </div>
+            <div class="d-flex gap-4 pt-3 border-top border-secondary border-opacity-25">
+              <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalJAIC2024">Read Abstract</button>
+              <a href="https://doi.org/10.30871/jaic.v8i2.8182" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Read Paper &rarr;</a>
+            </div>
+          </article>
 
-          <div class="ns-plain-row" id="pub-card-icsthe" data-cat="conference">
-            <span class="font-mono small text-muted">2024</span>
-            <div class="d-flex align-items-center gap-3">
-              <div class="ns-logo-box"><img src="img/icsthe.jpg" alt="ICSTHE logo" width="40" height="40" loading="lazy" /></div>
-              <div>
-                <span class="text-white fw-semibold">ParkSphere: Smart Mobility Solution for Sustainable Urban Parking</span>
-                <span class="text-muted small d-block">ICSTHE 2024 (Krida Wacana) &bull; First Author</span>
+          <article class="ns-card-large ns-pub-showcase-card" id="pub-card-konstelasi" data-cat="conference">
+            <div>
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="ns-logo-box"><img src="img/konstelasi.png" alt="KONSTELASI logo" width="66" height="44" loading="lazy" /></div>
+                <div>
+                  <div class="font-mono small text-info">KONSTELASI &bull; 2024</div>
+                  <div class="small text-muted">First Author &bull; Atma Jaya Yogyakarta</div>
+                </div>
               </div>
+              <h3 class="h4 text-white fw-bold mb-3">Transformasi Ekosistem Digital melalui Implementasi Super App Kantor</h3>
+              <p class="text-secondary mb-4" style="text-align: justify;">Case study on enterprise digital transformation through unified Super App architecture streamlining internal workflows and operational data.</p>
             </div>
-            <a href="https://youtu.be/QeGgcQXul54" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Video &rarr;</a>
-          </div>
+            <div class="d-flex gap-4 pt-3 border-top border-secondary border-opacity-25">
+              <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalKONSTELASI2024">Read Abstract</button>
+              <a href="https://doi.org/10.24002/konstelasi.v4i1.9179" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Read Paper &rarr;</a>
+            </div>
+          </article>
 
-          <div class="ns-plain-row" id="pub-card-tale" data-cat="conference">
-            <span class="font-mono small text-muted">2023</span>
-            <div class="d-flex align-items-center gap-3">
-              <div class="ns-logo-box"><img src="img/tale.png" alt="IEEE TALE logo" width="40" height="40" loading="lazy" /></div>
-              <div>
-                <span class="text-white fw-semibold">Plagiarism and AI Assistance Misuse in Web Programming: Unfair Benefits and Characteristics</span>
-                <span class="text-muted small d-block">IEEE TALE 2023 (New Zealand) &bull; Co-Author</span>
+          <article class="ns-card-large ns-pub-showcase-card" id="pub-card-icsthe" data-cat="conference">
+            <div>
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="ns-logo-box"><img src="img/icsthe.jpg" alt="ICSTHE logo" width="66" height="44" loading="lazy" /></div>
+                <div>
+                  <div class="font-mono small text-info">ICSTHE &bull; 2024</div>
+                  <div class="small text-muted">First Author &bull; Krida Wacana</div>
+                </div>
               </div>
+              <h3 class="h4 text-white fw-bold mb-3">ParkSphere: Smart Mobility Solution for Sustainable Urban Parking</h3>
+              <p class="text-secondary mb-4" style="text-align: justify;">WhatsApp-integrated smart parking assistant providing real-time availability to reduce urban traffic search time and emissions.</p>
             </div>
-            <a href="https://doi.org/10.1109/TALE56641.2023.10398397" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Paper &rarr;</a>
-          </div>
+            <div class="d-flex gap-4 pt-3 border-top border-secondary border-opacity-25">
+              <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalICST2024">Read Abstract</button>
+              <a href="https://youtu.be/QeGgcQXul54" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Watch Video &rarr;</a>
+            </div>
+          </article>
+
+          <article class="ns-card-large ns-pub-showcase-card" id="pub-card-tale" data-cat="conference">
+            <div>
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="ns-logo-box"><img src="img/tale.png" alt="IEEE TALE logo" width="66" height="44" loading="lazy" /></div>
+                <div>
+                  <div class="font-mono small text-info">IEEE TALE &bull; 2023</div>
+                  <div class="small text-muted">Co-Author &bull; IEEE Conference (New Zealand)</div>
+                </div>
+              </div>
+              <h3 class="h4 text-white fw-bold mb-3">Plagiarism and AI Assistance Misuse in Web Programming: Unfair Benefits and Characteristics</h3>
+              <p class="text-secondary mb-4" style="text-align: justify;">Analyzes unfair grading advantages and behavioral patterns of AI assistance misuse in web programming assessments.</p>
+            </div>
+            <div class="d-flex gap-4 pt-3 border-top border-secondary border-opacity-25">
+              <button class="ns-link-action" data-bs-toggle="modal" data-bs-target="#modalTALE2023">Read Abstract</button>
+              <a href="https://doi.org/10.1109/TALE56641.2023.10398397" target="_blank" rel="noopener noreferrer" class="ns-link-action ns-link-accent">Read Paper &rarr;</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- 5. PEER REVIEW (One single strip with 3 certificate thumbnails) -->
-    <section id="peer-review" class="ns-peer-strip" aria-label="Peer review verification">
+    <!-- 5. PEER REVIEW (Scrollable Showcase Cards) -->
+    <section id="peer-review" class="ns-section" aria-label="Peer review verification">
       <div class="container">
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
           <div>
-            <span class="ns-eyebrow mb-1">Verified Reviewer</span>
-            <h2 class="h4 text-white fw-bold mb-1">Nature Portfolio &middot; Springer Nature &middot; Taylor &amp; Francis</h2>
-            <p class="small text-muted mb-0">
-              Technical peer reviews for <em>Scientific Data</em> (IF 9.8), <em>Research Integrity and Peer Review</em> (BMC), and <em>Applied Artificial Intelligence</em>.
-            </p>
+            <span class="ns-eyebrow">Verified Reviewer</span>
+            <h2 class="ns-section-title mb-1">Peer Review &amp; Editorial Service</h2>
+            <p class="ns-section-desc mb-0">Verified technical peer reviews for Nature Portfolio, Springer Nature, and Taylor &amp; Francis.</p>
           </div>
-          <div class="d-flex align-items-center gap-2 flex-wrap">
-            <img src="img/Reviewer%20Certificate%2027%20July%202026%20(1)_page-0001.jpg" alt="Scientific Data Certificate" class="ns-cert-thumb" data-bs-toggle="modal" data-bs-target="#modalPeerReviewGallery" loading="lazy" width="76" height="54" />
-            <img src="img/RIPR_Springer.jpeg" alt="Research Integrity Certificate" class="ns-cert-thumb" data-bs-toggle="modal" data-bs-target="#modalPeerReviewGallery" loading="lazy" width="76" height="54" />
-            <img src="img/taylor%20fracis%20Applied%20Artificial%20Intelligence.jpeg" alt="Taylor & Francis Record" class="ns-cert-thumb" data-bs-toggle="modal" data-bs-target="#modalPeerReviewGallery" loading="lazy" width="76" height="54" />
-            <button type="button" class="ns-btn-ghost ms-2" data-bs-toggle="modal" data-bs-target="#modalPeerReviewGallery">
-              <i class="fa-solid fa-certificate text-success" aria-hidden="true"></i>
-              <span>View certificates</span>
-            </button>
+          <div class="ns-scroller-nav">
+            <button type="button" class="ns-scroller-btn" id="prPrevBtn" aria-label="Previous certificate"><i class="fa-solid fa-chevron-left"></i></button>
+            <button type="button" class="ns-scroller-btn" id="prNextBtn" aria-label="Next certificate"><i class="fa-solid fa-chevron-right"></i></button>
           </div>
+        </div>
+
+        <div class="ns-h-scroller" id="prScroller">
+          <article class="ns-card-large ns-pr-showcase-card">
+            <div class="ns-proj-thumb rounded-3 mb-3">
+              <img src="img/Reviewer%20Certificate%2027%20July%202026%20(1)_page-0001.jpg" alt="Scientific Data Certificate" class="cover" loading="lazy" width="460" height="288" />
+            </div>
+            <div class="font-mono small text-success mb-1">Nature Portfolio &bull; Scopus Q1 &bull; IF 9.8</div>
+            <h3 class="h5 text-white fw-bold mb-2">Scientific Data</h3>
+            <p class="small text-muted mb-3">Evaluated research dataset descriptions, experimental reproducibility, and FAIR data compliance.</p>
+            <button type="button" class="ns-link-action ns-link-accent" data-bs-toggle="modal" data-bs-target="#modalPeerReviewGallery">View Full Certificate &rarr;</button>
+          </article>
+
+          <article class="ns-card-large ns-pr-showcase-card">
+            <div class="ns-proj-thumb rounded-3 mb-3">
+              <img src="img/RIPR_Springer.jpeg" alt="Research Integrity Certificate" class="cover" loading="lazy" width="460" height="288" />
+            </div>
+            <div class="font-mono small text-info mb-1">BMC / Springer Nature &bull; COPE Compliant</div>
+            <h3 class="h5 text-white fw-bold mb-2">Research Integrity &amp; Peer Review</h3>
+            <p class="small text-muted mb-3">Technical peer review evaluating publication ethics, peer review standards, and AI transparency.</p>
+            <button type="button" class="ns-link-action ns-link-accent" data-bs-toggle="modal" data-bs-target="#modalPeerReviewGallery">View Full Certificate &rarr;</button>
+          </article>
+
+          <article class="ns-card-large ns-pr-showcase-card">
+            <div class="ns-proj-thumb rounded-3 mb-3">
+              <img src="img/taylor%20fracis%20Applied%20Artificial%20Intelligence.jpeg" alt="Applied Artificial Intelligence Record" class="cover" loading="lazy" width="460" height="288" />
+            </div>
+            <div class="font-mono small text-warning mb-1">Taylor &amp; Francis &bull; Scopus Q2</div>
+            <h3 class="h5 text-white fw-bold mb-2">Applied Artificial Intelligence</h3>
+            <p class="small text-muted mb-3">Reviewed blockchain integration, Federated Learning, and adaptive verification algorithms.</p>
+            <button type="button" class="ns-link-action ns-link-accent" data-bs-toggle="modal" data-bs-target="#modalPeerReviewGallery">View Full Record &rarr;</button>
+          </article>
         </div>
       </div>
     </section>
@@ -894,6 +959,81 @@
         </div>
       </div>
     </section>
+
+    <!-- 8. CONTACT & FOOTER -->
+    <section id="reach" class="ns-section text-white" aria-label="Contact form and location">
+      <div class="container">
+        <div class="mb-5">
+          <span class="ns-eyebrow">Contact</span>
+          <h2 class="ns-section-title">Reach Me</h2>
+          <p class="ns-section-desc">Open to AI engineering collaborations, LLM research discussions, and consulting.</p>
+        </div>
+
+        <div class="row g-5 align-items-start">
+          <div class="col-lg-6">
+            <form id="myForm" name="NewPort" class="ns-contact-form" aria-label="Contact form">
+              <div class="mb-3">
+                <label for="contactEmail" class="form-label small fw-semibold">Email <span class="text-success">*</span></label>
+                <input type="email" class="form-control" id="contactEmail" placeholder="name@example.com" name="email" required aria-required="true" />
+              </div>
+              <div class="mb-3">
+                <label for="contactName" class="form-label small fw-semibold">Full Name <span class="text-success">*</span></label>
+                <input type="text" class="form-control" id="contactName" name="name" placeholder="Your full name" required aria-required="true" />
+              </div>
+              <div class="mb-3">
+                <label for="contactCountry" class="form-label small fw-semibold">Country <span class="text-success">*</span></label>
+                <select id="contactCountry" class="form-select" name="country" required aria-required="true" aria-label="Select your country">
+                  <option value="">--- Select Country ---</option>
+                  <option value="Indonesia">Indonesia</option>
+                  <option value="Malaysia">Malaysia</option>
+                  <option value="Singapura">Singapura</option>
+                  <option value="Australia">Australia</option>
+                  <option value="Negara Lain">Other Country</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label for="contactMessage" class="form-label small fw-semibold">Message <span class="text-success">*</span></label>
+                <textarea class="form-control" id="contactMessage" rows="4" name="message" placeholder="Write your message..." required aria-required="true"></textarea>
+              </div>
+              <div id="contactFormStatus" class="small mb-3 d-none" role="status"></div>
+              <button type="submit" class="ns-btn-primary ns-magnetic" id="contact-button" aria-label="Send message">
+                <span>Send Message</span>
+                <i class="fa-regular fa-paper-plane" aria-hidden="true"></i>
+              </button>
+            </form>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="rounded-3 overflow-hidden border border-secondary border-opacity-25 mb-4">
+              <iframe class="w-100" title="Google Maps Location - Cimahi, West Java"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31688.293133869793!2d107.52361194972042!3d-6.886214575303446!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e43e8ebf7617%3A0x501e8f1fc2974e0!2sCimahi%2C%20Cimahi%20Tengah%2C%20Cimahi%20City%2C%20West%20Java!5e0!3m2!1sen!2sid!4v1656043129828!5m2!1sen!2sid"
+                style="border:0; height: 280px; display:block;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2" aria-label="Social media links">
+              <a class="ns-social-link" href="https://github.com/06202003/" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+              <a class="ns-social-link" href="https://www.linkedin.com/in/ydavids/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+              <a class="ns-social-link" href="https://scholar.google.com/citations?user=YehezkielDavid" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar"><i class="fa-solid fa-graduation-cap"></i></a>
+              <a class="ns-social-link" href="https://www.instagram.com/yz.jsx/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+              <a class="ns-social-link" href="https://discordapp.com/users/705312106488135681" target="_blank" rel="noopener noreferrer" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center text-white ns-footer" aria-label="Site footer">
+      <div class="container">
+        <p class="mb-2 small"><em>Ad Maiora Natus Sum</em> &bull; &copy; 2026 Yehezkiel David Setiawan</p>
+        <p class="small mb-0 d-flex justify-content-center flex-wrap gap-3 text-muted">
+          <a href="#sparc" class="text-decoration-none text-success">S-SPARC</a>
+          <a href="#publications" class="text-decoration-none text-light">Publications</a>
+          <a href="projects.html" class="text-decoration-none text-light">All Projects</a>
+          <a href="blog.html" class="text-decoration-none text-light">Blog</a>
+        </p>
+      </div>
+    </footer>
+  </main>
 
       <!-- Modal: Graduation Gallery (Wisuda S1 Cum Laude & S2 Master IPK 4.00) -->
       <div class="modal fade" id="modalWisudaGallery" tabindex="-1" aria-labelledby="modalWisudaGalleryLabel" aria-hidden="true">
@@ -1974,80 +2114,7 @@
         </div>
       </div>
 
-    <!-- 8. CONTACT & FOOTER -->
-    <section id="reach" class="ns-section text-white" aria-label="Contact form and location">
-      <div class="container">
-        <div class="mb-5">
-          <span class="ns-eyebrow">Contact</span>
-          <h2 class="ns-section-title">Reach Me</h2>
-          <p class="ns-section-desc">Open to AI engineering collaborations, LLM research discussions, and consulting.</p>
-        </div>
 
-        <div class="row g-5 align-items-start">
-          <div class="col-lg-6">
-            <form id="myForm" name="NewPort" class="ns-contact-form" aria-label="Contact form">
-              <div class="mb-3">
-                <label for="contactEmail" class="form-label small fw-semibold">Email <span class="text-success">*</span></label>
-                <input type="email" class="form-control" id="contactEmail" placeholder="name@example.com" name="email" required aria-required="true" />
-              </div>
-              <div class="mb-3">
-                <label for="contactName" class="form-label small fw-semibold">Full Name <span class="text-success">*</span></label>
-                <input type="text" class="form-control" id="contactName" name="name" placeholder="Your full name" required aria-required="true" />
-              </div>
-              <div class="mb-3">
-                <label for="contactCountry" class="form-label small fw-semibold">Country <span class="text-success">*</span></label>
-                <select id="contactCountry" class="form-select" name="country" required aria-required="true" aria-label="Select your country">
-                  <option value="">--- Select Country ---</option>
-                  <option value="Indonesia">Indonesia</option>
-                  <option value="Malaysia">Malaysia</option>
-                  <option value="Singapura">Singapura</option>
-                  <option value="Australia">Australia</option>
-                  <option value="Negara Lain">Other Country</option>
-                </select>
-              </div>
-              <div class="mb-3">
-                <label for="contactMessage" class="form-label small fw-semibold">Message <span class="text-success">*</span></label>
-                <textarea class="form-control" id="contactMessage" rows="4" name="message" placeholder="Write your message..." required aria-required="true"></textarea>
-              </div>
-              <div id="contactFormStatus" class="small mb-3 d-none" role="status"></div>
-              <button type="submit" class="ns-btn-primary ns-magnetic" id="contact-button" aria-label="Send message">
-                <span>Send Message</span>
-                <i class="fa-regular fa-paper-plane" aria-hidden="true"></i>
-              </button>
-            </form>
-          </div>
-
-          <div class="col-lg-6">
-            <div class="rounded-3 overflow-hidden border border-secondary border-opacity-25 mb-4">
-              <iframe class="w-100" title="Google Maps Location - Cimahi, West Java"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31688.293133869793!2d107.52361194972042!3d-6.886214575303446!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e43e8ebf7617%3A0x501e8f1fc2974e0!2sCimahi%2C%20Cimahi%20Tengah%2C%20Cimahi%20City%2C%20West%20Java!5e0!3m2!1sen!2sid!4v1656043129828!5m2!1sen!2sid"
-                style="border:0; height: 280px; display:block;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-            </div>
-
-            <div class="d-flex flex-wrap gap-2" aria-label="Social media links">
-              <a class="ns-social-link" href="https://github.com/06202003/" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-              <a class="ns-social-link" href="https://www.linkedin.com/in/ydavids/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-              <a class="ns-social-link" href="https://scholar.google.com/citations?user=YehezkielDavid" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar"><i class="fa-solid fa-graduation-cap"></i></a>
-              <a class="ns-social-link" href="https://www.instagram.com/yz.jsx/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-              <a class="ns-social-link" href="https://discordapp.com/users/705312106488135681" target="_blank" rel="noopener noreferrer" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <footer class="text-center text-white ns-footer" aria-label="Site footer">
-      <div class="container">
-        <p class="mb-2 small"><em>Ad Maiora Natus Sum</em> &bull; &copy; 2026 Yehezkiel David Setiawan</p>
-        <p class="small mb-0 d-flex justify-content-center flex-wrap gap-3 text-muted">
-          <a href="#sparc" class="text-decoration-none text-success">S-SPARC</a>
-          <a href="#publications" class="text-decoration-none text-light">Publications</a>
-          <a href="projects.html" class="text-decoration-none text-light">All Projects</a>
-          <a href="blog.html" class="text-decoration-none text-light">Blog</a>
-        </p>
-      </div>
-    </footer>
-  </main>
 
   <!-- Modal: Peer Review Certificates Gallery -->
   <div class="modal fade" id="modalPeerReviewGallery" tabindex="-1" aria-labelledby="modalPeerReviewGalleryLabel" aria-hidden="true">

@@ -1,8 +1,8 @@
 /**
- * Scroll Director — Responsive 3D Camera Flight Across Entire Page
- * - Continuous, smooth 3D camera journey across all sections (0% -> 100%)
- * - Single clean S-SPARC pin (+65% desktop) with anticipatePin: 1
- * - Zero scroll lockups, zero blur over 3D
+ * Scroll Director — Refresh-Safe 3D Camera Fly-Through (Zero Pin Collisions)
+ * - Removes GSAP pin: true from #sparc so refreshing while scrolled never overlaps sections
+ * - Continuous 3D camera journey across 0% -> 100% scroll
+ * - Scrubs S-SPARC P1 -> P7 phases smoothly as #sparc passes through viewport
  */
 
 const SPARC_PHASES = [
@@ -24,7 +24,6 @@ export function createScrollDirector(camera, neuralField) {
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const progressBar = document.getElementById('scrollProgressBar');
-  const dotLinks = Array.from(document.querySelectorAll('.ns-dot-link'));
   const navLinks = Array.from(document.querySelectorAll('.ns-navbar .nav-link[href^="#"]'));
   const trackedSections = ['home', 'sparc', 'publications', 'peer-review', 'portfolio', 'reach']
     .map((id) => document.getElementById(id))
@@ -40,8 +39,6 @@ export function createScrollDirector(camera, neuralField) {
     for (const sec of trackedSections) {
       if (sec.offsetTop <= triggerY) currentId = sec.id;
     }
-
-    dotLinks.forEach((d) => d.classList.toggle('active', d.getAttribute('href') === `#${currentId}`));
     navLinks.forEach((n) => n.classList.toggle('active', n.getAttribute('href') === `#${currentId}`));
   }
 
@@ -69,61 +66,56 @@ export function createScrollDirector(camera, neuralField) {
   gsap.registerPlugin(ScrollTrigger);
 
   const phaseTextEl = document.getElementById('sparc-phase-text');
-  const mm = gsap.matchMedia();
 
-  // Desktop (>= 992px): Continuous 3D Fly-Through + S-SPARC Scrub
-  mm.add('(min-width: 992px)', () => {
-    // Master Continuous 3D Universe Flight across entire document (0% -> 100%)
-    const masterTl = gsap.timeline({
+  // Master Continuous 3D Universe Flight across entire document (0% -> 100%)
+  const masterTl = gsap.timeline({
+    scrollTrigger: {
+      trigger: document.body,
+      start: 'top top',
+      end: 'bottom bottom',
+      scrub: 0.45,
+    },
+  });
+
+  masterTl
+    .to(camera.position, { x: 3.5, y: 1.4, z: 7.5, duration: 0.25, ease: 'none' }, 0)
+    .to(camera.position, { x: -4.2, y: -1.2, z: 4.5, duration: 0.25, ease: 'none' }, 0.25)
+    .to(camera.position, { x: 2.8, y: 1.8, z: 10.5, duration: 0.25, ease: 'none' }, 0.5)
+    .to(camera.position, { x: 0, y: 0.2, z: 15.5, duration: 0.25, ease: 'none' }, 0.75)
+    .to(state, { heroOpacity: 0.85, duration: 1, ease: 'none' }, 0);
+
+  if (neuralField && neuralField.group) {
+    masterTl.to(neuralField.group.rotation, { x: 0.45, z: 0.22, duration: 1, ease: 'none' }, 0);
+  }
+
+  const heroCue = document.getElementById('heroScrollCue');
+  if (heroCue) {
+    gsap.to(heroCue, {
+      opacity: 0,
+      scrollTrigger: { trigger: '#home', start: 'top top', end: '40% top', scrub: true },
+    });
+  }
+
+  // Refresh-Safe S-SPARC Scrub (no pin: true -> zero overlap on page reload!)
+  const sparcSec = document.getElementById('sparc');
+  if (sparcSec) {
+    gsap.to(state, {
+      sparcProgress: 1,
+      ease: 'none',
       scrollTrigger: {
-        trigger: document.body,
-        start: 'top top',
-        end: 'bottom bottom',
-        scrub: 0.45,
+        trigger: sparcSec,
+        start: 'top 75%',
+        end: 'bottom 25%',
+        scrub: 0.4,
+        onUpdate: (self) => {
+          if (phaseTextEl) {
+            const p = self.progress;
+            phaseTextEl.textContent = p < 0.33 ? SPARC_PHASES[0] : p < 0.72 ? SPARC_PHASES[1] : SPARC_PHASES[2];
+          }
+        },
       },
     });
-
-    masterTl
-      .to(camera.position, { x: 3.5, y: 1.4, z: 7.5, duration: 0.25, ease: 'none' }, 0)
-      .to(camera.position, { x: -4.2, y: -1.2, z: 4.5, duration: 0.25, ease: 'none' }, 0.25)
-      .to(camera.position, { x: 2.8, y: 1.8, z: 10.5, duration: 0.25, ease: 'none' }, 0.5)
-      .to(camera.position, { x: 0, y: 0.2, z: 15.5, duration: 0.25, ease: 'none' }, 0.75)
-      .to(state, { heroOpacity: 0.85, duration: 1, ease: 'none' }, 0);
-
-    if (neuralField && neuralField.group) {
-      masterTl.to(neuralField.group.rotation, { x: 0.45, z: 0.22, duration: 1, ease: 'none' }, 0);
-    }
-
-    const heroCue = document.getElementById('heroScrollCue');
-    if (heroCue) {
-      gsap.to(heroCue, {
-        opacity: 0,
-        scrollTrigger: { trigger: '#home', start: 'top top', end: '40% top', scrub: true },
-      });
-    }
-
-    // S-SPARC Stage (Pin +65% with anticipatePin: 1) -> scrubs P1 -> P7 & 3D cluster orbit
-    const sparcSec = document.getElementById('sparc');
-    if (sparcSec) {
-      const sparcTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: sparcSec,
-          start: 'top top+=68',
-          end: '+=65%',
-          pin: true,
-          anticipatePin: 1,
-          scrub: 0.5,
-          onUpdate: (self) => {
-            if (phaseTextEl) {
-              const p = self.progress;
-              phaseTextEl.textContent = p < 0.33 ? SPARC_PHASES[0] : p < 0.72 ? SPARC_PHASES[1] : SPARC_PHASES[2];
-            }
-          },
-        },
-      });
-      sparcTl.to(state, { sparcProgress: 1, duration: 1, ease: 'none' }, 0);
-    }
-  });
+  }
 
   // Project Thumbnail Parallax & Timeline Draw
   document.querySelectorAll('.ns-proj-thumb img').forEach((img) => {
