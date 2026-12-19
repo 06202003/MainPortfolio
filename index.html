@@ -2026,6 +2026,54 @@
     <!-- Main Application & Lazy 3D Engine -->
     <script src="script/main.js?v=3" defer></script>
     <script type="module" src="script/three/scene.js?v=1"></script>
+
+    <!-- YZ.AI RAG Chatbot Widget -->
+    <button id="yehez-chatbot-launcher" aria-label="Open YZ.AI Assistant">
+      <span style="font-weight: 800; font-size: 20px; letter-spacing: 1px;">AI</span>
+    </button>
+
+    <div id="yehez-chatbot-window" role="dialog" aria-labelledby="chatbot-header-name">
+      <div class="chatbot-header">
+        <div class="chatbot-title">
+          <div class="chatbot-avatar">
+            <i class="fa-solid fa-brain"></i>
+          </div>
+          <div>
+            <p class="chatbot-name" id="chatbot-header-name">YZ.AI Assistant</p>
+            <span class="chatbot-status"><i class="fa-solid fa-circle text-success" style="font-size: 8px;"></i> RAG
+              Guardrailed • Online</span>
+          </div>
+        </div>
+        <button id="chatbot-close-btn" class="chatbot-close-btn" aria-label="Close Chatbot">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="chatbot-body" id="chatbot-body">
+        <div class="chat-bubble bot">
+          Hi! I am <strong>YZ.AI</strong>, Yehezkiel David Setiawan's portfolio assistant. Ask me anything about
+          his AI research, S-SPARC project, BRICS award, publications, or background!
+        </div>
+      </div>
+
+      <div class="chatbot-chips" id="chatbot-chips">
+        <button class="chip-btn" data-prompt="What is S-SPARC (AIREA 2026)?">S-SPARC Award</button>
+        <button class="chip-btn" data-prompt="Tell me about BRICS 2026 competition"><i class="fa-solid fa-globe me-1 text-primary"></i> BRICS 2026</button>
+        <button class="chip-btn" data-prompt="What are Yehezkiel's academic publications?">Publications</button>
+        <button class="chip-btn" data-prompt="How can I contact Yehezkiel?">Contact Info</button>
+      </div>
+
+      <form class="chatbot-footer" id="chatbot-form">
+        <input type="text" class="chatbot-input" id="chatbot-input" placeholder="Ask about Yehezkiel..."
+          autocomplete="off" />
+        <button type="submit" class="chatbot-send-btn" aria-label="Send Message">
+          <i class="fa-solid fa-paper-plane"></i>
+        </button>
+      </form>
+    </div>
+
+    <audio id="jokowi-audio" src="data/jokowi-saya-akan-lawan.mp3" preload="none"></audio>
+
     <!-- Chatbot Scripts -->
     <script src="script/rag-knowledge.js"></script>
     <script src="script/chatbot-rag.js?v=4"></script>
