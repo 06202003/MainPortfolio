@@ -505,7 +505,7 @@ function initBgDirector() {
       document.documentElement.classList.add('ns-earthquake');
 
       const collapseEls = Array.from(
-        document.querySelectorAll('.ns-navbar, .is-active-slide h1, .is-active-slide h2, .is-active-slide p, .is-active-slide .ns-portrait-wrap, .is-active-slide .ns-stats-strip, .is-active-slide .ns-card-large, .is-active-slide .ns-timeline-item, .is-active-slide .ns-contact-form, .is-active-slide iframe, .is-active-slide footer')
+        document.querySelectorAll('.ns-navbar, #yehez-chatbot-launcher, .is-active-slide .ns-hero-role, .is-active-slide .ns-eyebrow, .is-active-slide .ns-section-desc, .is-active-slide .ns-btn-primary, .is-active-slide .ns-btn-ghost, .is-active-slide .ns-scroll-cue, .is-active-slide .ns-filter-bar, .is-active-slide .ns-scroller-nav, .is-active-slide h1, .is-active-slide h2, .is-active-slide p, .is-active-slide .ns-portrait-wrap, .is-active-slide .ns-stats-strip, .is-active-slide .ns-card-large, .is-active-slide .ns-timeline-item, .is-active-slide .ns-contact-form, .is-active-slide iframe, .is-active-slide footer')
       );
 
       setTimeout(() => {
