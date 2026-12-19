@@ -367,7 +367,7 @@ function initBgDirector() {
         if (mapEl && mapEl.dataset.src && !mapEl.getAttribute('src')) {
           setTimeout(() => {
             if (!mapEl.getAttribute('src')) mapEl.src = mapEl.dataset.src;
-          }, 120);
+          }, 560);
         }
       }
     }
@@ -476,9 +476,17 @@ function initBgDirector() {
       else if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); stepDeck(-1); }
     });
 
+    let resizeMapTimer = null;
     window.addEventListener('resize', () => {
       const activeId = sections[curSecIdx]?.id;
       if (trackConfigs[activeId]) renderTrack(activeId);
+      if (activeId === 'reach') {
+        clearTimeout(resizeMapTimer);
+        resizeMapTimer = setTimeout(() => {
+          const mapEl = document.getElementById('reachMapIframe');
+          if (mapEl && mapEl.dataset.src) mapEl.src = mapEl.dataset.src;
+        }, 280);
+      }
     }, { passive: true });
 
     // Seamless loop seam-feathering: gently dips --loop-op at clip boundaries (0s & end)
