@@ -17,7 +17,7 @@ const SESSIONS = [
 
 export function createSparcViz(THREE) {
   const group = new THREE.Group();
-  group.position.set(18, 0, -4); // Positioned cleanly for the S-SPARC scroll chapter
+  group.position.set(24, 0, -2); // Isolated from Hero view, centered in S-SPARC right pane
 
   const kbCenter = new THREE.Vector3(-2.4, 0.8, 0);
   const llmCenter = new THREE.Vector3(2.8, -1.1, -0.8);

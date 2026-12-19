@@ -374,6 +374,10 @@ footer.ns-footer {
   transition: border-color 0.2s ease;
 }
 
+#pub-card-sparc.ns-card-large {
+  background: linear-gradient(90deg, rgba(11, 22, 36, 0.92) 0%, rgba(11, 22, 36, 0.55) 55%, rgba(6, 13, 22, 0.18) 100%);
+}
+
 .ns-card-large:hover {
   border-color: var(--border-hover);
 }
@@ -416,7 +420,7 @@ footer.ns-footer {
   min-height: 360px;
   border-radius: 12px;
   border: 1px solid var(--border-subtle);
-  background: rgba(6, 13, 22, 0.55);
+  background: transparent;
   padding: 20px;
   display: flex;
   flex-direction: column;
