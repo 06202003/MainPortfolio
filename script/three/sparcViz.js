@@ -130,6 +130,8 @@ export function createSparcViz(THREE) {
       originMesh.rotation.x = elapsed * 0.4;
       kbCluster.rotation.y = elapsed * 0.25;
       llmCluster.rotation.y = -elapsed * 0.3;
+      group.rotation.y = -0.35 + clamped * 0.7;
+      group.rotation.x = (clamped - 0.5) * 0.18;
 
       const idx = Math.min(SESSIONS.length - 1, Math.floor(clamped * SESSIONS.length));
       if (idx !== lastSessionIdx) {
