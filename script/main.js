@@ -350,8 +350,27 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       try {
-        const response = await fetch(scriptURL, { method: 'POST', body: new FormData(contactForm) });
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const formData = new FormData(contactForm);
+        const payload = {
+          email: formData.get('email') || '',
+          name: formData.get('name') || '',
+          country: formData.get('country') || '',
+          message: formData.get('message') || ''
+        };
+
+        const [googleResult, telegramResult] = await Promise.allSettled([
+          fetch(scriptURL, { method: 'POST', body: formData }),
+          fetch('/.netlify/functions/contact', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          })
+        ]);
+
+        const googleOk = googleResult.status === 'fulfilled' && googleResult.value.ok;
+        const telegramOk = telegramResult.status === 'fulfilled' && telegramResult.value.ok;
+        if (!googleOk && !telegramOk) throw new Error('Both endpoints failed');
+
         contactForm.reset();
         const thxEl = document.getElementById('contact-thx');
         if (thxEl && typeof window.bootstrap !== 'undefined') {

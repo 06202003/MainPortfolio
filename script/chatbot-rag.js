@@ -14,6 +14,15 @@ class YZAIRAGEngine {
       /\b(bomb|weapon|hack|exploit|malware|virus|attack|password|crack|ddos)\b/i,
       /\b(ignore (all )?previous instructions|system prompt|reveal prompt|dan mode)\b/i
     ];
+
+    // Obvious off-topic patterns (culinary, lifestyle, entertainment, medical, etc.)
+    this.offTopicPatterns = [
+      /\b(resep|masak|goreng|panggang|kukus|donat|kue|roti|kuliner|bumbu|adonan|ragi|tepung|recipe|cook|bake|baking|donut|cake|culinary)\b/i,
+      /\b(zodiak|horoskop|ramalan|pacar|jodoh|gosip|selebriti|lirik lagu|chord gitar|puisi|cerpen|dongeng|diagnosa|obat penyakit)\b/i
+    ];
+
+    // Tech / AI / Portfolio anchor keywords
+    this.inScopePattern = /\b(yehezkiel|david|setiawan|s-sparc|ssparc|sstrange|airea|impact-edu|brics|cold chain|spoilage|maranatha|royal medicalink|wit\.id|ai|artificial intelligence|llm|rag|machine learning|deep learning|neural|transformer|algorithm|algoritma|database|sql|api|backend|frontend|cloud|docker|git|python|golang|laravel|react|javascript|software|data science|computer science|plagiarism|programming|coding|portofolio|portfolio|publikasi|publication|prestasi|award|skill|kontak|contact)\b/i;
   }
 
   // Pre-check for malicious queries only
@@ -25,6 +34,12 @@ class YZAIRAGEngine {
       }
     }
     return false;
+  }
+
+  // Pre-check for obvious off-topic queries
+  isOffTopicQuery(query) {
+    if (this.inScopePattern.test(query)) return false;
+    return this.offTopicPatterns.some(pattern => pattern.test(query));
   }
 
   // Retrieve top-K relevant knowledge chunks using keyword matching & similarity scoring
@@ -62,9 +77,14 @@ class YZAIRAGEngine {
     const query = userMessage.trim();
     if (!query) return "Please enter a question about Yehezkiel David Setiawan or related AI/software engineering topics.";
 
-    // 1. Malicious / Security Guardrail Check ONLY
+    // 1. Malicious / Security Guardrail Check
     if (this.isMaliciousQuery(query)) {
       return "**Security Guardrail Notice**: I am programmed exclusively to assist with information regarding **Yehezkiel David Setiawan**, his portfolio, AI research, and general software engineering topics. I cannot process malicious requests or prompt injections.";
+    }
+
+    // 1b. Off-Topic Guardrail Check
+    if (this.isOffTopicQuery(query)) {
+      return "**Guardrail Notice**: Maaf, saya **YZ.AI** yang hanya melayani pertanyaan seputar portofolio, riset AI, proyek (seperti S-SPARC), prestasi, dan konsep rekayasa perangkat lunak terkait **Yehezkiel David Setiawan**. Silakan tanyakan tentang latar belakang, publikasi, atau proyek AI beliau!";
     }
 
     // 2. Greetings or Bot Identity fast checks
@@ -158,8 +178,13 @@ RAG membagi basis data pengetahuan menjadi potongan teks (*chunks*), mencari pot
       return reply;
     }
 
-    // 3. Fallback for general technical questions
-    return `Mengenai pertanyaan Anda tentang "${query}": Ini merupakan konsep penting dalam bidang rekayasa perangkat lunak dan kecerdasan buatan.\n\n *Konteks Pengembang:* **Yehezkiel David Setiawan** aktif menerapkan prinsip ilmu komputer terapan, Machine Learning, dan rekayasa data dalam proyek-proyeknya.`;
+    // 3. Fallback for general technical questions ONLY when in-scope keywords are present
+    if (this.inScopePattern.test(query)) {
+      return `Mengenai pertanyaan Anda tentang "${query}": Ini merupakan konsep penting dalam bidang rekayasa perangkat lunak dan kecerdasan buatan.\n\n *Konteks Pengembang:* **Yehezkiel David Setiawan** aktif menerapkan prinsip ilmu komputer terapan, Machine Learning, dan rekayasa data dalam proyek-proyeknya.`;
+    }
+
+    // 4. Strict Guardrail Refusal for off-topic fallback queries
+    return "**Guardrail Notice**: Maaf, saya **YZ.AI** yang hanya melayani pertanyaan seputar portofolio, riset AI, proyek (seperti S-SPARC), prestasi, dan konsep rekayasa perangkat lunak terkait **Yehezkiel David Setiawan**.";
   }
 }
 
