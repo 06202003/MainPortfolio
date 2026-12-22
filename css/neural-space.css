@@ -1278,6 +1278,34 @@ html.ns-deck-mode #reach.is-active-slide {
   border-color: rgba(45, 212, 160, 0.16) !important;
 }
 
+.modal-content .text-dark:not(.badge) {
+  color: #e2e8f0 !important;
+}
+
+.modal-content .text-muted {
+  color: #94a3b8 !important;
+}
+
+.modal-content .nav-tabs {
+  border-bottom-color: rgba(45, 212, 160, 0.2);
+}
+
+.modal-content .nav-tabs .nav-link {
+  color: #94a3b8;
+  border-color: transparent;
+}
+
+.modal-content .nav-tabs .nav-link:hover {
+  color: #f8fafc;
+  border-color: rgba(45, 212, 160, 0.25);
+}
+
+.modal-content .nav-tabs .nav-link.active {
+  background: rgba(45, 212, 160, 0.14);
+  color: #f8fafc !important;
+  border-color: rgba(45, 212, 160, 0.35) rgba(45, 212, 160, 0.35) transparent;
+}
+
 .btn-sparc-solid {
   display: inline-flex;
   align-items: center;
