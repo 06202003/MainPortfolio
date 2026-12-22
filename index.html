@@ -91,7 +91,7 @@
   <!-- Core Stylesheets -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet"
     integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous" />
-  <link rel="stylesheet" href="css/chatbot.css?v=46" />
+  <link rel="stylesheet" href="css/chatbot.css?v=47" />
   <link rel="stylesheet" href="css/neural-space.css?v=11" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css"
     integrity="sha512-KfkfwYDsLkIlwQp6LFnl8zNdLGxu9YAA1QvwINks4PhcElQSvqcyVLLD9aMhXd13uQjoXtEKNosOWaZqXgel0g=="
@@ -332,6 +332,44 @@
         "datePublished": "2026-08-02",
         "url": "https://doi.org/10.1007/978-3-032-20381-6_50",
         "sameAs": "https://doi.org/10.1007/978-3-032-20381-6_50"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://yehezkiel.netlify.app/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Who is Yehezkiel David Setiawan?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yehezkiel David Setiawan is an AI Engineer, LLM Researcher, and Lead Engineer & System Analyst based in Bandung, Indonesia. He holds a Master of Computer Science (M.Kom., GPA 4.00/4.00, Summa Cum Laude) and a Bachelor of Informatics Engineering (S.Kom., GPA 3.96/4.00, Cum Laude) from Maranatha Christian University."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is S-SPARC by Yehezkiel David Setiawan?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "S-SPARC (Smart Personal Assistant for Responsible Consumption) is Yehezkiel David Setiawan's flagship sustainable AI research system. Using tiered FAISS semantic retrieval caching, diagnostic pedagogical gating (C-I-O-E), and gamified carbon-saving incentives, S-SPARC achieved an 83.94% API token reduction across 2,122,873 tokens and won the Merit Award at AIREA 2026 in Hong Kong as well as Most Favorite Poster at Impact-Edu 2026."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What peer-reviewed journals does Yehezkiel David Setiawan review for?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yehezkiel David Setiawan serves as a verified technical peer reviewer for Scientific Data (Nature Portfolio, Scopus Q1, Impact Factor 9.8) and Research Integrity and Peer Review (Springer Nature / BMC, Scopus Q1)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I contact Yehezkiel David Setiawan?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can contact Yehezkiel David Setiawan via email at yehezkieldavid2006@gmail.com, LinkedIn (linkedin.com/in/ydavids), GitHub (github.com/06202003), or through the Reach Me contact form on https://yehezkiel.netlify.app/."
+            }
+          }
+        ]
       }
     ]
   }
@@ -2279,9 +2317,14 @@
             <span class="chatbot-status"><i class="fa-solid fa-circle text-success" style="font-size: 8px;"></i> Online</span>
           </div>
         </div>
-        <button id="chatbot-close-btn" class="chatbot-close-btn" aria-label="Close Chatbot">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+        <div class="chatbot-actions">
+          <button id="chatbot-clear-btn" class="chatbot-close-btn" aria-label="Reset Chat" title="Reset Chat">
+            <i class="fa-solid fa-rotate-right"></i>
+          </button>
+          <button id="chatbot-close-btn" class="chatbot-close-btn" aria-label="Close Chatbot" title="Close">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
       </div>
 
       <div class="chatbot-body" id="chatbot-body">
@@ -2311,8 +2354,8 @@
 
     <!-- Chatbot Scripts -->
     <script src="script/rag-knowledge.js"></script>
-    <script src="script/chatbot-rag.js?v=4"></script>
-    <script src="script/chatbot-ui.js"></script>
+    <script src="script/chatbot-rag.js?v=5"></script>
+    <script src="script/chatbot-ui.js?v=2"></script>
 </body>
 
 </html>

@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const launcher = document.getElementById('yehez-chatbot-launcher');
   const chatWindow = document.getElementById('yehez-chatbot-window');
   const closeBtn = document.getElementById('chatbot-close-btn');
+  const clearBtn = document.getElementById('chatbot-clear-btn');
   const chatBody = document.getElementById('chatbot-body');
   const chatForm = document.getElementById('chatbot-form');
   const chatInput = document.getElementById('chatbot-input');
@@ -103,6 +104,15 @@ document.addEventListener('DOMContentLoaded', () => {
   closeBtn.addEventListener('click', () => {
     chatWindow.classList.remove('active');
   });
+
+  if (clearBtn && chatBody) {
+    const initialWelcomeHTML = chatBody.innerHTML;
+    clearBtn.addEventListener('click', () => {
+      if (isRestMode) return;
+      chatBody.innerHTML = initialWelcomeHTML;
+      chatBody.scrollTop = 0;
+    });
+  }
 
   // Simple Markdown-to-HTML parser for bold & lists
   function formatMarkdown(text) {

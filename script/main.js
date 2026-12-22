@@ -330,8 +330,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 8. Contact Form Async Submit Handler
-  const scriptURL = 'https://script.google.com/macros/s/AKfycbzQfsD0exjJzspn8oFDqwOJ8WAczFy5T06iq1G7GEMmOto-KUie3GpeAnJUVe6USAog0A/exec';
+  // 8. Contact Form Async Submit Handler (Telegram via Netlify Function)
   const contactForm = document.forms['NewPort'];
   if (contactForm) {
     contactForm.addEventListener('submit', async (e) => {
@@ -358,18 +357,13 @@ document.addEventListener('DOMContentLoaded', () => {
           message: formData.get('message') || ''
         };
 
-        const [googleResult, telegramResult] = await Promise.allSettled([
-          fetch(scriptURL, { method: 'POST', body: formData }),
-          fetch('/.netlify/functions/contact', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          })
-        ]);
+        const response = await fetch('/.netlify/functions/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
 
-        const googleOk = googleResult.status === 'fulfilled' && googleResult.value.ok;
-        const telegramOk = telegramResult.status === 'fulfilled' && telegramResult.value.ok;
-        if (!googleOk && !telegramOk) throw new Error('Both endpoints failed');
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
         contactForm.reset();
         const thxEl = document.getElementById('contact-thx');

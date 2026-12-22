@@ -16,6 +16,12 @@ Disallow: /laporan-keuangan
 Disallow: /laporan-keuangan.html
 Disallow: /data/finance-data.json
 
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /laporan-keuangan
+Disallow: /laporan-keuangan.html
+Disallow: /data/finance-data.json
+
 User-agent: ChatGPT-User
 Allow: /
 
@@ -24,6 +30,21 @@ Allow: /
 Disallow: /laporan-keuangan
 Disallow: /laporan-keuangan.html
 Disallow: /data/finance-data.json
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /laporan-keuangan
+Disallow: /laporan-keuangan.html
+Disallow: /data/finance-data.json
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /laporan-keuangan
+Disallow: /laporan-keuangan.html
+Disallow: /data/finance-data.json
+
+User-agent: DuckAssistBot
+Allow: /
 
 User-agent: PerplexityBot
 Allow: /

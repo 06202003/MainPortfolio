@@ -108,14 +108,22 @@ body.light-mode #yehez-chatbot-window {
   opacity: 0.85;
 }
 
+.chatbot-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .chatbot-close-btn {
   background: transparent;
   border: none;
   color: white;
-  font-size: 18px;
+  font-size: 16px;
   cursor: pointer;
-  opacity: 0.8;
-  transition: opacity 0.2s ease;
+  opacity: 0.78;
+  padding: 4px;
+  line-height: 1;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
 .chatbot-close-btn:hover {
@@ -130,6 +138,25 @@ body.light-mode #yehez-chatbot-window {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(46, 139, 87, 0.35) transparent;
+}
+
+.chatbot-body::-webkit-scrollbar {
+  width: 5px;
+}
+
+.chatbot-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chatbot-body::-webkit-scrollbar-thumb {
+  background: rgba(46, 139, 87, 0.35);
+  border-radius: 999px;
+}
+
+.chatbot-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(46, 139, 87, 0.6);
 }
 
 .chat-bubble {
@@ -168,6 +195,12 @@ body.light-mode .chat-bubble.bot {
   overflow-x: auto;
   white-space: nowrap;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.chatbot-chips::-webkit-scrollbar {
+  display: none;
 }
 
 body.light-mode .chatbot-chips {
